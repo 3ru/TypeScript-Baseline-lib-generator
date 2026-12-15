@@ -681,7 +681,7 @@
                 "kind": "watch-existing",
                 "repo": "microsoft/TypeScript",
                 "targetUrl": "https://github.com/microsoft/TypeScript/pull/64095",
-                "note": "Remove the source-specific expectation once the published TypeScript libraries include these methods."
+                "note": "When npm supplies all three methods, expect member for both sources and remove the override in the same update."
             },
             "compatKeys": [
                 "javascript.builtins.Iterator.includes",

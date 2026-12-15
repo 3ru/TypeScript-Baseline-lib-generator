@@ -8,7 +8,7 @@
     "kind": "typescript-baseline-lib/compat-management-registry",
     "schemaVersion": 1,
     "sourcePath": "registry/compat-management.json",
-    "sourceHash": "sha256-9badb9f2bb401bd4a8646ebaa758bd6d03b3bf7eac78a18ad3067f0f12ce5ff7",
+    "sourceHash": "sha256-4ee6756d02b20ab33192640096cba7d6d5f3a5b1c1839b6076c3520cb0afb7a4",
     "groupCount": 23,
     "managedCompatCount": 71
   },
@@ -626,7 +626,7 @@
         "kind": "watch-existing",
         "repo": "microsoft/TypeScript",
         "targetUrl": "https://github.com/microsoft/TypeScript/pull/64095",
-        "note": "Remove the source-specific expectation once the published TypeScript libraries include these methods."
+        "note": "When npm supplies all three methods, expect member for both sources and remove the override in the same update."
       },
       "compatKeyCount": 3,
       "compatKeys": [
