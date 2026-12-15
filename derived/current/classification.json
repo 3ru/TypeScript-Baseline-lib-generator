@@ -5,44 +5,44 @@
   "classificationOutputPath": "derived/current/classification.json",
   "compatManagementOutputPath": "derived/current/compat-management-report.json",
   "summary": {
-    "featureCount": 125,
-    "compatCount": 1362,
-    "libCompatCount": 1153,
-    "highCompatCount": 757,
-    "lowCompatCount": 78,
-    "falseCompatCount": 318,
-    "includedCompatCount": 757,
-    "emitCompatCount": 1000,
-    "notModeledUpstreamCount": 52,
+    "featureCount": 130,
+    "compatCount": 1380,
+    "libCompatCount": 1169,
+    "highCompatCount": 772,
+    "lowCompatCount": 70,
+    "falseCompatCount": 327,
+    "includedCompatCount": 772,
+    "emitCompatCount": 1016,
+    "notModeledUpstreamCount": 62,
     "alreadyExcludedUpstreamCount": 1,
-    "managedCompatCount": 61,
+    "managedCompatCount": 71,
     "managedCategoryCounts": {
       "actionable_upstream_gap": 10,
       "handled_outside_lib": 3,
       "legacy_excluded": 14,
-      "tracked_by_canonical_lib": 30,
+      "tracked_by_canonical_lib": 40,
       "ts_settled_limitation": 4
     },
     "managedDeliveryCounts": {
       "cover-checker": 2,
-      "defer-upstream": 44,
+      "defer-upstream": 54,
       "exclude": 15
     },
     "managedUpstreamStateCounts": {
       "actionable": 5,
       "settled": 21,
-      "tracked": 35
+      "tracked": 45
     },
-    "selectedUnitCount": 1454,
+    "selectedUnitCount": 1464,
     "transformedUnitCount": 2
   },
   "compatManagementRegistryPath": "registry/compat-management.json",
   "compatManagementRegistrySummary": {
     "kind": "typescript-baseline-lib/compat-management-registry",
     "schemaVersion": 1,
-    "sourceHash": "sha256-92c20d292a0a742dc4d48731a52a94298ff5d5b1bdbdbddf151c547b1361b6d7",
-    "groupCount": 21,
-    "managedCompatCount": 61
+    "sourceHash": "sha256-9badb9f2bb401bd4a8646ebaa758bd6d03b3bf7eac78a18ad3067f0f12ce5ff7",
+    "groupCount": 23,
+    "managedCompatCount": 71
   },
   "classifiedCompatRows": [
     {
@@ -2592,6 +2592,41 @@
       "notes": "constructor surface for BigInt"
     },
     {
+      "compatKey": "javascript.builtins.BigInt.abs",
+      "featureId": "bigint-math",
+      "featureName": "BigInt math methods",
+      "baselineStatus": false,
+      "sourceRefs": [
+        "javascript.builtins.BigInt.abs"
+      ],
+      "snapshot": [],
+      "compatRoot": "BigInt",
+      "includeInTarget": false,
+      "resolutionKind": "not-modeled-upstream",
+      "resolvedUnitIds": [],
+      "transforms": [],
+      "notes": "javascript.builtins.BigInt.abs is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "management": {
+        "groupId": "bigint-math-tracked",
+        "category": "tracked_by_canonical_lib",
+        "delivery": "defer-upstream",
+        "upstreamState": "tracked",
+        "reason": "Neither TypeScript 7.0.2 nor the pinned source declares these proposed BigInt methods.",
+        "sourceUrls": [
+          "https://github.com/tc39/proposal-bigint-math",
+          "https://github.com/tc39/proposals/blob/main/stage-1-proposals.md"
+        ],
+        "externalAction": {
+          "kind": "watch-proposal",
+          "targetUrl": "https://github.com/tc39/proposal-bigint-math",
+          "note": "Revisit these rows when TypeScript adds canonical declarations rather than synthesizing proposal signatures."
+        },
+        "expectedResolutionKinds": [
+          "not-modeled-upstream"
+        ]
+      }
+    },
+    {
       "compatKey": "javascript.builtins.BigInt.asIntN",
       "featureId": "bigint",
       "featureName": "BigInt",
@@ -2634,6 +2669,216 @@
       ],
       "transforms": [],
       "notes": "member surface BigInt.asUintN"
+    },
+    {
+      "compatKey": "javascript.builtins.BigInt.cbrt",
+      "featureId": "bigint-math",
+      "featureName": "BigInt math methods",
+      "baselineStatus": false,
+      "sourceRefs": [
+        "javascript.builtins.BigInt.cbrt"
+      ],
+      "snapshot": [],
+      "compatRoot": "BigInt",
+      "includeInTarget": false,
+      "resolutionKind": "not-modeled-upstream",
+      "resolvedUnitIds": [],
+      "transforms": [],
+      "notes": "javascript.builtins.BigInt.cbrt is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "management": {
+        "groupId": "bigint-math-tracked",
+        "category": "tracked_by_canonical_lib",
+        "delivery": "defer-upstream",
+        "upstreamState": "tracked",
+        "reason": "Neither TypeScript 7.0.2 nor the pinned source declares these proposed BigInt methods.",
+        "sourceUrls": [
+          "https://github.com/tc39/proposal-bigint-math",
+          "https://github.com/tc39/proposals/blob/main/stage-1-proposals.md"
+        ],
+        "externalAction": {
+          "kind": "watch-proposal",
+          "targetUrl": "https://github.com/tc39/proposal-bigint-math",
+          "note": "Revisit these rows when TypeScript adds canonical declarations rather than synthesizing proposal signatures."
+        },
+        "expectedResolutionKinds": [
+          "not-modeled-upstream"
+        ]
+      }
+    },
+    {
+      "compatKey": "javascript.builtins.BigInt.max",
+      "featureId": "bigint-math",
+      "featureName": "BigInt math methods",
+      "baselineStatus": false,
+      "sourceRefs": [
+        "javascript.builtins.BigInt.max"
+      ],
+      "snapshot": [],
+      "compatRoot": "BigInt",
+      "includeInTarget": false,
+      "resolutionKind": "not-modeled-upstream",
+      "resolvedUnitIds": [],
+      "transforms": [],
+      "notes": "javascript.builtins.BigInt.max is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "management": {
+        "groupId": "bigint-math-tracked",
+        "category": "tracked_by_canonical_lib",
+        "delivery": "defer-upstream",
+        "upstreamState": "tracked",
+        "reason": "Neither TypeScript 7.0.2 nor the pinned source declares these proposed BigInt methods.",
+        "sourceUrls": [
+          "https://github.com/tc39/proposal-bigint-math",
+          "https://github.com/tc39/proposals/blob/main/stage-1-proposals.md"
+        ],
+        "externalAction": {
+          "kind": "watch-proposal",
+          "targetUrl": "https://github.com/tc39/proposal-bigint-math",
+          "note": "Revisit these rows when TypeScript adds canonical declarations rather than synthesizing proposal signatures."
+        },
+        "expectedResolutionKinds": [
+          "not-modeled-upstream"
+        ]
+      }
+    },
+    {
+      "compatKey": "javascript.builtins.BigInt.min",
+      "featureId": "bigint-math",
+      "featureName": "BigInt math methods",
+      "baselineStatus": false,
+      "sourceRefs": [
+        "javascript.builtins.BigInt.min"
+      ],
+      "snapshot": [],
+      "compatRoot": "BigInt",
+      "includeInTarget": false,
+      "resolutionKind": "not-modeled-upstream",
+      "resolvedUnitIds": [],
+      "transforms": [],
+      "notes": "javascript.builtins.BigInt.min is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "management": {
+        "groupId": "bigint-math-tracked",
+        "category": "tracked_by_canonical_lib",
+        "delivery": "defer-upstream",
+        "upstreamState": "tracked",
+        "reason": "Neither TypeScript 7.0.2 nor the pinned source declares these proposed BigInt methods.",
+        "sourceUrls": [
+          "https://github.com/tc39/proposal-bigint-math",
+          "https://github.com/tc39/proposals/blob/main/stage-1-proposals.md"
+        ],
+        "externalAction": {
+          "kind": "watch-proposal",
+          "targetUrl": "https://github.com/tc39/proposal-bigint-math",
+          "note": "Revisit these rows when TypeScript adds canonical declarations rather than synthesizing proposal signatures."
+        },
+        "expectedResolutionKinds": [
+          "not-modeled-upstream"
+        ]
+      }
+    },
+    {
+      "compatKey": "javascript.builtins.BigInt.pow",
+      "featureId": "bigint-math",
+      "featureName": "BigInt math methods",
+      "baselineStatus": false,
+      "sourceRefs": [
+        "javascript.builtins.BigInt.pow"
+      ],
+      "snapshot": [],
+      "compatRoot": "BigInt",
+      "includeInTarget": false,
+      "resolutionKind": "not-modeled-upstream",
+      "resolvedUnitIds": [],
+      "transforms": [],
+      "notes": "javascript.builtins.BigInt.pow is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "management": {
+        "groupId": "bigint-math-tracked",
+        "category": "tracked_by_canonical_lib",
+        "delivery": "defer-upstream",
+        "upstreamState": "tracked",
+        "reason": "Neither TypeScript 7.0.2 nor the pinned source declares these proposed BigInt methods.",
+        "sourceUrls": [
+          "https://github.com/tc39/proposal-bigint-math",
+          "https://github.com/tc39/proposals/blob/main/stage-1-proposals.md"
+        ],
+        "externalAction": {
+          "kind": "watch-proposal",
+          "targetUrl": "https://github.com/tc39/proposal-bigint-math",
+          "note": "Revisit these rows when TypeScript adds canonical declarations rather than synthesizing proposal signatures."
+        },
+        "expectedResolutionKinds": [
+          "not-modeled-upstream"
+        ]
+      }
+    },
+    {
+      "compatKey": "javascript.builtins.BigInt.sign",
+      "featureId": "bigint-math",
+      "featureName": "BigInt math methods",
+      "baselineStatus": false,
+      "sourceRefs": [
+        "javascript.builtins.BigInt.sign"
+      ],
+      "snapshot": [],
+      "compatRoot": "BigInt",
+      "includeInTarget": false,
+      "resolutionKind": "not-modeled-upstream",
+      "resolvedUnitIds": [],
+      "transforms": [],
+      "notes": "javascript.builtins.BigInt.sign is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "management": {
+        "groupId": "bigint-math-tracked",
+        "category": "tracked_by_canonical_lib",
+        "delivery": "defer-upstream",
+        "upstreamState": "tracked",
+        "reason": "Neither TypeScript 7.0.2 nor the pinned source declares these proposed BigInt methods.",
+        "sourceUrls": [
+          "https://github.com/tc39/proposal-bigint-math",
+          "https://github.com/tc39/proposals/blob/main/stage-1-proposals.md"
+        ],
+        "externalAction": {
+          "kind": "watch-proposal",
+          "targetUrl": "https://github.com/tc39/proposal-bigint-math",
+          "note": "Revisit these rows when TypeScript adds canonical declarations rather than synthesizing proposal signatures."
+        },
+        "expectedResolutionKinds": [
+          "not-modeled-upstream"
+        ]
+      }
+    },
+    {
+      "compatKey": "javascript.builtins.BigInt.sqrt",
+      "featureId": "bigint-math",
+      "featureName": "BigInt math methods",
+      "baselineStatus": false,
+      "sourceRefs": [
+        "javascript.builtins.BigInt.sqrt"
+      ],
+      "snapshot": [],
+      "compatRoot": "BigInt",
+      "includeInTarget": false,
+      "resolutionKind": "not-modeled-upstream",
+      "resolvedUnitIds": [],
+      "transforms": [],
+      "notes": "javascript.builtins.BigInt.sqrt is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "management": {
+        "groupId": "bigint-math-tracked",
+        "category": "tracked_by_canonical_lib",
+        "delivery": "defer-upstream",
+        "upstreamState": "tracked",
+        "reason": "Neither TypeScript 7.0.2 nor the pinned source declares these proposed BigInt methods.",
+        "sourceUrls": [
+          "https://github.com/tc39/proposal-bigint-math",
+          "https://github.com/tc39/proposals/blob/main/stage-1-proposals.md"
+        ],
+        "externalAction": {
+          "kind": "watch-proposal",
+          "targetUrl": "https://github.com/tc39/proposal-bigint-math",
+          "note": "Revisit these rows when TypeScript adds canonical declarations rather than synthesizing proposal signatures."
+        },
+        "expectedResolutionKinds": [
+          "not-modeled-upstream"
+        ]
+      }
     },
     {
       "compatKey": "javascript.builtins.BigInt.toLocaleString",
@@ -8953,13 +9198,15 @@
       "compatKey": "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_trailingZeroDisplay_parameter",
       "featureId": "intl-plural-rules",
       "featureName": "Intl.PluralRules",
-      "baselineStatus": false,
+      "baselineStatus": "high",
+      "baselineLowDate": "2023-08-01",
+      "baselineHighDate": "2026-02-01",
       "sourceRefs": [
         "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_trailingZeroDisplay_parameter"
       ],
       "snapshot": [],
       "compatRoot": "Intl.PluralRules",
-      "includeInTarget": false,
+      "includeInTarget": true,
       "resolutionKind": "not-modeled-upstream",
       "resolvedUnitIds": [],
       "transforms": [],
@@ -9288,14 +9535,15 @@
       "compatKey": "javascript.builtins.Intl.Segmenter",
       "featureId": "intl-segmenter",
       "featureName": "Intl.Segmenter",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-04-16",
+      "baselineHighDate": "2026-10-16",
       "sourceRefs": [
         "javascript.builtins.Intl.Segmenter"
       ],
       "snapshot": [],
       "compatRoot": "Intl.Segmenter",
-      "includeInTarget": false,
+      "includeInTarget": true,
       "resolutionKind": "root-availability",
       "resolvedUnitIds": [
         "lib.es2022.intl.d.ts::Intl.Segmenter::28",
@@ -9308,14 +9556,15 @@
       "compatKey": "javascript.builtins.Intl.Segmenter.Segmenter",
       "featureId": "intl-segmenter",
       "featureName": "Intl.Segmenter",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-04-16",
+      "baselineHighDate": "2026-10-16",
       "sourceRefs": [
         "javascript.builtins.Intl.Segmenter.Segmenter"
       ],
       "snapshot": [],
       "compatRoot": "Intl.Segmenter",
-      "includeInTarget": false,
+      "includeInTarget": true,
       "resolutionKind": "constructor",
       "resolvedUnitIds": [
         "lib.es2022.intl.d.ts::Intl.Segmenter.<construct>::30",
@@ -9329,14 +9578,15 @@
       "compatKey": "javascript.builtins.Intl.Segmenter.resolvedOptions",
       "featureId": "intl-segmenter",
       "featureName": "Intl.Segmenter",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-04-16",
+      "baselineHighDate": "2026-10-16",
       "sourceRefs": [
         "javascript.builtins.Intl.Segmenter.resolvedOptions"
       ],
       "snapshot": [],
       "compatRoot": "Intl.Segmenter",
-      "includeInTarget": false,
+      "includeInTarget": true,
       "resolutionKind": "member",
       "resolvedUnitIds": [
         "lib.es2022.intl.d.ts::Intl.Segmenter.resolvedOptions::9"
@@ -9348,14 +9598,15 @@
       "compatKey": "javascript.builtins.Intl.Segmenter.segment",
       "featureId": "intl-segmenter",
       "featureName": "Intl.Segmenter",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-04-16",
+      "baselineHighDate": "2026-10-16",
       "sourceRefs": [
         "javascript.builtins.Intl.Segmenter.segment"
       ],
       "snapshot": [],
       "compatRoot": "Intl.Segmenter",
-      "includeInTarget": false,
+      "includeInTarget": true,
       "resolutionKind": "member",
       "resolvedUnitIds": [
         "lib.es2022.intl.d.ts::Intl.Segmenter.segment::8"
@@ -9367,14 +9618,15 @@
       "compatKey": "javascript.builtins.Intl.Segmenter.supportedLocalesOf",
       "featureId": "intl-segmenter",
       "featureName": "Intl.Segmenter",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-04-16",
+      "baselineHighDate": "2026-10-16",
       "sourceRefs": [
         "javascript.builtins.Intl.Segmenter.supportedLocalesOf"
       ],
       "snapshot": [],
       "compatRoot": "Intl.Segmenter",
-      "includeInTarget": false,
+      "includeInTarget": true,
       "resolutionKind": "member",
       "resolvedUnitIds": [
         "lib.es2022.intl.d.ts::Intl.Segmenter.supportedLocalesOf::31"
@@ -9386,14 +9638,15 @@
       "compatKey": "javascript.builtins.Intl.Segments",
       "featureId": "intl-segmenter",
       "featureName": "Intl.Segmenter",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-04-16",
+      "baselineHighDate": "2026-10-16",
       "sourceRefs": [
         "javascript.builtins.Intl.Segments"
       ],
       "snapshot": [],
       "compatRoot": "Intl.Segments",
-      "includeInTarget": false,
+      "includeInTarget": true,
       "resolutionKind": "root-availability",
       "resolvedUnitIds": [
         "lib.es2022.intl.d.ts::Intl.Segments::18"
@@ -9405,14 +9658,15 @@
       "compatKey": "javascript.builtins.Intl.Segments.@@iterator",
       "featureId": "intl-segmenter",
       "featureName": "Intl.Segmenter",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-04-16",
+      "baselineHighDate": "2026-10-16",
       "sourceRefs": [
         "javascript.builtins.Intl.Segments.@@iterator"
       ],
       "snapshot": [],
       "compatRoot": "Intl.Segments",
-      "includeInTarget": false,
+      "includeInTarget": true,
       "resolutionKind": "member",
       "resolvedUnitIds": [
         "lib.es2022.intl.d.ts::Intl.Segments.@@iterator::20"
@@ -9424,14 +9678,15 @@
       "compatKey": "javascript.builtins.Intl.Segments.containing",
       "featureId": "intl-segmenter",
       "featureName": "Intl.Segmenter",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-04-16",
+      "baselineHighDate": "2026-10-16",
       "sourceRefs": [
         "javascript.builtins.Intl.Segments.containing"
       ],
       "snapshot": [],
       "compatRoot": "Intl.Segments",
-      "includeInTarget": false,
+      "includeInTarget": true,
       "resolutionKind": "member",
       "resolvedUnitIds": [
         "lib.es2022.intl.d.ts::Intl.Segments.containing::19"
@@ -9478,6 +9733,126 @@
       ],
       "transforms": [],
       "notes": "compat root Intl.supportedValuesOf selects standalone declaration units"
+    },
+    {
+      "compatKey": "javascript.builtins.Intl.supportedValuesOf.key_parameter_calendar",
+      "featureId": "intl",
+      "featureName": "Intl",
+      "baselineStatus": "high",
+      "baselineLowDate": "2022-03-14",
+      "baselineHighDate": "2024-09-14",
+      "sourceRefs": [
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_calendar"
+      ],
+      "snapshot": [],
+      "compatRoot": "Intl.supportedValuesOf",
+      "includeInTarget": true,
+      "resolutionKind": "signature-compat",
+      "resolvedUnitIds": [
+        "lib.es2022.intl.d.ts::Intl.supportedValuesOf::32"
+      ],
+      "transforms": [],
+      "notes": "key_parameter_calendar is a key literal in the Intl.supportedValuesOf signature"
+    },
+    {
+      "compatKey": "javascript.builtins.Intl.supportedValuesOf.key_parameter_collation",
+      "featureId": "intl",
+      "featureName": "Intl",
+      "baselineStatus": "high",
+      "baselineLowDate": "2022-03-14",
+      "baselineHighDate": "2024-09-14",
+      "sourceRefs": [
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_collation"
+      ],
+      "snapshot": [],
+      "compatRoot": "Intl.supportedValuesOf",
+      "includeInTarget": true,
+      "resolutionKind": "signature-compat",
+      "resolvedUnitIds": [
+        "lib.es2022.intl.d.ts::Intl.supportedValuesOf::32"
+      ],
+      "transforms": [],
+      "notes": "key_parameter_collation is a key literal in the Intl.supportedValuesOf signature"
+    },
+    {
+      "compatKey": "javascript.builtins.Intl.supportedValuesOf.key_parameter_currency",
+      "featureId": "intl",
+      "featureName": "Intl",
+      "baselineStatus": "high",
+      "baselineLowDate": "2022-03-14",
+      "baselineHighDate": "2024-09-14",
+      "sourceRefs": [
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_currency"
+      ],
+      "snapshot": [],
+      "compatRoot": "Intl.supportedValuesOf",
+      "includeInTarget": true,
+      "resolutionKind": "signature-compat",
+      "resolvedUnitIds": [
+        "lib.es2022.intl.d.ts::Intl.supportedValuesOf::32"
+      ],
+      "transforms": [],
+      "notes": "key_parameter_currency is a key literal in the Intl.supportedValuesOf signature"
+    },
+    {
+      "compatKey": "javascript.builtins.Intl.supportedValuesOf.key_parameter_numberingSystem",
+      "featureId": "intl",
+      "featureName": "Intl",
+      "baselineStatus": "high",
+      "baselineLowDate": "2022-03-14",
+      "baselineHighDate": "2024-09-14",
+      "sourceRefs": [
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_numberingSystem"
+      ],
+      "snapshot": [],
+      "compatRoot": "Intl.supportedValuesOf",
+      "includeInTarget": true,
+      "resolutionKind": "signature-compat",
+      "resolvedUnitIds": [
+        "lib.es2022.intl.d.ts::Intl.supportedValuesOf::32"
+      ],
+      "transforms": [],
+      "notes": "key_parameter_numberingSystem is a key literal in the Intl.supportedValuesOf signature"
+    },
+    {
+      "compatKey": "javascript.builtins.Intl.supportedValuesOf.key_parameter_timeZone",
+      "featureId": "intl",
+      "featureName": "Intl",
+      "baselineStatus": "high",
+      "baselineLowDate": "2022-03-14",
+      "baselineHighDate": "2024-09-14",
+      "sourceRefs": [
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_timeZone"
+      ],
+      "snapshot": [],
+      "compatRoot": "Intl.supportedValuesOf",
+      "includeInTarget": true,
+      "resolutionKind": "signature-compat",
+      "resolvedUnitIds": [
+        "lib.es2022.intl.d.ts::Intl.supportedValuesOf::32"
+      ],
+      "transforms": [],
+      "notes": "key_parameter_timeZone is a key literal in the Intl.supportedValuesOf signature"
+    },
+    {
+      "compatKey": "javascript.builtins.Intl.supportedValuesOf.key_parameter_unit",
+      "featureId": "intl",
+      "featureName": "Intl",
+      "baselineStatus": "high",
+      "baselineLowDate": "2022-03-14",
+      "baselineHighDate": "2024-09-14",
+      "sourceRefs": [
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_unit"
+      ],
+      "snapshot": [],
+      "compatRoot": "Intl.supportedValuesOf",
+      "includeInTarget": true,
+      "resolutionKind": "signature-compat",
+      "resolvedUnitIds": [
+        "lib.es2022.intl.d.ts::Intl.supportedValuesOf::32"
+      ],
+      "transforms": [],
+      "notes": "key_parameter_unit is a key literal in the Intl.supportedValuesOf signature"
     },
     {
       "compatKey": "javascript.builtins.Iterator",
@@ -9750,6 +10125,44 @@
       "notes": "member surface Iterator.from"
     },
     {
+      "compatKey": "javascript.builtins.Iterator.includes",
+      "featureId": "iterator-includes",
+      "featureName": "Iterator includes()",
+      "baselineStatus": false,
+      "sourceRefs": [
+        "javascript.builtins.Iterator.includes"
+      ],
+      "snapshot": [],
+      "compatRoot": "Iterator",
+      "includeInTarget": false,
+      "resolutionKind": "not-modeled-upstream",
+      "resolvedUnitIds": [],
+      "transforms": [],
+      "notes": "javascript.builtins.Iterator.includes is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "management": {
+        "groupId": "iterator-includes-and-joint-iteration-tracked",
+        "category": "tracked_by_canonical_lib",
+        "delivery": "defer-upstream",
+        "upstreamState": "tracked",
+        "reason": "TypeScript 7.0.2 lacks these methods. The pinned source declares them in lib.esnext.iterator.d.ts.",
+        "sourceUrls": [
+          "https://github.com/microsoft/TypeScript/pull/64095",
+          "https://github.com/tc39/proposal-iterator-includes",
+          "https://github.com/tc39/proposal-joint-iteration",
+          "https://github.com/tc39/proposals/blob/main/finished-proposals.md"
+        ],
+        "externalAction": {
+          "kind": "watch-existing",
+          "repo": "microsoft/TypeScript",
+          "targetUrl": "https://github.com/microsoft/TypeScript/pull/64095",
+          "note": "Remove the source-specific expectation once the published TypeScript libraries include these methods."
+        },
+        "expectedResolutionKinds": [
+          "not-modeled-upstream"
+        ]
+      }
+    },
+    {
       "compatKey": "javascript.builtins.Iterator.join",
       "featureId": "iterator-join",
       "featureName": "Iterator join()",
@@ -9882,6 +10295,82 @@
       ],
       "transforms": [],
       "notes": "member surface Iterator.toArray"
+    },
+    {
+      "compatKey": "javascript.builtins.Iterator.zip",
+      "featureId": "iterator-zip-zipkeyed",
+      "featureName": "Iterator.zip() and Iterator.zipKeyed()",
+      "baselineStatus": false,
+      "sourceRefs": [
+        "javascript.builtins.Iterator.zip"
+      ],
+      "snapshot": [],
+      "compatRoot": "Iterator",
+      "includeInTarget": false,
+      "resolutionKind": "not-modeled-upstream",
+      "resolvedUnitIds": [],
+      "transforms": [],
+      "notes": "javascript.builtins.Iterator.zip is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "management": {
+        "groupId": "iterator-includes-and-joint-iteration-tracked",
+        "category": "tracked_by_canonical_lib",
+        "delivery": "defer-upstream",
+        "upstreamState": "tracked",
+        "reason": "TypeScript 7.0.2 lacks these methods. The pinned source declares them in lib.esnext.iterator.d.ts.",
+        "sourceUrls": [
+          "https://github.com/microsoft/TypeScript/pull/64095",
+          "https://github.com/tc39/proposal-iterator-includes",
+          "https://github.com/tc39/proposal-joint-iteration",
+          "https://github.com/tc39/proposals/blob/main/finished-proposals.md"
+        ],
+        "externalAction": {
+          "kind": "watch-existing",
+          "repo": "microsoft/TypeScript",
+          "targetUrl": "https://github.com/microsoft/TypeScript/pull/64095",
+          "note": "Remove the source-specific expectation once the published TypeScript libraries include these methods."
+        },
+        "expectedResolutionKinds": [
+          "not-modeled-upstream"
+        ]
+      }
+    },
+    {
+      "compatKey": "javascript.builtins.Iterator.zipKeyed",
+      "featureId": "iterator-zip-zipkeyed",
+      "featureName": "Iterator.zip() and Iterator.zipKeyed()",
+      "baselineStatus": false,
+      "sourceRefs": [
+        "javascript.builtins.Iterator.zipKeyed"
+      ],
+      "snapshot": [],
+      "compatRoot": "Iterator",
+      "includeInTarget": false,
+      "resolutionKind": "not-modeled-upstream",
+      "resolvedUnitIds": [],
+      "transforms": [],
+      "notes": "javascript.builtins.Iterator.zipKeyed is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "management": {
+        "groupId": "iterator-includes-and-joint-iteration-tracked",
+        "category": "tracked_by_canonical_lib",
+        "delivery": "defer-upstream",
+        "upstreamState": "tracked",
+        "reason": "TypeScript 7.0.2 lacks these methods. The pinned source declares them in lib.esnext.iterator.d.ts.",
+        "sourceUrls": [
+          "https://github.com/microsoft/TypeScript/pull/64095",
+          "https://github.com/tc39/proposal-iterator-includes",
+          "https://github.com/tc39/proposal-joint-iteration",
+          "https://github.com/tc39/proposals/blob/main/finished-proposals.md"
+        ],
+        "externalAction": {
+          "kind": "watch-existing",
+          "repo": "microsoft/TypeScript",
+          "targetUrl": "https://github.com/microsoft/TypeScript/pull/64095",
+          "note": "Remove the source-specific expectation once the published TypeScript libraries include these methods."
+        },
+        "expectedResolutionKinds": [
+          "not-modeled-upstream"
+        ]
+      }
     },
     {
       "compatKey": "javascript.builtins.JSON",
@@ -13501,8 +13990,8 @@
       "featureId": "proxy-reflect",
       "featureName": "Proxy and Reflect",
       "baselineStatus": "high",
-      "baselineLowDate": "2017-12-06",
-      "baselineHighDate": "2020-06-06",
+      "baselineLowDate": "2016-09-20",
+      "baselineHighDate": "2019-03-20",
       "sourceRefs": [
         "javascript.builtins.Proxy.revocable"
       ],
@@ -16382,8 +16871,8 @@
     },
     {
       "compatKey": "javascript.builtins.String.substr",
-      "featureId": "html-wrapper-methods",
-      "featureName": "HTML wrapper methods",
+      "featureId": "string-substr",
+      "featureName": "String substr()",
       "baselineStatus": false,
       "sourceRefs": [
         "javascript.builtins.String.substr"

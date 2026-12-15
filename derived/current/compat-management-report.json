@@ -8,33 +8,33 @@
     "kind": "typescript-baseline-lib/compat-management-registry",
     "schemaVersion": 1,
     "sourcePath": "registry/compat-management.json",
-    "sourceHash": "sha256-92c20d292a0a742dc4d48731a52a94298ff5d5b1bdbdbddf151c547b1361b6d7",
-    "groupCount": 21,
-    "managedCompatCount": 61
+    "sourceHash": "sha256-9badb9f2bb401bd4a8646ebaa758bd6d03b3bf7eac78a18ad3067f0f12ce5ff7",
+    "groupCount": 23,
+    "managedCompatCount": 71
   },
   "summary": {
-    "managedCompatCount": 61,
+    "managedCompatCount": 71,
     "managedCategoryCounts": {
       "actionable_upstream_gap": 10,
       "handled_outside_lib": 3,
       "legacy_excluded": 14,
-      "tracked_by_canonical_lib": 30,
+      "tracked_by_canonical_lib": 40,
       "ts_settled_limitation": 4
     },
     "managedDeliveryCounts": {
       "cover-checker": 2,
-      "defer-upstream": 44,
+      "defer-upstream": 54,
       "exclude": 15
     },
     "managedUpstreamStateCounts": {
       "actionable": 5,
       "settled": 21,
-      "tracked": 35
+      "tracked": 45
     },
     "managedResolutionKindCounts": {
       "already-excluded-upstream": 1,
       "member": 6,
-      "not-modeled-upstream": 52,
+      "not-modeled-upstream": 62,
       "root-availability": 2
     }
   },
@@ -570,6 +570,71 @@
       ],
       "actualResolutionKinds": [
         "already-excluded-upstream",
+        "not-modeled-upstream"
+      ]
+    },
+    {
+      "id": "bigint-math-tracked",
+      "category": "tracked_by_canonical_lib",
+      "delivery": "defer-upstream",
+      "upstreamState": "tracked",
+      "compatRoot": "BigInt",
+      "expectedResolutionKinds": [
+        "not-modeled-upstream"
+      ],
+      "reason": "Neither TypeScript 7.0.2 nor the pinned source declares these proposed BigInt methods.",
+      "sourceUrls": [
+        "https://github.com/tc39/proposal-bigint-math",
+        "https://github.com/tc39/proposals/blob/main/stage-1-proposals.md"
+      ],
+      "externalAction": {
+        "kind": "watch-proposal",
+        "targetUrl": "https://github.com/tc39/proposal-bigint-math",
+        "note": "Revisit these rows when TypeScript adds canonical declarations rather than synthesizing proposal signatures."
+      },
+      "compatKeyCount": 7,
+      "compatKeys": [
+        "javascript.builtins.BigInt.abs",
+        "javascript.builtins.BigInt.cbrt",
+        "javascript.builtins.BigInt.max",
+        "javascript.builtins.BigInt.min",
+        "javascript.builtins.BigInt.pow",
+        "javascript.builtins.BigInt.sign",
+        "javascript.builtins.BigInt.sqrt"
+      ],
+      "actualResolutionKinds": [
+        "not-modeled-upstream"
+      ]
+    },
+    {
+      "id": "iterator-includes-and-joint-iteration-tracked",
+      "category": "tracked_by_canonical_lib",
+      "delivery": "defer-upstream",
+      "upstreamState": "tracked",
+      "compatRoot": "Iterator",
+      "expectedResolutionKinds": [
+        "not-modeled-upstream"
+      ],
+      "reason": "TypeScript 7.0.2 lacks these methods. The pinned source declares them in lib.esnext.iterator.d.ts.",
+      "sourceUrls": [
+        "https://github.com/microsoft/TypeScript/pull/64095",
+        "https://github.com/tc39/proposal-iterator-includes",
+        "https://github.com/tc39/proposal-joint-iteration",
+        "https://github.com/tc39/proposals/blob/main/finished-proposals.md"
+      ],
+      "externalAction": {
+        "kind": "watch-existing",
+        "repo": "microsoft/TypeScript",
+        "targetUrl": "https://github.com/microsoft/TypeScript/pull/64095",
+        "note": "Remove the source-specific expectation once the published TypeScript libraries include these methods."
+      },
+      "compatKeyCount": 3,
+      "compatKeys": [
+        "javascript.builtins.Iterator.includes",
+        "javascript.builtins.Iterator.zip",
+        "javascript.builtins.Iterator.zipKeyed"
+      ],
+      "actualResolutionKinds": [
         "not-modeled-upstream"
       ]
     },

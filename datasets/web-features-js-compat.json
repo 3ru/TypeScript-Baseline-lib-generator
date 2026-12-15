@@ -1,10 +1,10 @@
 {
   "snapshot": {
     "name": "baseline-js",
-    "baselineDate": "2026-10-02",
-    "extractedDate": "2026-10-02",
+    "baselineDate": "2026-12-14",
+    "extractedDate": "2026-12-14",
     "webFeaturesPackageName": "web-features",
-    "webFeaturesPackageVersion": "3.40.1"
+    "webFeaturesPackageVersion": "3.50.0"
   },
   "featureRows": [
     {
@@ -434,7 +434,7 @@
       ],
       "hasCompatRows": true,
       "spec": [
-        "https://tc39.es/proposal-atomics-microwait/"
+        "https://tc39.es/ecma262/multipage/structured-data.html#sec-atomics.pause"
       ]
     },
     {
@@ -466,6 +466,19 @@
       "hasCompatRows": true,
       "spec": [
         "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-bigint-objects"
+      ]
+    },
+    {
+      "featureId": "bigint-math",
+      "featureName": "BigInt math methods",
+      "baselineStatus": false,
+      "snapshot": [],
+      "group": [
+        "javascript"
+      ],
+      "hasCompatRows": true,
+      "spec": [
+        "https://tc39.es/proposal-bigint-math/"
       ]
     },
     {
@@ -897,8 +910,9 @@
     {
       "featureId": "intl-segmenter",
       "featureName": "Intl.Segmenter",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-04-16",
+      "baselineHighDate": "2026-10-16",
       "snapshot": [],
       "group": [
         "intl"
@@ -936,6 +950,19 @@
       ]
     },
     {
+      "featureId": "iterator-includes",
+      "featureName": "Iterator includes()",
+      "baselineStatus": false,
+      "snapshot": [],
+      "group": [
+        "iterators"
+      ],
+      "hasCompatRows": true,
+      "spec": [
+        "https://tc39.es/proposal-iterator-includes/#sec-iterator.prototype.includes"
+      ]
+    },
+    {
       "featureId": "iterator-join",
       "featureName": "Iterator join()",
       "baselineStatus": false,
@@ -945,7 +972,7 @@
       ],
       "hasCompatRows": true,
       "spec": [
-        "https://tc39.es/proposal-iterator-join/#sec-iterator.prototype.join"
+        "https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-iterator.prototype.join"
       ]
     },
     {
@@ -960,6 +987,19 @@
       "hasCompatRows": true,
       "spec": [
         "https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-iterator-helper-objects"
+      ]
+    },
+    {
+      "featureId": "iterator-zip-zipkeyed",
+      "featureName": "Iterator.zip() and Iterator.zipKeyed()",
+      "baselineStatus": false,
+      "snapshot": [],
+      "group": [
+        "iterators"
+      ],
+      "hasCompatRows": true,
+      "spec": [
+        "https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-iterator.zip"
       ]
     },
     {
@@ -1084,7 +1124,7 @@
       ],
       "hasCompatRows": true,
       "spec": [
-        "https://tc39.es/proposal-json-parse-with-source/#sec-json-object"
+        "https://tc39.es/ecma262/multipage/structured-data.html#sec-json-object"
       ]
     },
     {
@@ -1463,6 +1503,17 @@
       ]
     },
     {
+      "featureId": "retriable-module-loading",
+      "featureName": "Retriable module loading",
+      "baselineStatus": false,
+      "snapshot": [],
+      "group": [],
+      "hasCompatRows": true,
+      "spec": [
+        "https://html.spec.whatwg.org/multipage/webappapis.html#fetch-a-single-module-script"
+      ]
+    },
+    {
       "featureId": "serializable-errors",
       "featureName": "Serializable errors",
       "baselineStatus": false,
@@ -1702,6 +1753,17 @@
       "hasCompatRows": true,
       "spec": [
         "https://tc39.es/ecma262/multipage/text-processing.html#sec-string-objects"
+      ]
+    },
+    {
+      "featureId": "string-substr",
+      "featureName": "String substr()",
+      "baselineStatus": false,
+      "snapshot": [],
+      "group": [],
+      "hasCompatRows": true,
+      "spec": [
+        "https://tc39.es/ecma262/multipage/additional-ecmascript-features-for-web-browsers.html#sec-string.prototype.substr"
       ]
     },
     {
@@ -3715,6 +3777,19 @@
       ]
     },
     {
+      "compatKey": "javascript.builtins.BigInt.abs",
+      "featureId": "bigint-math",
+      "featureName": "BigInt math methods",
+      "baselineStatus": false,
+      "snapshot": [],
+      "group": [
+        "javascript"
+      ],
+      "sourceRefs": [
+        "javascript.builtins.BigInt.abs"
+      ]
+    },
+    {
       "compatKey": "javascript.builtins.BigInt.asIntN",
       "featureId": "bigint",
       "featureName": "BigInt",
@@ -3746,6 +3821,84 @@
       ],
       "sourceRefs": [
         "javascript.builtins.BigInt.asUintN"
+      ]
+    },
+    {
+      "compatKey": "javascript.builtins.BigInt.cbrt",
+      "featureId": "bigint-math",
+      "featureName": "BigInt math methods",
+      "baselineStatus": false,
+      "snapshot": [],
+      "group": [
+        "javascript"
+      ],
+      "sourceRefs": [
+        "javascript.builtins.BigInt.cbrt"
+      ]
+    },
+    {
+      "compatKey": "javascript.builtins.BigInt.max",
+      "featureId": "bigint-math",
+      "featureName": "BigInt math methods",
+      "baselineStatus": false,
+      "snapshot": [],
+      "group": [
+        "javascript"
+      ],
+      "sourceRefs": [
+        "javascript.builtins.BigInt.max"
+      ]
+    },
+    {
+      "compatKey": "javascript.builtins.BigInt.min",
+      "featureId": "bigint-math",
+      "featureName": "BigInt math methods",
+      "baselineStatus": false,
+      "snapshot": [],
+      "group": [
+        "javascript"
+      ],
+      "sourceRefs": [
+        "javascript.builtins.BigInt.min"
+      ]
+    },
+    {
+      "compatKey": "javascript.builtins.BigInt.pow",
+      "featureId": "bigint-math",
+      "featureName": "BigInt math methods",
+      "baselineStatus": false,
+      "snapshot": [],
+      "group": [
+        "javascript"
+      ],
+      "sourceRefs": [
+        "javascript.builtins.BigInt.pow"
+      ]
+    },
+    {
+      "compatKey": "javascript.builtins.BigInt.sign",
+      "featureId": "bigint-math",
+      "featureName": "BigInt math methods",
+      "baselineStatus": false,
+      "snapshot": [],
+      "group": [
+        "javascript"
+      ],
+      "sourceRefs": [
+        "javascript.builtins.BigInt.sign"
+      ]
+    },
+    {
+      "compatKey": "javascript.builtins.BigInt.sqrt",
+      "featureId": "bigint-math",
+      "featureName": "BigInt math methods",
+      "baselineStatus": false,
+      "snapshot": [],
+      "group": [
+        "javascript"
+      ],
+      "sourceRefs": [
+        "javascript.builtins.BigInt.sqrt"
       ]
     },
     {
@@ -8194,7 +8347,9 @@
       "compatKey": "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_trailingZeroDisplay_parameter",
       "featureId": "intl-plural-rules",
       "featureName": "Intl.PluralRules",
-      "baselineStatus": false,
+      "baselineStatus": "high",
+      "baselineLowDate": "2023-08-01",
+      "baselineHighDate": "2026-02-01",
       "snapshot": [],
       "group": [
         "intl"
@@ -8417,8 +8572,9 @@
       "compatKey": "javascript.builtins.Intl.Segmenter",
       "featureId": "intl-segmenter",
       "featureName": "Intl.Segmenter",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-04-16",
+      "baselineHighDate": "2026-10-16",
       "snapshot": [],
       "group": [
         "intl"
@@ -8431,8 +8587,9 @@
       "compatKey": "javascript.builtins.Intl.Segmenter.Segmenter",
       "featureId": "intl-segmenter",
       "featureName": "Intl.Segmenter",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-04-16",
+      "baselineHighDate": "2026-10-16",
       "snapshot": [],
       "group": [
         "intl"
@@ -8445,8 +8602,9 @@
       "compatKey": "javascript.builtins.Intl.Segmenter.resolvedOptions",
       "featureId": "intl-segmenter",
       "featureName": "Intl.Segmenter",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-04-16",
+      "baselineHighDate": "2026-10-16",
       "snapshot": [],
       "group": [
         "intl"
@@ -8459,8 +8617,9 @@
       "compatKey": "javascript.builtins.Intl.Segmenter.segment",
       "featureId": "intl-segmenter",
       "featureName": "Intl.Segmenter",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-04-16",
+      "baselineHighDate": "2026-10-16",
       "snapshot": [],
       "group": [
         "intl"
@@ -8473,8 +8632,9 @@
       "compatKey": "javascript.builtins.Intl.Segmenter.supportedLocalesOf",
       "featureId": "intl-segmenter",
       "featureName": "Intl.Segmenter",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-04-16",
+      "baselineHighDate": "2026-10-16",
       "snapshot": [],
       "group": [
         "intl"
@@ -8487,8 +8647,9 @@
       "compatKey": "javascript.builtins.Intl.Segments",
       "featureId": "intl-segmenter",
       "featureName": "Intl.Segmenter",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-04-16",
+      "baselineHighDate": "2026-10-16",
       "snapshot": [],
       "group": [
         "intl"
@@ -8501,8 +8662,9 @@
       "compatKey": "javascript.builtins.Intl.Segments.@@iterator",
       "featureId": "intl-segmenter",
       "featureName": "Intl.Segmenter",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-04-16",
+      "baselineHighDate": "2026-10-16",
       "snapshot": [],
       "group": [
         "intl"
@@ -8515,8 +8677,9 @@
       "compatKey": "javascript.builtins.Intl.Segments.containing",
       "featureId": "intl-segmenter",
       "featureName": "Intl.Segmenter",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-04-16",
+      "baselineHighDate": "2026-10-16",
       "snapshot": [],
       "group": [
         "intl"
@@ -8553,6 +8716,96 @@
       ],
       "sourceRefs": [
         "javascript.builtins.Intl.supportedValuesOf"
+      ]
+    },
+    {
+      "compatKey": "javascript.builtins.Intl.supportedValuesOf.key_parameter_calendar",
+      "featureId": "intl",
+      "featureName": "Intl",
+      "baselineStatus": "high",
+      "baselineLowDate": "2022-03-14",
+      "baselineHighDate": "2024-09-14",
+      "snapshot": [],
+      "group": [
+        "intl"
+      ],
+      "sourceRefs": [
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_calendar"
+      ]
+    },
+    {
+      "compatKey": "javascript.builtins.Intl.supportedValuesOf.key_parameter_collation",
+      "featureId": "intl",
+      "featureName": "Intl",
+      "baselineStatus": "high",
+      "baselineLowDate": "2022-03-14",
+      "baselineHighDate": "2024-09-14",
+      "snapshot": [],
+      "group": [
+        "intl"
+      ],
+      "sourceRefs": [
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_collation"
+      ]
+    },
+    {
+      "compatKey": "javascript.builtins.Intl.supportedValuesOf.key_parameter_currency",
+      "featureId": "intl",
+      "featureName": "Intl",
+      "baselineStatus": "high",
+      "baselineLowDate": "2022-03-14",
+      "baselineHighDate": "2024-09-14",
+      "snapshot": [],
+      "group": [
+        "intl"
+      ],
+      "sourceRefs": [
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_currency"
+      ]
+    },
+    {
+      "compatKey": "javascript.builtins.Intl.supportedValuesOf.key_parameter_numberingSystem",
+      "featureId": "intl",
+      "featureName": "Intl",
+      "baselineStatus": "high",
+      "baselineLowDate": "2022-03-14",
+      "baselineHighDate": "2024-09-14",
+      "snapshot": [],
+      "group": [
+        "intl"
+      ],
+      "sourceRefs": [
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_numberingSystem"
+      ]
+    },
+    {
+      "compatKey": "javascript.builtins.Intl.supportedValuesOf.key_parameter_timeZone",
+      "featureId": "intl",
+      "featureName": "Intl",
+      "baselineStatus": "high",
+      "baselineLowDate": "2022-03-14",
+      "baselineHighDate": "2024-09-14",
+      "snapshot": [],
+      "group": [
+        "intl"
+      ],
+      "sourceRefs": [
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_timeZone"
+      ]
+    },
+    {
+      "compatKey": "javascript.builtins.Intl.supportedValuesOf.key_parameter_unit",
+      "featureId": "intl",
+      "featureName": "Intl",
+      "baselineStatus": "high",
+      "baselineLowDate": "2022-03-14",
+      "baselineHighDate": "2024-09-14",
+      "snapshot": [],
+      "group": [
+        "intl"
+      ],
+      "sourceRefs": [
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_unit"
       ]
     },
     {
@@ -8727,6 +8980,19 @@
       ]
     },
     {
+      "compatKey": "javascript.builtins.Iterator.includes",
+      "featureId": "iterator-includes",
+      "featureName": "Iterator includes()",
+      "baselineStatus": false,
+      "snapshot": [],
+      "group": [
+        "iterators"
+      ],
+      "sourceRefs": [
+        "javascript.builtins.Iterator.includes"
+      ]
+    },
+    {
       "compatKey": "javascript.builtins.Iterator.join",
       "featureId": "iterator-join",
       "featureName": "Iterator join()",
@@ -8807,6 +9073,32 @@
       ],
       "sourceRefs": [
         "javascript.builtins.Iterator.toArray"
+      ]
+    },
+    {
+      "compatKey": "javascript.builtins.Iterator.zip",
+      "featureId": "iterator-zip-zipkeyed",
+      "featureName": "Iterator.zip() and Iterator.zipKeyed()",
+      "baselineStatus": false,
+      "snapshot": [],
+      "group": [
+        "iterators"
+      ],
+      "sourceRefs": [
+        "javascript.builtins.Iterator.zip"
+      ]
+    },
+    {
+      "compatKey": "javascript.builtins.Iterator.zipKeyed",
+      "featureId": "iterator-zip-zipkeyed",
+      "featureName": "Iterator.zip() and Iterator.zipKeyed()",
+      "baselineStatus": false,
+      "snapshot": [],
+      "group": [
+        "iterators"
+      ],
+      "sourceRefs": [
+        "javascript.builtins.Iterator.zipKeyed"
       ]
     },
     {
@@ -11389,8 +11681,8 @@
       "featureId": "proxy-reflect",
       "featureName": "Proxy and Reflect",
       "baselineStatus": "high",
-      "baselineLowDate": "2017-12-06",
-      "baselineHighDate": "2020-06-06",
+      "baselineLowDate": "2016-09-20",
+      "baselineHighDate": "2019-03-20",
       "snapshot": [
         "ecmascript-2015"
       ],
@@ -13430,13 +13722,11 @@
     },
     {
       "compatKey": "javascript.builtins.String.substr",
-      "featureId": "html-wrapper-methods",
-      "featureName": "HTML wrapper methods",
+      "featureId": "string-substr",
+      "featureName": "String substr()",
       "baselineStatus": false,
       "snapshot": [],
-      "group": [
-        "javascript"
-      ],
+      "group": [],
       "sourceRefs": [
         "javascript.builtins.String.substr"
       ]
@@ -20450,6 +20740,17 @@
       ]
     },
     {
+      "compatKey": "javascript.operators.import.http_errors_not_cached",
+      "featureId": "retriable-module-loading",
+      "featureName": "Retriable module loading",
+      "baselineStatus": false,
+      "snapshot": [],
+      "group": [],
+      "sourceRefs": [
+        "javascript.operators.import.http_errors_not_cached"
+      ]
+    },
+    {
       "compatKey": "javascript.operators.import.worker_support",
       "featureId": "js-modules-workers",
       "featureName": "JavaScript modules in workers",
@@ -22045,6 +22346,17 @@
       ],
       "sourceRefs": [
         "javascript.statements.import.defer"
+      ]
+    },
+    {
+      "compatKey": "javascript.statements.import.http_errors_not_cached",
+      "featureId": "retriable-module-loading",
+      "featureName": "Retriable module loading",
+      "baselineStatus": false,
+      "snapshot": [],
+      "group": [],
+      "sourceRefs": [
+        "javascript.statements.import.http_errors_not_cached"
       ]
     },
     {
