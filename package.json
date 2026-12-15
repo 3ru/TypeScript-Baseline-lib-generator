@@ -56,6 +56,8 @@
     },
     "devDependencies": {
         "@types/node": "24.10.0",
+        "web-consumer-types": "npm:@types/web@0.0.369",
+        "worker-consumer-types": "npm:@types/serviceworker@0.0.211",
         "yaml": "2.9.0"
     }
 }

@@ -89,7 +89,7 @@ jobs:
           RELEASE_NODE_EXECUTABLE: ${{ steps.release-tools.outputs.node }}
           RELEASE_NPM_EXECUTABLE: ${{ steps.release-tools.outputs.npm }}
         run: |
-          "$RELEASE_NODE_EXECUTABLE" --test test/packed-consumer-smoke.test.mjs
+          "$RELEASE_NODE_EXECUTABLE" --test test/packed-consumer-smoke.test.mjs test/packed-hosts.test.mjs
 
       - name: Verify immutable release artifact
         id: release-plan
