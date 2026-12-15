@@ -15,6 +15,9 @@ import {
     repoManifest,
     repoManifestPath,
     repoRoot,
+    runTsc,
+    writeJsonFile,
+    writeTextFile,
 } from "./helpers.mjs";
 
 /** @type {string[]} */
@@ -34,7 +37,7 @@ test("proposal generation follows the pinned TypeScript checkout declaration cor
     const packageLibSource = await verifyLibSource({ repoRoot, manifest: repoManifest });
 
     fs.cpSync(packageLibSource.libDirectory, targetLibDirectory, { recursive: true });
-    addUpstreamJsonDeclarations(targetLibDirectory);
+    addUpstreamDeclarations(targetLibDirectory);
     removePluralRulesCallSignature(path.join(targetLibDirectory, "lib.es2018.intl.d.ts"));
     removePluralRulesCallSignature(path.join(targetLibDirectory, "lib.es2020.intl.d.ts"));
     fs.mkdirSync(path.dirname(sentinelPath), { recursive: true });
@@ -53,14 +56,35 @@ test("proposal generation follows the pinned TypeScript checkout declaration cor
 
         assert.match(packageOutput, /\(locales\?: LocalesArgument, options\?: PluralRulesOptions\): PluralRules;/u);
         assert.equal(proposalOutputs[0], proposalOutputs[1]);
+        const selectRange = /selectRange\(start: number, end: number\): LDMLPluralRule;/u;
+        assert.doesNotMatch(packageOutput, selectRange);
+        assert.match(proposalOutputs[0], selectRange);
+        const yearRoot = path.join(path.dirname(proposals[0].outputPath), "year");
+        assert.doesNotMatch(fs.readFileSync(path.join(yearRoot, "2022", "index.d.ts"), "utf8"), selectRange);
+        assert.match(fs.readFileSync(path.join(yearRoot, "2023", "index.d.ts"), "utf8"), selectRange);
         assert.doesNotMatch(proposalOutputs[0], /\n\s*\(locales\?: [^\n]+PluralRulesOptions\): PluralRules;/u);
         assert.match(proposalOutputs[0], /new \(locales\?: LocalesArgument, options\?: PluralRulesOptions\): PluralRules;/u);
         assert.equal(fs.readFileSync(sentinelPath, "utf8"), "keep\n");
         assert.doesNotMatch(proposalOutputs[0], /rawJSON\(text|isRawJSON\(value|context: \{ source/u);
-        const yearOutput = fs.readFileSync(path.join(path.dirname(proposals[0].outputPath), "year", "2025", "index.d.ts"), "utf8");
+        const yearLib = path.join(yearRoot, "2025", "index.d.ts");
+        const yearOutput = fs.readFileSync(yearLib, "utf8");
         assert.match(yearOutput, /#isRawJson: unknown/u);
         assert.match(yearOutput, /rawJSON\(text: string\): RawJSON/u);
         assert.match(yearOutput, /context: \{ source\?: string \}/u);
+
+        writeTextFile(path.join(tempDirectory, "consumer.ts"), [
+            "const range: Intl.LDMLPluralRule = new Intl.PluralRules().selectRange(1, 2);",
+            "const iterator = Iterator.from([1, 2]);",
+            "type Absent<T extends never> = T;",
+            'type Instance = Absent<Extract<keyof typeof iterator, "join">>;',
+            'type Static = Absent<Extract<keyof typeof Iterator, "concat">>;',
+            'type Precise = Absent<Extract<keyof Math, "sumPrecise">>;',
+        ].join("\n"));
+        writeJsonFile(path.join(tempDirectory, "tsconfig.json"), {
+            compilerOptions: { noLib: true, strict: true, noEmit: true, types: [] },
+            files: [yearLib, "consumer.ts"],
+        });
+        runTsc(["-p", "."], { cwd: tempDirectory });
     }
     finally {
         for (const proposal of proposals) {
@@ -76,7 +100,7 @@ test("pinned proposal generation reads commit blobs instead of hidden working-tr
     const packageLibSource = await verifyLibSource({ repoRoot, manifest: repoManifest });
 
     fs.cpSync(packageLibSource.libDirectory, targetLibDirectory, { recursive: true });
-    addUpstreamJsonDeclarations(targetLibDirectory);
+    addUpstreamDeclarations(targetLibDirectory);
     execFileSync("git", ["init", "--quiet", "--initial-branch=main"], { cwd: typescriptDir });
     execFileSync("git", ["config", "user.email", "test@example.com"], { cwd: typescriptDir });
     execFileSync("git", ["config", "user.name", "Test"], { cwd: typescriptDir });
@@ -153,7 +177,36 @@ function removePluralRulesCallSignature(filePath) {
 }
 
 /** @param {string} libDirectory */
-function addUpstreamJsonDeclarations(libDirectory) {
+function addUpstreamDeclarations(libDirectory) {
+    fs.appendFileSync(path.join(libDirectory, "lib.es2023.intl.d.ts"), [
+        "declare namespace Intl {",
+        "    interface PluralRules {",
+        "        selectRange(start: number, end: number): LDMLPluralRule;",
+        "    }",
+        "}",
+        "",
+    ].join("\n"));
+    fs.writeFileSync(path.join(libDirectory, "lib.es2026.math.d.ts"), [
+        "interface Math {",
+        "    sumPrecise(items: Iterable<number>): number;",
+        "}",
+        "",
+    ].join("\n"));
+    fs.writeFileSync(path.join(libDirectory, "lib.es2026.iterator.d.ts"), [
+        "interface IteratorConstructor {",
+        "    concat<T>(...iterables: Iterable<T>[]): IteratorObject<T, undefined, unknown>;",
+        "}",
+        "",
+    ].join("\n"));
+    fs.appendFileSync(path.join(libDirectory, "lib.esnext.iterator.d.ts"), [
+        "export {};",
+        "declare global {",
+        "    interface IteratorObject<T, TReturn, TNext> {",
+        "        join(separator?: string): string;",
+        "    }",
+        "}",
+        "",
+    ].join("\n"));
     fs.writeFileSync(path.join(libDirectory, "lib.es2026.json.d.ts"), [
         "export {};",
         "declare class RawJSONInstance {",
