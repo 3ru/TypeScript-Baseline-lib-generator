@@ -49,4 +49,4 @@ jobs:
         if: ${{ hashFiles('release-artifact/package.tgz') != '' }}
         env:
           BASELINE_PACKAGE_TARBALL: release-artifact/package.tgz
-        run: node --test test/packed-consumer-smoke.test.mjs
+        run: node --test test/packed-consumer-smoke.test.mjs test/packed-hosts.test.mjs

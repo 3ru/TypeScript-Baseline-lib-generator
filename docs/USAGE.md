@@ -62,6 +62,29 @@ Configure both type packages:
 
 `@types/web` supplies `document`, `Window`, and other browser declarations. Those declarations are not filtered by this package: the Baseline check still applies only to the generated JavaScript built-ins. Keep your existing JSX settings if the project uses `.tsx` files.
 
+## I want a service worker without page globals
+
+Install the [service worker declarations](https://github.com/microsoft/TypeScript-DOM-lib-generator) in the worker project:
+
+```sh
+npm install --save-dev typescript@^7 typescript-baseline-lib @types/serviceworker
+```
+
+Give the worker its own project. The `fetch` handler can use `event.respondWith`, but `document` is not available.
+
+```json
+{
+  "compilerOptions": {
+    "noLib": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": false,
+    "types": ["typescript-baseline-lib", "serviceworker"]
+  },
+  "files": ["src/worker.ts"]
+}
+```
+
 ## I want a separate CI gate
 
 Keep the normal `tsconfig.json`. Create `tsconfig.baseline.json` for the Baseline gate:
@@ -95,6 +118,10 @@ Run the gate:
 ```sh
 npm run check:baseline
 ```
+
+If the root configuration only lists project references, extend the app configuration instead. For example, a Vite app can extend `./tsconfig.app.json`. Keep the app's file patterns and required types, such as `vite/client`. Run `npx tsc -p tsconfig.baseline.json --listFiles` and check that the output includes your source files and `baseline.d.ts`.
+
+Keep type-aware ESLint on the original project. With `noLib`, [`only-throw-error` can flag valid subclasses of `Error`](https://github.com/3ru/TypeScript-Baseline-lib-generator/issues/29).
 
 The child configuration replaces the inherited `types` and clears `lib` with `null`. Without that override, an inherited `lib` conflicts with `noLib` and TypeScript reports TS5053. Setting `skipLibCheck` to `false` also keeps declaration checking enabled when the parent configuration disables it. For browser source, install `@types/web` and use `"types": ["typescript-baseline-lib", "web"]`.
 
