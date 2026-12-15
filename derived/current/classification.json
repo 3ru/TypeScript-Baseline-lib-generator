@@ -17,10 +17,10 @@
     "alreadyExcludedUpstreamCount": 1,
     "managedCompatCount": 61,
     "managedCategoryCounts": {
-      "actionable_upstream_gap": 12,
+      "actionable_upstream_gap": 10,
       "handled_outside_lib": 3,
       "legacy_excluded": 14,
-      "tracked_by_canonical_lib": 28,
+      "tracked_by_canonical_lib": 30,
       "ts_settled_limitation": 4
     },
     "managedDeliveryCounts": {
@@ -29,9 +29,9 @@
       "exclude": 15
     },
     "managedUpstreamStateCounts": {
-      "actionable": 7,
+      "actionable": 5,
       "settled": 21,
-      "tracked": 33
+      "tracked": 35
     },
     "selectedUnitCount": 1454,
     "transformedUnitCount": 2
@@ -40,8 +40,8 @@
   "compatManagementRegistrySummary": {
     "kind": "typescript-baseline-lib/compat-management-registry",
     "schemaVersion": 1,
-    "sourceHash": "sha256-5aad0f5fa9d5a6b4b43e7ccc9ee8220eaf5d617bdfe3f6b31edebae55d7cb9c6",
-    "groupCount": 20,
+    "sourceHash": "sha256-92c20d292a0a742dc4d48731a52a94298ff5d5b1bdbdbddf151c547b1361b6d7",
+    "groupCount": 21,
     "managedCompatCount": 61
   },
   "classifiedCompatRows": [
@@ -8863,7 +8863,7 @@
         "category": "actionable_upstream_gap",
         "delivery": "defer-upstream",
         "upstreamState": "actionable",
-        "reason": "The current TypeScript lib does not model Intl.PluralRules selectRange and related rounding option fields that web-features tracks, and no direct upstream issue was confirmed in this audit.",
+        "reason": "TypeScript 7.0.2 and the pinned source do not declare these rounding options on Intl.PluralRulesOptions.",
         "sourceUrls": [
           "https://tc39.es/ecma402/2025/"
         ],
@@ -8899,7 +8899,7 @@
         "category": "actionable_upstream_gap",
         "delivery": "defer-upstream",
         "upstreamState": "actionable",
-        "reason": "The current TypeScript lib does not model Intl.PluralRules selectRange and related rounding option fields that web-features tracks, and no direct upstream issue was confirmed in this audit.",
+        "reason": "TypeScript 7.0.2 and the pinned source do not declare these rounding options on Intl.PluralRulesOptions.",
         "sourceUrls": [
           "https://tc39.es/ecma402/2025/"
         ],
@@ -8935,7 +8935,7 @@
         "category": "actionable_upstream_gap",
         "delivery": "defer-upstream",
         "upstreamState": "actionable",
-        "reason": "The current TypeScript lib does not model Intl.PluralRules selectRange and related rounding option fields that web-features tracks, and no direct upstream issue was confirmed in this audit.",
+        "reason": "TypeScript 7.0.2 and the pinned source do not declare these rounding options on Intl.PluralRulesOptions.",
         "sourceUrls": [
           "https://tc39.es/ecma402/2025/"
         ],
@@ -8969,7 +8969,7 @@
         "category": "actionable_upstream_gap",
         "delivery": "defer-upstream",
         "upstreamState": "actionable",
-        "reason": "The current TypeScript lib does not model Intl.PluralRules selectRange and related rounding option fields that web-features tracks, and no direct upstream issue was confirmed in this audit.",
+        "reason": "TypeScript 7.0.2 and the pinned source do not declare these rounding options on Intl.PluralRulesOptions.",
         "sourceUrls": [
           "https://tc39.es/ecma402/2025/"
         ],
@@ -9041,18 +9041,20 @@
       "transforms": [],
       "notes": "javascript.builtins.Intl.PluralRules.selectRange is not currently modeled as a dedicated member in TypeScript's lib declarations",
       "management": {
-        "groupId": "intl-plural-rules-upstream-gap",
-        "category": "actionable_upstream_gap",
+        "groupId": "intl-plural-rules-select-range-tracked",
+        "category": "tracked_by_canonical_lib",
         "delivery": "defer-upstream",
-        "upstreamState": "actionable",
-        "reason": "The current TypeScript lib does not model Intl.PluralRules selectRange and related rounding option fields that web-features tracks, and no direct upstream issue was confirmed in this audit.",
+        "upstreamState": "tracked",
+        "reason": "TypeScript 7.0.2 lacks Intl.PluralRules.prototype.selectRange. The pinned source declares it on Intl.PluralRules.",
         "sourceUrls": [
-          "https://tc39.es/ecma402/2025/"
+          "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.es2023.intl.d.ts",
+          "https://github.com/microsoft/TypeScript/pull/63424"
         ],
         "externalAction": {
-          "kind": "file-issue",
+          "kind": "watch-existing",
           "repo": "microsoft/TypeScript",
-          "note": "No direct TypeScript issue confirmed as of 2026-04-25. File a focused Domain: lib.d.ts issue after TS7 stabilization."
+          "targetUrl": "https://github.com/microsoft/TypeScript/pull/63424",
+          "note": "Remove the source-specific expectation once the npm library declares Intl.PluralRules.prototype.selectRange."
         },
         "expectedResolutionKinds": [
           "not-modeled-upstream"
@@ -9593,19 +9595,23 @@
       "notes": "javascript.builtins.Iterator.concat is not currently modeled as a dedicated member in TypeScript's lib declarations",
       "management": {
         "groupId": "iterator-concat-upstream-gap",
-        "category": "actionable_upstream_gap",
+        "category": "tracked_by_canonical_lib",
         "delivery": "defer-upstream",
-        "upstreamState": "actionable",
-        "reason": "Iterator.concat is standardized but the pinned TypeScript libraries do not yet expose its static constructor surface.",
+        "upstreamState": "tracked",
+        "reason": "TypeScript 7.0.2 lacks Iterator.concat. The pinned source declares it on IteratorConstructor.",
         "sourceUrls": [
-          "https://github.com/microsoft/TypeScript/blob/v6.0.3/src/lib/es2025.iterator.d.ts",
+          "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.es2026.iterator.d.ts",
           "https://github.com/tc39/proposal-iterator-sequencing"
         ],
         "externalAction": {
-          "kind": "file-issue",
+          "kind": "watch-existing",
           "repo": "microsoft/TypeScript",
-          "note": "Propose the canonical Iterator.concat declaration instead of defining a generator-owned substitute."
-        }
+          "targetUrl": "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.es2026.iterator.d.ts",
+          "note": "Remove the source-specific expectation once the npm library declares Iterator.concat."
+        },
+        "expectedResolutionKinds": [
+          "not-modeled-upstream"
+        ]
       }
     },
     {
@@ -9763,8 +9769,9 @@
         "category": "tracked_by_canonical_lib",
         "delivery": "defer-upstream",
         "upstreamState": "tracked",
-        "reason": "Iterator.join is tracked for TypeScript 7.1 but is absent from the pinned libraries.",
+        "reason": "TypeScript 7.0.2 lacks Iterator.prototype.join. The pinned source declares it on IteratorObject.",
         "sourceUrls": [
+          "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.esnext.iterator.d.ts",
           "https://github.com/microsoft/TypeScript/issues/63700",
           "https://tc39.es/proposal-iterator-join/#sec-iterator.prototype.join"
         ],
@@ -9772,7 +9779,7 @@
           "kind": "watch-existing",
           "repo": "microsoft/TypeScript",
           "targetUrl": "https://github.com/microsoft/TypeScript/issues/63700",
-          "note": "Update the mapping when the declaration lands."
+          "note": "Remove the source-specific expectation once the npm library declares Iterator.prototype.join."
         },
         "expectedResolutionKinds": [
           "not-modeled-upstream"
@@ -11409,15 +11416,20 @@
         "category": "tracked_by_canonical_lib",
         "delivery": "defer-upstream",
         "upstreamState": "tracked",
-        "reason": "Math.sumPrecise is still proposal-driven surface. The baseline generator should watch the proposal and eventual canonical lib adoption instead of defining it locally.",
+        "reason": "TypeScript 7.0.2 lacks Math.sumPrecise. The pinned source declares it on Math.",
         "sourceUrls": [
+          "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.es2026.math.d.ts",
           "https://github.com/tc39/proposal-math-sum"
         ],
         "externalAction": {
-          "kind": "watch-proposal",
-          "targetUrl": "https://github.com/tc39/proposal-math-sum",
-          "note": "Revisit once the proposal advances and TypeScript adopts a canonical lib surface."
-        }
+          "kind": "watch-existing",
+          "repo": "microsoft/TypeScript",
+          "targetUrl": "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.es2026.math.d.ts",
+          "note": "Remove the source-specific expectation once the npm library declares Math.sumPrecise."
+        },
+        "expectedResolutionKinds": [
+          "not-modeled-upstream"
+        ]
       }
     },
     {
