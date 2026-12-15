@@ -119,11 +119,11 @@ Run the gate:
 npm run check:baseline
 ```
 
-If the root configuration only lists project references, extend the app configuration instead. For example, a Vite app can extend `./tsconfig.app.json`. Keep the app's file patterns and required types, such as `vite/client`. Run `npx tsc -p tsconfig.baseline.json --listFiles` and check that the output includes your source files and `baseline.d.ts`.
+The child configuration replaces the inherited `types` and clears `lib` with `null`. Without that override, an inherited `lib` conflicts with `noLib` and TypeScript reports TS5053. Setting `skipLibCheck` to `false` also keeps declaration checking enabled when the parent configuration disables it. For browser source, install `@types/web` and use `"types": ["typescript-baseline-lib", "web"]`.
+
+If the root configuration only lists project references, extend the app configuration instead. For a Vite browser app, extend `./tsconfig.app.json`, omit `include` to inherit the app's file patterns, and set `"types": ["typescript-baseline-lib", "web", "vite/client"]`. Run `npx tsc -p tsconfig.baseline.json --listFiles` and check that the output includes your source files and `baseline.d.ts`.
 
 Keep type-aware ESLint on the original project. With `noLib`, [`only-throw-error` can flag valid subclasses of `Error`](https://github.com/3ru/TypeScript-Baseline-lib-generator/issues/29).
-
-The child configuration replaces the inherited `types` and clears `lib` with `null`. Without that override, an inherited `lib` conflicts with `noLib` and TypeScript reports TS5053. Setting `skipLibCheck` to `false` also keeps declaration checking enabled when the parent configuration disables it. For browser source, install `@types/web` and use `"types": ["typescript-baseline-lib", "web"]`.
 
 ## I want a shared package for browsers and Node.js
 
