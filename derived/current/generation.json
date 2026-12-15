@@ -16,15 +16,15 @@
   "inventoryOutputPath": "derived/current/inventory.json",
   "summary": {
     "sourceLibCount": 84,
-    "classifiedCompatCount": 1153,
-    "selectedUnitCount": 1922,
-    "completeContainerCount": 176,
-    "excludedUnitCount": 408,
+    "classifiedCompatCount": 1169,
+    "selectedUnitCount": 1945,
+    "completeContainerCount": 183,
+    "excludedUnitCount": 398,
     "preservedTypeOnlyUnitCount": 29,
     "transformedUnitCount": 2,
     "allowEntryCount": 15,
-    "allowEntryUnitCount": 118,
-    "allowSupportUnitCount": 73,
+    "allowEntryUnitCount": 108,
+    "allowSupportUnitCount": 60,
     "yearLibCount": 6
   },
   "sourceLibs": [
@@ -604,10 +604,6 @@
     },
     {
       "kind": "allow-support",
-      "outputPath": "generated/current/allow/_support/intl-segmenter.d.ts"
-    },
-    {
-      "kind": "allow-support",
       "outputPath": "generated/current/allow/_support/set-methods.d.ts"
     },
     {
@@ -895,7 +891,7 @@
       ]
     },
     {
-      "kind": "active",
+      "kind": "alias",
       "entryName": "intl-segmenter",
       "outputPath": "generated/current/allow/intl-segmenter/index.d.ts",
       "compatKeys": [
@@ -908,33 +904,8 @@
         "javascript.builtins.Intl.Segments.@@iterator",
         "javascript.builtins.Intl.Segments.containing"
       ],
-      "unitIds": [
-        "lib.es2022.intl.d.ts::Intl.Segmenter.<construct>::30",
-        "lib.es2022.intl.d.ts::Intl.Segmenter.prototype::29",
-        "lib.es2022.intl.d.ts::Intl.Segmenter.resolvedOptions::9",
-        "lib.es2022.intl.d.ts::Intl.Segmenter.segment::8",
-        "lib.es2022.intl.d.ts::Intl.Segmenter.supportedLocalesOf::31",
-        "lib.es2022.intl.d.ts::Intl.Segmenter::28",
-        "lib.es2022.intl.d.ts::Intl.Segmenter::7",
-        "lib.es2022.intl.d.ts::Intl.Segments.@@iterator::20",
-        "lib.es2022.intl.d.ts::Intl.Segments.containing::19",
-        "lib.es2022.intl.d.ts::Intl.Segments::18"
-      ],
-      "supportUnitIds": [
-        "lib.es2022.intl.d.ts::Intl.ResolvedSegmenterOptions.granularity::13",
-        "lib.es2022.intl.d.ts::Intl.ResolvedSegmenterOptions.locale::12",
-        "lib.es2022.intl.d.ts::Intl.ResolvedSegmenterOptions::11",
-        "lib.es2022.intl.d.ts::Intl.SegmentData.index::24",
-        "lib.es2022.intl.d.ts::Intl.SegmentData.input::25",
-        "lib.es2022.intl.d.ts::Intl.SegmentData.isWordLike::26",
-        "lib.es2022.intl.d.ts::Intl.SegmentData.segment::23",
-        "lib.es2022.intl.d.ts::Intl.SegmentData::22",
-        "lib.es2022.intl.d.ts::Intl.SegmentIterator.@@iterator::16",
-        "lib.es2022.intl.d.ts::Intl.SegmentIterator::15",
-        "lib.es2022.intl.d.ts::Intl.SegmenterOptions.granularity::5",
-        "lib.es2022.intl.d.ts::Intl.SegmenterOptions.localeMatcher::4",
-        "lib.es2022.intl.d.ts::Intl.SegmenterOptions::3"
-      ]
+      "unitIds": [],
+      "supportUnitIds": []
     },
     {
       "kind": "active",
@@ -2721,6 +2692,12 @@
         "javascript.builtins.Intl.RelativeTimeFormat.supportedLocalesOf",
         "javascript.builtins.Intl.getCanonicalLocales",
         "javascript.builtins.Intl.supportedValuesOf",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_calendar",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_collation",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_currency",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_numberingSystem",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_timeZone",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_unit",
         "javascript.builtins.Iterator",
         "javascript.builtins.Iterator.@@iterator",
         "javascript.builtins.JSON",
@@ -3439,6 +3416,12 @@
         "javascript.builtins.Intl.RelativeTimeFormat.supportedLocalesOf",
         "javascript.builtins.Intl.getCanonicalLocales",
         "javascript.builtins.Intl.supportedValuesOf",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_calendar",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_collation",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_currency",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_numberingSystem",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_timeZone",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_unit",
         "javascript.builtins.Iterator",
         "javascript.builtins.Iterator.@@iterator",
         "javascript.builtins.JSON",
@@ -3817,6 +3800,7 @@
         "javascript.builtins.GeneratorFunction.GeneratorFunction",
         "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_roundingMode_parameter",
         "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_roundingPriority_parameter",
+        "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_trailingZeroDisplay_parameter",
         "javascript.builtins.Intl.PluralRules.selectRange",
         "javascript.builtins.TypedArray.@@species",
         "javascript.builtins.globalThis",
@@ -4182,6 +4166,12 @@
         "javascript.builtins.Intl.Segments.containing",
         "javascript.builtins.Intl.getCanonicalLocales",
         "javascript.builtins.Intl.supportedValuesOf",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_calendar",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_collation",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_currency",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_numberingSystem",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_timeZone",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_unit",
         "javascript.builtins.Iterator",
         "javascript.builtins.Iterator.@@iterator",
         "javascript.builtins.JSON",
@@ -4574,6 +4564,7 @@
         "javascript.builtins.GeneratorFunction.GeneratorFunction",
         "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_roundingMode_parameter",
         "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_roundingPriority_parameter",
+        "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_trailingZeroDisplay_parameter",
         "javascript.builtins.Intl.PluralRules.selectRange",
         "javascript.builtins.TypedArray.@@species",
         "javascript.builtins.globalThis",
@@ -4953,6 +4944,12 @@
         "javascript.builtins.Intl.Segments.containing",
         "javascript.builtins.Intl.getCanonicalLocales",
         "javascript.builtins.Intl.supportedValuesOf",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_calendar",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_collation",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_currency",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_numberingSystem",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_timeZone",
+        "javascript.builtins.Intl.supportedValuesOf.key_parameter_unit",
         "javascript.builtins.Iterator",
         "javascript.builtins.Iterator.@@iterator",
         "javascript.builtins.Iterator.Iterator",
@@ -5370,6 +5367,7 @@
         "javascript.builtins.GeneratorFunction.GeneratorFunction",
         "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_roundingMode_parameter",
         "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_roundingPriority_parameter",
+        "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_trailingZeroDisplay_parameter",
         "javascript.builtins.Intl.PluralRules.selectRange",
         "javascript.builtins.JSON.isRawJSON",
         "javascript.builtins.JSON.rawJSON",
@@ -5477,67 +5475,6 @@
       "unitId": "lib.es2019.string.d.ts::String.trimRight::5",
       "compatKeys": [
         "javascript.builtins.String.trimRight"
-      ]
-    },
-    {
-      "unitId": "lib.es2022.intl.d.ts::Intl.Segmenter.<construct>::30",
-      "compatKeys": [
-        "javascript.builtins.Intl.Segmenter.Segmenter"
-      ]
-    },
-    {
-      "unitId": "lib.es2022.intl.d.ts::Intl.Segmenter.prototype::29",
-      "compatKeys": [
-        "javascript.builtins.Intl.Segmenter.Segmenter"
-      ]
-    },
-    {
-      "unitId": "lib.es2022.intl.d.ts::Intl.Segmenter.resolvedOptions::9",
-      "compatKeys": [
-        "javascript.builtins.Intl.Segmenter.resolvedOptions"
-      ]
-    },
-    {
-      "unitId": "lib.es2022.intl.d.ts::Intl.Segmenter.segment::8",
-      "compatKeys": [
-        "javascript.builtins.Intl.Segmenter.segment"
-      ]
-    },
-    {
-      "unitId": "lib.es2022.intl.d.ts::Intl.Segmenter.supportedLocalesOf::31",
-      "compatKeys": [
-        "javascript.builtins.Intl.Segmenter.supportedLocalesOf"
-      ]
-    },
-    {
-      "unitId": "lib.es2022.intl.d.ts::Intl.Segmenter::28",
-      "compatKeys": [
-        "javascript.builtins.Intl.Segmenter",
-        "javascript.builtins.Intl.Segmenter.Segmenter"
-      ]
-    },
-    {
-      "unitId": "lib.es2022.intl.d.ts::Intl.Segmenter::7",
-      "compatKeys": [
-        "javascript.builtins.Intl.Segmenter"
-      ]
-    },
-    {
-      "unitId": "lib.es2022.intl.d.ts::Intl.Segments.@@iterator::20",
-      "compatKeys": [
-        "javascript.builtins.Intl.Segments.@@iterator"
-      ]
-    },
-    {
-      "unitId": "lib.es2022.intl.d.ts::Intl.Segments.containing::19",
-      "compatKeys": [
-        "javascript.builtins.Intl.Segments.containing"
-      ]
-    },
-    {
-      "unitId": "lib.es2022.intl.d.ts::Intl.Segments::18",
-      "compatKeys": [
-        "javascript.builtins.Intl.Segments"
       ]
     },
     {

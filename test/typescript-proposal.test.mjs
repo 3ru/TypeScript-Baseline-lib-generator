@@ -76,8 +76,8 @@ test("proposal generation follows the pinned TypeScript checkout declaration cor
             "const range: Intl.LDMLPluralRule = new Intl.PluralRules().selectRange(1, 2);",
             "const iterator = Iterator.from([1, 2]);",
             "type Absent<T extends never> = T;",
-            'type Instance = Absent<Extract<keyof typeof iterator, "join">>;',
-            'type Static = Absent<Extract<keyof typeof Iterator, "concat">>;',
+            'type Instance = Absent<Extract<keyof typeof iterator, "join" | "includes">>;',
+            'type Static = Absent<Extract<keyof typeof Iterator, "concat" | "zip" | "zipKeyed">>;',
             'type Precise = Absent<Extract<keyof Math, "sumPrecise">>;',
         ].join("\n"));
         writeJsonFile(path.join(tempDirectory, "tsconfig.json"), {
@@ -203,6 +203,11 @@ function addUpstreamDeclarations(libDirectory) {
         "declare global {",
         "    interface IteratorObject<T, TReturn, TNext> {",
         "        join(separator?: string): string;",
+        "        includes(searchElement: T, skippedElements?: number): boolean;",
+        "    }",
+        "    interface IteratorConstructor {",
+        "        zip(iterables: readonly []): IteratorObject<never, undefined, unknown>;",
+        "        zipKeyed(iterables: object): IteratorObject<object, undefined, unknown>;",
         "    }",
         "}",
         "",

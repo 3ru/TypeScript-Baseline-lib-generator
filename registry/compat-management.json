@@ -630,6 +630,66 @@
             ]
         },
         {
+            "id": "bigint-math-tracked",
+            "category": "tracked_by_canonical_lib",
+            "delivery": "defer-upstream",
+            "upstreamState": "tracked",
+            "compatRoot": "BigInt",
+            "expectedResolutionKinds": [
+                "not-modeled-upstream"
+            ],
+            "reason": "Neither TypeScript 7.0.2 nor the pinned source declares these proposed BigInt methods.",
+            "sourceUrls": [
+                "https://github.com/tc39/proposals/blob/main/stage-1-proposals.md",
+                "https://github.com/tc39/proposal-bigint-math"
+            ],
+            "externalAction": {
+                "kind": "watch-proposal",
+                "targetUrl": "https://github.com/tc39/proposal-bigint-math",
+                "note": "Revisit these rows when TypeScript adds canonical declarations rather than synthesizing proposal signatures."
+            },
+            "compatKeys": [
+                "javascript.builtins.BigInt.abs",
+                "javascript.builtins.BigInt.cbrt",
+                "javascript.builtins.BigInt.max",
+                "javascript.builtins.BigInt.min",
+                "javascript.builtins.BigInt.pow",
+                "javascript.builtins.BigInt.sign",
+                "javascript.builtins.BigInt.sqrt"
+            ]
+        },
+        {
+            "id": "iterator-includes-and-joint-iteration-tracked",
+            "category": "tracked_by_canonical_lib",
+            "delivery": "defer-upstream",
+            "upstreamState": "tracked",
+            "compatRoot": "Iterator",
+            "expectedResolutionKinds": [
+                "not-modeled-upstream"
+            ],
+            "expectedResolutionKindsBySource": {
+                "microsoft/TypeScript": ["member"]
+            },
+            "reason": "TypeScript 7.0.2 lacks these methods. The pinned source declares them in lib.esnext.iterator.d.ts.",
+            "sourceUrls": [
+                "https://github.com/tc39/proposals/blob/main/finished-proposals.md",
+                "https://github.com/tc39/proposal-iterator-includes",
+                "https://github.com/tc39/proposal-joint-iteration",
+                "https://github.com/microsoft/TypeScript/pull/64095"
+            ],
+            "externalAction": {
+                "kind": "watch-existing",
+                "repo": "microsoft/TypeScript",
+                "targetUrl": "https://github.com/microsoft/TypeScript/pull/64095",
+                "note": "When npm supplies all three methods, expect member for both sources and remove the override in the same update."
+            },
+            "compatKeys": [
+                "javascript.builtins.Iterator.includes",
+                "javascript.builtins.Iterator.zip",
+                "javascript.builtins.Iterator.zipKeyed"
+            ]
+        },
+        {
             "id": "legacy-annex-b-excluded",
             "category": "legacy_excluded",
             "delivery": "exclude",

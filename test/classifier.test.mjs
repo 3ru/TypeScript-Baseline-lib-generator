@@ -700,6 +700,85 @@ test("typed array family fails closed when a known typed array loses its dataset
     );
 });
 
+const SUPPORTED_VALUES = "javascript.builtins.Intl.supportedValuesOf";
+const SUPPORTED_VALUES_ROWS = [
+    row(SUPPORTED_VALUES, "high"),
+    row(`${SUPPORTED_VALUES}.key_parameter_currency`, "high"),
+    row(`${SUPPORTED_VALUES}.key_parameter_unit`, "high"),
+];
+const SUPPORTED_VALUES_SOURCE = 'declare namespace Intl { function supportedValuesOf(key: "unit" | "currency"): string[]; }';
+
+test("Intl.supportedValuesOf keys share the canonical signature, including before its Baseline year", async () => {
+    for (const baselineTarget of ["high", "year:2019"]) {
+        const classification = await classifyFixture({
+            rows: SUPPORTED_VALUES_ROWS,
+            libSource: SUPPORTED_VALUES_SOURCE,
+            baselineTarget,
+        });
+        const root = findRow(classification, SUPPORTED_VALUES);
+        assert.equal(root.resolvedUnitIds.length, 1);
+        assert.equal(root.includeInTarget, baselineTarget === "high");
+
+        for (const { compatKey } of SUPPORTED_VALUES_ROWS.slice(1)) {
+            const key = findRow(classification, compatKey);
+            assert.equal(key.resolutionKind, "signature-compat");
+            assert.deepEqual(key.resolvedUnitIds, root.resolvedUnitIds);
+            assert.equal(key.includeInTarget, root.includeInTarget);
+        }
+    }
+});
+
+test("Intl.supportedValuesOf rejects missing rows, unmodeled literals, and signature drift", async () => {
+    const rows = SUPPORTED_VALUES_ROWS;
+    const libSource = SUPPORTED_VALUES_SOURCE;
+    await assert.rejects(
+        classifyFixture({ rows: rows.slice(1), libSource }),
+        /Expected one root function for .*supportedValuesOf/u,
+    );
+    await assert.rejects(
+        classifyFixture({ rows: rows.slice(0, -1), libSource }),
+        /Missing compat rows for .*key_parameter_unit/u,
+    );
+    await assert.rejects(
+        classifyFixture({ rows: [...rows, row(`${SUPPORTED_VALUES}.key_parameter_future`, "high")], libSource }),
+        /Missing key literal for .*key_parameter_future/u,
+    );
+    await assert.rejects(
+        classifyFixture({ rows, libSource: libSource.replace('"unit"', "string") }),
+        /Unexpected .*supportedValuesOf key type.*string/u,
+    );
+    await assert.rejects(
+        classifyFixture({ rows, libSource: libSource.replace("key:", "key?:") }),
+        /Expected a required key literal union/u,
+    );
+    await assert.rejects(
+        classifyFixture({ rows, libSource: libSource + "\n" + libSource.replace('"unit" | "currency"', "string") }),
+        /Expected one root function for .*supportedValuesOf/u,
+    );
+    await assert.rejects(
+        classifyFixture({
+            rows,
+            libSource,
+            additionalLibSources: { "lib.esnext.intl.d.ts": libSource.replace('"unit" | "currency"', "string") },
+        }),
+        /Expected one root function for .*supportedValuesOf/u,
+    );
+    await assert.rejects(
+        classifyFixture({ rows: [], libSource }),
+        /Expected one root function for .*supportedValuesOf/u,
+    );
+});
+
+test("Intl.supportedValuesOf rejects mixed key eligibility in year-specific output", async () => {
+    const rows = SUPPORTED_VALUES_ROWS.map(candidate => candidate.compatKey.endsWith("_unit")
+        ? { ...candidate, baselineLowDate: "2021-01-01" }
+        : candidate);
+    await assert.rejects(
+        classifyFixture({ rows, libSource: SUPPORTED_VALUES_SOURCE, baselineTarget: "year:2020" }),
+        /key_parameter_unit cannot be selected independently/u,
+    );
+});
+
 // The JSON.parse reviver context-argument verdict is pinned with a watchdog
 // that inspects the current lib signature, so it can't quietly become a lie
 // the day TypeScript models it.
