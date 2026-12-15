@@ -80,7 +80,11 @@ test("staged consumer smoke: stock tsc accepts supported baseline APIs and rejec
     const passPath = path.join(consumerDirectory, "consumer-pass.ts");
     writeTextFile(passPath, [
         "const reversed = [1, 2, 3].toReversed();",
-        "Intl.supportedValuesOf(\"currency\");",
+        "const keys = [\"calendar\", \"collation\", \"currency\", \"numberingSystem\", \"timeZone\", \"unit\"] as const;",
+        "keys.forEach(key => Intl.supportedValuesOf(key));",
+        "type UnsupportedKey = Extract<\"language\", Parameters<typeof Intl.supportedValuesOf>[0]>;",
+        "type CheckKey = __BaselineAssertNever<UnsupportedKey>;",
+        "new Intl.Segmenter(\"en\").segment(\"sample\").containing(0)?.segment;",
         "reversed.length;",
         "Promise.withResolvers<number>();",
         "Array.fromAsync([1, 2, 3]);",
