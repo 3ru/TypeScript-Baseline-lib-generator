@@ -55,6 +55,8 @@ Weekly data and TypeScript toolchain updates save an `update-diagnostics` workfl
 
 For registry drift, inspect each named compat key and its upstream declaration before changing `registry/compat-management.json`. Keep missing declarations separate from newly implemented declarations. Do not relax the checks just to make an update pass.
 
+When a TypeScript release adds a member that only the source checkout declared, set the group's `expectedResolutionKinds` to `["member"]` and remove its `microsoft/TypeScript` override. If only some keys changed, split the group first. Update the evidence and any test declarations that now duplicate the published types.
+
 For a TypeScript layout change, update the integration adapter and its fixtures. Keep proposal generation pinned to the recorded commit. Run `npm run validate`, then run `npm run test:typescript:gate` against that commit before retrying the toolchain workflow.
 
 Failed update jobs do not create pull requests. After merging a fix, start a new run on `main` using the commands above. GitHub's [Re-run jobs](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs) uses the original commit, so it can repeat a failure that is already fixed on `main`. Use it for a transient failure that does not require a repository change.
