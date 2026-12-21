@@ -108,7 +108,12 @@ test("module emission rejects cross-module local merges and preserves valid glob
 test("combining modules keeps global references distinct from local names and type parameters", async () => {
     const inventory = await inventoryFromSources({
         "lib.es5.d.ts": "interface Shared<T> { value: T; }",
-        "lib.es2025.a.d.ts": "export {}; interface Shared<T> { local: T; } declare global { type Private = Shared<number>; }",
+        "lib.es2025.a.d.ts": [
+            "export {};",
+            "interface Shared<T> { local: T; }",
+            "type Use<\\u005f_baseline_Shared> = Shared<number>;",
+            "declare global { type Private = Use<boolean>; }",
+        ].join("\n"),
         "lib.esnext.b.d.ts": [
             "export {};",
             "type Input<T> = Shared<T>;",
