@@ -51,7 +51,7 @@
         "ajv": "8.20.0",
         "typescript": "7.1.2",
         "typescript-next": "npm:typescript@7.2.0-dev.20261217.1",
-        "web-features": "3.50.0"
+        "web-features": "3.51.0"
     },
     "devDependencies": {
         "@types/node": "24.10.0",

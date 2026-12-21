@@ -1,11 +1,11 @@
 {
     "snapshot": {
         "name": "baseline-js",
-        "baselineDate": "2026-12-14",
+        "baselineDate": "2026-12-21",
         "generatorVersion": "0.0.1",
         "typescriptVersion": "7.1.2",
-        "webFeaturesPackageVersion": "3.50.0",
-        "webFeaturesGitHead": "c9491cf6789188dcf4432a77a8d8503cf88b0a23",
+        "webFeaturesPackageVersion": "3.51.0",
+        "webFeaturesGitHead": "975f1b58c18121726925b6fd9a7f8fa8cd0cd1dd",
         "typescriptNextVersion": "7.2.0-dev.20261217.1"
     },
     "toolchain": {
