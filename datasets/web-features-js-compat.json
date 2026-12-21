@@ -1,10 +1,10 @@
 {
   "snapshot": {
     "name": "baseline-js",
-    "baselineDate": "2026-12-14",
-    "extractedDate": "2026-12-14",
+    "baselineDate": "2026-12-21",
+    "extractedDate": "2026-12-21",
     "webFeaturesPackageName": "web-features",
-    "webFeaturesPackageVersion": "3.50.0"
+    "webFeaturesPackageVersion": "3.51.0"
   },
   "featureRows": [
     {
@@ -616,7 +616,8 @@
     {
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "hasCompatRows": true,
@@ -952,7 +953,8 @@
     {
       "featureId": "iterator-includes",
       "featureName": "Iterator includes()",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "iterators"
@@ -965,7 +967,8 @@
     {
       "featureId": "iterator-join",
       "featureName": "Iterator join()",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "iterators"
@@ -992,7 +995,8 @@
     {
       "featureId": "iterator-zip-zipkeyed",
       "featureName": "Iterator.zip() and Iterator.zipKeyed()",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "iterators"
@@ -1544,8 +1548,9 @@
     {
       "featureId": "set-methods",
       "featureName": "Set methods",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-06-11",
+      "baselineHighDate": "2026-12-11",
       "snapshot": [],
       "group": [
         "sets"
@@ -1857,7 +1862,8 @@
     {
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -1870,7 +1876,8 @@
     {
       "featureId": "text-modules",
       "featureName": "Text import attributes",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "js-modules"
@@ -3230,7 +3237,8 @@
       "compatKey": "javascript.builtins.AsyncDisposableStack",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -3241,7 +3249,8 @@
       "compatKey": "javascript.builtins.AsyncDisposableStack.@@asyncDispose",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -3252,7 +3261,8 @@
       "compatKey": "javascript.builtins.AsyncDisposableStack.AsyncDisposableStack",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -3263,7 +3273,8 @@
       "compatKey": "javascript.builtins.AsyncDisposableStack.adopt",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -3274,7 +3285,8 @@
       "compatKey": "javascript.builtins.AsyncDisposableStack.defer",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -3285,7 +3297,8 @@
       "compatKey": "javascript.builtins.AsyncDisposableStack.disposeAsync",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -3296,7 +3309,8 @@
       "compatKey": "javascript.builtins.AsyncDisposableStack.disposed",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -3307,7 +3321,8 @@
       "compatKey": "javascript.builtins.AsyncDisposableStack.move",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -3318,7 +3333,8 @@
       "compatKey": "javascript.builtins.AsyncDisposableStack.use",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -3482,7 +3498,8 @@
       "compatKey": "javascript.builtins.AsyncIterator.@@asyncDispose",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -5474,7 +5491,8 @@
       "compatKey": "javascript.builtins.Date.toTemporalInstant",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -5532,7 +5550,8 @@
       "compatKey": "javascript.builtins.DisposableStack",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -5543,7 +5562,8 @@
       "compatKey": "javascript.builtins.DisposableStack.@@dispose",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -5554,7 +5574,8 @@
       "compatKey": "javascript.builtins.DisposableStack.DisposableStack",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -5565,7 +5586,8 @@
       "compatKey": "javascript.builtins.DisposableStack.adopt",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -5576,7 +5598,8 @@
       "compatKey": "javascript.builtins.DisposableStack.defer",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -5587,7 +5610,8 @@
       "compatKey": "javascript.builtins.DisposableStack.dispose",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -5598,7 +5622,8 @@
       "compatKey": "javascript.builtins.DisposableStack.disposed",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -5609,7 +5634,8 @@
       "compatKey": "javascript.builtins.DisposableStack.move",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -5620,7 +5646,8 @@
       "compatKey": "javascript.builtins.DisposableStack.use",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -8829,7 +8856,8 @@
       "compatKey": "javascript.builtins.Iterator.@@dispose",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -8983,7 +9011,8 @@
       "compatKey": "javascript.builtins.Iterator.includes",
       "featureId": "iterator-includes",
       "featureName": "Iterator includes()",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "iterators"
@@ -8996,7 +9025,8 @@
       "compatKey": "javascript.builtins.Iterator.join",
       "featureId": "iterator-join",
       "featureName": "Iterator join()",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "iterators"
@@ -9079,7 +9109,8 @@
       "compatKey": "javascript.builtins.Iterator.zip",
       "featureId": "iterator-zip-zipkeyed",
       "featureName": "Iterator.zip() and Iterator.zipKeyed()",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "iterators"
@@ -9092,7 +9123,8 @@
       "compatKey": "javascript.builtins.Iterator.zipKeyed",
       "featureId": "iterator-zip-zipkeyed",
       "featureName": "Iterator.zip() and Iterator.zipKeyed()",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "iterators"
@@ -12740,8 +12772,9 @@
       "compatKey": "javascript.builtins.Set.difference",
       "featureId": "set-methods",
       "featureName": "Set methods",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-06-11",
+      "baselineHighDate": "2026-12-11",
       "snapshot": [],
       "group": [
         "sets"
@@ -12805,8 +12838,9 @@
       "compatKey": "javascript.builtins.Set.intersection",
       "featureId": "set-methods",
       "featureName": "Set methods",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-06-11",
+      "baselineHighDate": "2026-12-11",
       "snapshot": [],
       "group": [
         "sets"
@@ -12819,8 +12853,9 @@
       "compatKey": "javascript.builtins.Set.isDisjointFrom",
       "featureId": "set-methods",
       "featureName": "Set methods",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-06-11",
+      "baselineHighDate": "2026-12-11",
       "snapshot": [],
       "group": [
         "sets"
@@ -12833,8 +12868,9 @@
       "compatKey": "javascript.builtins.Set.isSubsetOf",
       "featureId": "set-methods",
       "featureName": "Set methods",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-06-11",
+      "baselineHighDate": "2026-12-11",
       "snapshot": [],
       "group": [
         "sets"
@@ -12847,8 +12883,9 @@
       "compatKey": "javascript.builtins.Set.isSupersetOf",
       "featureId": "set-methods",
       "featureName": "Set methods",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-06-11",
+      "baselineHighDate": "2026-12-11",
       "snapshot": [],
       "group": [
         "sets"
@@ -12912,8 +12949,9 @@
       "compatKey": "javascript.builtins.Set.symmetricDifference",
       "featureId": "set-methods",
       "featureName": "Set methods",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-06-11",
+      "baselineHighDate": "2026-12-11",
       "snapshot": [],
       "group": [
         "sets"
@@ -12926,8 +12964,9 @@
       "compatKey": "javascript.builtins.Set.union",
       "featureId": "set-methods",
       "featureName": "Set methods",
-      "baselineStatus": "low",
+      "baselineStatus": "high",
       "baselineLowDate": "2024-06-11",
+      "baselineHighDate": "2026-12-11",
       "snapshot": [],
       "group": [
         "sets"
@@ -13984,7 +14023,8 @@
       "compatKey": "javascript.builtins.SuppressedError",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -13995,7 +14035,8 @@
       "compatKey": "javascript.builtins.SuppressedError.SuppressedError",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -14006,7 +14047,8 @@
       "compatKey": "javascript.builtins.SuppressedError.error",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -14017,7 +14059,8 @@
       "compatKey": "javascript.builtins.SuppressedError.suppressed",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -14073,7 +14116,8 @@
       "compatKey": "javascript.builtins.Symbol.asyncDispose",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -14116,7 +14160,8 @@
       "compatKey": "javascript.builtins.Symbol.dispose",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -14423,7 +14468,8 @@
       "compatKey": "javascript.builtins.Temporal",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14436,7 +14482,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14449,7 +14496,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.Duration",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14462,7 +14510,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.abs",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14475,7 +14524,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.add",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14488,7 +14538,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.blank",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14501,7 +14552,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.compare",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14514,7 +14566,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.days",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14527,7 +14580,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.from",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14540,7 +14594,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.hours",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14553,7 +14608,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.microseconds",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14566,7 +14622,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.milliseconds",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14579,7 +14636,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.minutes",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14592,7 +14650,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.months",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14605,7 +14664,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.nanoseconds",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14618,7 +14678,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.negated",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14631,7 +14692,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.round",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14644,7 +14706,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.seconds",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14657,7 +14720,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.sign",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14670,7 +14734,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.subtract",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14683,7 +14748,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.toJSON",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14696,7 +14762,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.toLocaleString",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14709,7 +14776,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.toString",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14722,7 +14790,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.total",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14735,7 +14804,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.valueOf",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14748,7 +14818,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.weeks",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14761,7 +14832,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.with",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14774,7 +14846,8 @@
       "compatKey": "javascript.builtins.Temporal.Duration.years",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14787,7 +14860,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14800,7 +14874,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.Instant",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14813,7 +14888,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.add",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14826,7 +14902,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.compare",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14839,7 +14916,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.epochMilliseconds",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14852,7 +14930,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.epochNanoseconds",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14865,7 +14944,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.equals",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14878,7 +14958,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.from",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14891,7 +14972,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.fromEpochMilliseconds",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14904,7 +14986,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.fromEpochNanoseconds",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14917,7 +15000,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.round",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14930,7 +15014,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.since",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14943,7 +15028,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.subtract",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14956,7 +15042,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.toJSON",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14969,7 +15056,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.toLocaleString",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14982,7 +15070,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.toString",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -14995,7 +15084,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.toZonedDateTimeISO",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15008,7 +15098,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.until",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15021,7 +15112,8 @@
       "compatKey": "javascript.builtins.Temporal.Instant.valueOf",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15034,7 +15126,8 @@
       "compatKey": "javascript.builtins.Temporal.Now",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15047,7 +15140,8 @@
       "compatKey": "javascript.builtins.Temporal.Now.instant",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15060,7 +15154,8 @@
       "compatKey": "javascript.builtins.Temporal.Now.plainDateISO",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15073,7 +15168,8 @@
       "compatKey": "javascript.builtins.Temporal.Now.plainDateTimeISO",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15086,7 +15182,8 @@
       "compatKey": "javascript.builtins.Temporal.Now.plainTimeISO",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15099,7 +15196,8 @@
       "compatKey": "javascript.builtins.Temporal.Now.timeZoneId",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15112,7 +15210,8 @@
       "compatKey": "javascript.builtins.Temporal.Now.zonedDateTimeISO",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15125,7 +15224,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15138,7 +15238,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.PlainDate",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15151,7 +15252,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.add",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15164,7 +15266,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.calendarId",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15177,7 +15280,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.compare",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15190,7 +15294,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.day",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15203,7 +15308,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.dayOfWeek",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15216,7 +15322,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.dayOfYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15229,7 +15336,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.daysInMonth",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15242,7 +15350,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.daysInWeek",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15255,7 +15364,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.daysInYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15268,7 +15378,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.equals",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15281,7 +15392,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.era",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15294,7 +15406,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.eraYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15307,7 +15420,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.from",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15320,7 +15434,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.inLeapYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15333,7 +15448,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.month",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15346,7 +15462,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.monthCode",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15359,7 +15476,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.monthsInYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15372,7 +15490,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.since",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15385,7 +15504,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.subtract",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15398,7 +15518,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.toJSON",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15411,7 +15532,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.toLocaleString",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15424,7 +15546,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.toPlainDateTime",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15437,7 +15560,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.toPlainMonthDay",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15450,7 +15574,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.toPlainYearMonth",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15463,7 +15588,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.toString",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15476,7 +15602,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.toZonedDateTime",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15489,7 +15616,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.until",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15502,7 +15630,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.valueOf",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15515,7 +15644,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.weekOfYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15528,7 +15658,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.with",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15554,7 +15685,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.year",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15567,7 +15699,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDate.yearOfWeek",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15580,7 +15713,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15593,7 +15727,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.PlainDateTime",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15606,7 +15741,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.add",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15619,7 +15755,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.calendarId",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15632,7 +15769,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.compare",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15645,7 +15783,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.day",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15658,7 +15797,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.dayOfWeek",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15671,7 +15811,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.dayOfYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15684,7 +15825,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.daysInMonth",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15697,7 +15839,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.daysInWeek",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15710,7 +15853,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.daysInYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15723,7 +15867,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.equals",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15736,7 +15881,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.era",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15749,7 +15895,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.eraYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15762,7 +15909,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.from",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15775,7 +15923,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.hour",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15788,7 +15937,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.inLeapYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15801,7 +15951,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.microsecond",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15814,7 +15965,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.millisecond",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15827,7 +15979,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.minute",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15840,7 +15993,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.month",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15853,7 +16007,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.monthCode",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15866,7 +16021,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.monthsInYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15879,7 +16035,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.nanosecond",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15892,7 +16049,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.round",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15905,7 +16063,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.second",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15918,7 +16077,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.since",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15931,7 +16091,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.subtract",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15944,7 +16105,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.toJSON",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15957,7 +16119,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.toLocaleString",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15970,7 +16133,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.toPlainDate",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15983,7 +16147,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.toPlainTime",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -15996,7 +16161,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.toString",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16009,7 +16175,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.toZonedDateTime",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16022,7 +16189,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.until",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16035,7 +16203,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.valueOf",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16048,7 +16217,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.weekOfYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16061,7 +16231,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.with",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16087,7 +16258,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.withPlainTime",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16100,7 +16272,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.year",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16113,7 +16286,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainDateTime.yearOfWeek",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16126,7 +16300,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainMonthDay",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16139,7 +16314,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainMonthDay.PlainMonthDay",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16152,7 +16328,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainMonthDay.calendarId",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16165,7 +16342,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainMonthDay.day",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16178,7 +16356,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainMonthDay.equals",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16191,7 +16370,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainMonthDay.from",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16204,7 +16384,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainMonthDay.monthCode",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16217,7 +16398,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainMonthDay.toJSON",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16230,7 +16412,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainMonthDay.toLocaleString",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16243,7 +16426,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainMonthDay.toPlainDate",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16256,7 +16440,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainMonthDay.toString",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16269,7 +16454,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainMonthDay.valueOf",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16282,7 +16468,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainMonthDay.with",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16295,7 +16482,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16308,7 +16496,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.PlainTime",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16321,7 +16510,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.add",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16334,7 +16524,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.compare",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16347,7 +16538,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.equals",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16360,7 +16552,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.from",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16373,7 +16566,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.hour",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16386,7 +16580,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.microsecond",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16399,7 +16594,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.millisecond",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16412,7 +16608,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.minute",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16425,7 +16622,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.nanosecond",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16438,7 +16636,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.round",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16451,7 +16650,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.second",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16464,7 +16664,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.since",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16477,7 +16678,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.subtract",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16490,7 +16692,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.toJSON",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16503,7 +16706,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.toLocaleString",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16516,7 +16720,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.toString",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16529,7 +16734,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.until",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16542,7 +16748,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.valueOf",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16555,7 +16762,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainTime.with",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16568,7 +16776,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16581,7 +16790,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.PlainYearMonth",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16594,7 +16804,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.add",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16607,7 +16818,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.calendarId",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16620,7 +16832,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.compare",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16633,7 +16846,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.daysInMonth",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16646,7 +16860,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.daysInYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16659,7 +16874,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.equals",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16672,7 +16888,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.era",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16685,7 +16902,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.eraYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16698,7 +16916,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.from",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16711,7 +16930,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.inLeapYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16724,7 +16944,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.month",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16737,7 +16958,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.monthCode",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16750,7 +16972,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.monthsInYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16763,7 +16986,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.since",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16776,7 +17000,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.subtract",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16789,7 +17014,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.toJSON",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16802,7 +17028,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.toLocaleString",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16815,7 +17042,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.toPlainDate",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16828,7 +17056,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.toString",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16841,7 +17070,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.until",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16854,7 +17084,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.valueOf",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16867,7 +17098,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.with",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16880,7 +17112,8 @@
       "compatKey": "javascript.builtins.Temporal.PlainYearMonth.year",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16893,7 +17126,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16906,7 +17140,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.ZonedDateTime",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16919,7 +17154,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.add",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16932,7 +17168,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.calendarId",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16945,7 +17182,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.compare",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16958,7 +17196,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.day",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16971,7 +17210,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.dayOfWeek",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16984,7 +17224,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.dayOfYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -16997,7 +17238,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.daysInMonth",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17010,7 +17252,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.daysInWeek",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17023,7 +17266,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.daysInYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17036,7 +17280,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.epochMilliseconds",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17049,7 +17294,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.epochNanoseconds",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17062,7 +17308,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.equals",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17075,7 +17322,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.era",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17088,7 +17336,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.eraYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17101,7 +17350,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.from",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17114,7 +17364,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.getTimeZoneTransition",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17127,7 +17378,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.hour",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17140,7 +17392,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.hoursInDay",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17153,7 +17406,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.inLeapYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17166,7 +17420,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.microsecond",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17179,7 +17434,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.millisecond",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17192,7 +17448,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.minute",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17205,7 +17462,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.month",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17218,7 +17476,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.monthCode",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17231,7 +17490,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.monthsInYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17244,7 +17504,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.nanosecond",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17257,7 +17518,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.offset",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17270,7 +17532,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.offsetNanoseconds",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17283,7 +17546,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.round",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17296,7 +17560,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.second",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17309,7 +17574,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.since",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17322,7 +17588,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.startOfDay",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17335,7 +17602,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.subtract",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17348,7 +17616,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.timeZoneId",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17361,7 +17630,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.toInstant",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17374,7 +17644,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.toJSON",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17387,7 +17658,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.toLocaleString",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17400,7 +17672,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.toPlainDate",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17413,7 +17686,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.toPlainDateTime",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17426,7 +17700,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.toPlainTime",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17439,7 +17714,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.toString",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17452,7 +17728,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.until",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17465,7 +17742,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.valueOf",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17478,7 +17756,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.weekOfYear",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17491,7 +17770,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.with",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17517,7 +17797,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.withPlainTime",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17530,7 +17811,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.withTimeZone",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17543,7 +17825,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.year",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -17556,7 +17839,8 @@
       "compatKey": "javascript.builtins.Temporal.ZonedDateTime.yearOfWeek",
       "featureId": "temporal",
       "featureName": "Temporal",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "javascript"
@@ -21891,7 +22175,8 @@
       "compatKey": "javascript.statements.await_using",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [
@@ -22443,7 +22728,8 @@
       "compatKey": "javascript.statements.import.import_attributes.type_text",
       "featureId": "text-modules",
       "featureName": "Text import attributes",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [
         "js-modules"
@@ -22611,7 +22897,8 @@
       "compatKey": "javascript.statements.using",
       "featureId": "explicit-resource-management",
       "featureName": "Explicit resource management",
-      "baselineStatus": false,
+      "baselineStatus": "low",
+      "baselineLowDate": "2026-12-14",
       "snapshot": [],
       "group": [],
       "sourceRefs": [

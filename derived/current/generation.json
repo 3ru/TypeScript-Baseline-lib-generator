@@ -17,14 +17,14 @@
   "summary": {
     "sourceLibCount": 91,
     "classifiedCompatCount": 1169,
-    "selectedUnitCount": 1944,
-    "completeContainerCount": 183,
-    "excludedUnitCount": 415,
+    "selectedUnitCount": 1962,
+    "completeContainerCount": 184,
+    "excludedUnitCount": 401,
     "preservedTypeOnlyUnitCount": 29,
     "transformedUnitCount": 2,
     "allowEntryCount": 15,
-    "allowEntryUnitCount": 108,
-    "allowSupportUnitCount": 60,
+    "allowEntryUnitCount": 94,
+    "allowSupportUnitCount": 56,
     "yearLibCount": 6
   },
   "sourceLibs": [
@@ -645,10 +645,6 @@
       "outputPath": "generated/current/allow/_support/intl-duration-format.d.ts"
     },
     {
-      "kind": "allow-support",
-      "outputPath": "generated/current/allow/_support/set-methods.d.ts"
-    },
-    {
       "kind": "year-lib",
       "outputPath": "generated/current/year/2020/index.d.ts"
     },
@@ -1010,7 +1006,7 @@
       "supportUnitIds": []
     },
     {
-      "kind": "active",
+      "kind": "alias",
       "entryName": "set-methods",
       "outputPath": "generated/current/allow/set-methods/index.d.ts",
       "compatKeys": [
@@ -1022,28 +1018,8 @@
         "javascript.builtins.Set.symmetricDifference",
         "javascript.builtins.Set.union"
       ],
-      "unitIds": [
-        "lib.es2025.collection.d.ts::ReadonlySet.difference::18",
-        "lib.es2025.collection.d.ts::ReadonlySet.intersection::17",
-        "lib.es2025.collection.d.ts::ReadonlySet.isDisjointFrom::22",
-        "lib.es2025.collection.d.ts::ReadonlySet.isSubsetOf::20",
-        "lib.es2025.collection.d.ts::ReadonlySet.isSupersetOf::21",
-        "lib.es2025.collection.d.ts::ReadonlySet.symmetricDifference::19",
-        "lib.es2025.collection.d.ts::ReadonlySet.union::16",
-        "lib.es2025.collection.d.ts::Set.difference::9",
-        "lib.es2025.collection.d.ts::Set.intersection::8",
-        "lib.es2025.collection.d.ts::Set.isDisjointFrom::13",
-        "lib.es2025.collection.d.ts::Set.isSubsetOf::11",
-        "lib.es2025.collection.d.ts::Set.isSupersetOf::12",
-        "lib.es2025.collection.d.ts::Set.symmetricDifference::10",
-        "lib.es2025.collection.d.ts::Set.union::7"
-      ],
-      "supportUnitIds": [
-        "lib.es2025.collection.d.ts::ReadonlySetLike.has::3",
-        "lib.es2025.collection.d.ts::ReadonlySetLike.keys::2",
-        "lib.es2025.collection.d.ts::ReadonlySetLike.size::4",
-        "lib.es2025.collection.d.ts::ReadonlySetLike::1"
-      ]
+      "unitIds": [],
+      "supportUnitIds": []
     },
     {
       "kind": "alias",
@@ -5576,90 +5552,6 @@
       "unitId": "lib.es2024.sharedmemory.d.ts::SharedArrayBuffer.maxByteLength::7",
       "compatKeys": [
         "javascript.builtins.SharedArrayBuffer.maxByteLength"
-      ]
-    },
-    {
-      "unitId": "lib.es2025.collection.d.ts::ReadonlySet.difference::18",
-      "compatKeys": [
-        "javascript.builtins.Set.difference"
-      ]
-    },
-    {
-      "unitId": "lib.es2025.collection.d.ts::ReadonlySet.intersection::17",
-      "compatKeys": [
-        "javascript.builtins.Set.intersection"
-      ]
-    },
-    {
-      "unitId": "lib.es2025.collection.d.ts::ReadonlySet.isDisjointFrom::22",
-      "compatKeys": [
-        "javascript.builtins.Set.isDisjointFrom"
-      ]
-    },
-    {
-      "unitId": "lib.es2025.collection.d.ts::ReadonlySet.isSubsetOf::20",
-      "compatKeys": [
-        "javascript.builtins.Set.isSubsetOf"
-      ]
-    },
-    {
-      "unitId": "lib.es2025.collection.d.ts::ReadonlySet.isSupersetOf::21",
-      "compatKeys": [
-        "javascript.builtins.Set.isSupersetOf"
-      ]
-    },
-    {
-      "unitId": "lib.es2025.collection.d.ts::ReadonlySet.symmetricDifference::19",
-      "compatKeys": [
-        "javascript.builtins.Set.symmetricDifference"
-      ]
-    },
-    {
-      "unitId": "lib.es2025.collection.d.ts::ReadonlySet.union::16",
-      "compatKeys": [
-        "javascript.builtins.Set.union"
-      ]
-    },
-    {
-      "unitId": "lib.es2025.collection.d.ts::Set.difference::9",
-      "compatKeys": [
-        "javascript.builtins.Set.difference"
-      ]
-    },
-    {
-      "unitId": "lib.es2025.collection.d.ts::Set.intersection::8",
-      "compatKeys": [
-        "javascript.builtins.Set.intersection"
-      ]
-    },
-    {
-      "unitId": "lib.es2025.collection.d.ts::Set.isDisjointFrom::13",
-      "compatKeys": [
-        "javascript.builtins.Set.isDisjointFrom"
-      ]
-    },
-    {
-      "unitId": "lib.es2025.collection.d.ts::Set.isSubsetOf::11",
-      "compatKeys": [
-        "javascript.builtins.Set.isSubsetOf"
-      ]
-    },
-    {
-      "unitId": "lib.es2025.collection.d.ts::Set.isSupersetOf::12",
-      "compatKeys": [
-        "javascript.builtins.Set.isSupersetOf"
-      ]
-    },
-    {
-      "unitId": "lib.es2025.collection.d.ts::Set.symmetricDifference::10",
-      "compatKeys": [
-        "javascript.builtins.Set.symmetricDifference"
-      ]
-    },
-    {
-      "unitId": "lib.es2025.collection.d.ts::Set.union::7",
-      "compatKeys": [
-        "javascript.builtins.Set.union"
       ]
     },
     {
