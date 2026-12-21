@@ -4619,7 +4619,7 @@
     {
       "year": 2025,
       "outputPath": "generated/current/year/2025/index.d.ts",
-      "contentHash": "sha256-344d70efe692104a91435047776d1b60d4f1363a1ccd2953ee864838d019c1a9",
+      "contentHash": "sha256-900a59530c636cfa3b407172c2c2ecf093b31fc24d736244534c1f46398b44b5",
       "includedCompatKeys": [
         "javascript.builtins.AggregateError",
         "javascript.builtins.AggregateError.AggregateError",

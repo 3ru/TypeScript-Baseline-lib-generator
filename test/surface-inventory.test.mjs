@@ -105,6 +105,51 @@ test("module emission rejects cross-module local merges and preserves valid glob
     assert.deepEqual(typecheck([generatedPath, probePath]), []);
 });
 
+test("combining modules keeps global references distinct from local names and type parameters", async () => {
+    const inventory = await inventoryFromSources({
+        "lib.es5.d.ts": "interface Shared<T> { value: T; }",
+        "lib.es2025.a.d.ts": "export {}; interface Shared<T> { local: T; } declare global { type Private = Shared<number>; }",
+        "lib.esnext.b.d.ts": [
+            "export {};",
+            "type Input<T> = Shared<T>;",
+            "type Identity<Shared> = Shared;",
+            "declare global { type Public = [Input<number>, Identity<string>, globalThis.Shared<boolean>]; }",
+        ].join("\n"),
+    });
+    const directory = createTempDirectory(tempDirectories);
+    const probe = path.join(directory, "consumer.ts");
+    const combined = path.join(directory, "combined.d.ts");
+    fs.writeFileSync(probe, [
+        "declare const x: Private, y: Public;",
+        "const p: number = x.local;",
+        "const a: number = y[0].value;",
+        "const b: string = y[1];",
+        "const c: boolean = y[2].value;",
+    ].join("\n"));
+    fs.writeFileSync(combined, emitSelectedUnits({ inventory, selectedUnitIds: inventory.units.map(unit => unit.id) }));
+    assert.deepEqual(typecheck([...inventory.files.map(file => file.sourcePath), probe]), []);
+    assert.deepEqual(typecheck([combined, probe]), []);
+});
+
+test("excluded declarations cannot shadow a global or another module's local", async () => {
+    const inventory = await inventoryFromSources({
+        "lib.es5.d.ts": "interface Shared { value: string; }",
+        "lib.es2025.a.d.ts": "export {}; type Shared = number; declare global { type Public = globalThis.Shared; }",
+        "lib.esnext.b.d.ts": "export {}; type Shared = boolean; declare global { type Private = Shared; }",
+    });
+    const excluded = inventory.units.filter(unit => unit.libFileName === "lib.es2025.a.d.ts" && unit.symbolName === "Shared");
+    const directory = createTempDirectory(tempDirectories);
+    const combined = path.join(directory, "combined.d.ts");
+    const probe = path.join(directory, "consumer.ts");
+    fs.writeFileSync(combined, emitSelectedUnits({
+        inventory,
+        selectedUnitIds: inventory.units.filter(unit => !excluded.includes(unit)).map(unit => unit.id),
+        excludedUnitIds: new Set(excluded.map(unit => unit.id)),
+    }));
+    fs.writeFileSync(probe, "declare const a: Public, b: Private; const x: string = a.value; const y: boolean = b;");
+    assert.deepEqual(typecheck([combined, probe]), []);
+});
+
 test("a module-local namespace named global cannot merge across source files", async () => {
     const inventory = await inventoryFromSources({
         "lib.es2025.a.d.ts": "export {}; declare namespace global { interface Helper { a: string; } } declare global { interface AuditA { value: global.Helper; } }",
