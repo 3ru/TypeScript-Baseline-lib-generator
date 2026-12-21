@@ -148,7 +148,13 @@ test("the next January snapshot emits the current year without changing the roll
     runGenerate(fixture.manifestPath);
     assert.equal(readJsonFile(fixture.generationOutputPath).yearEntries.at(-1).year, year);
     const yearLib = path.join(fixture.outputRoot, "generated", "year", String(year), "index.d.ts");
-    runTscOnAll(["--strict", "--noEmit", "--noLib", yearLib]);
+    const probe = path.join(directory, "iterator.ts");
+    writeTextFile(probe, [
+        "declare const input: Iterator<number>;",
+        "Iterator.zip([input]);",
+        "const rows: { value: number }[] = Iterator.zipKeyed({ value: input }).toArray();",
+    ].join("\n"));
+    runTscOnAll(["--strict", "--noEmit", "--noLib", yearLib, probe]);
     assert.equal(fs.readFileSync(fixture.topLevelOutputPath, "utf8"), fs.readFileSync(repoGeneratedLibPath, "utf8"));
 });
 
