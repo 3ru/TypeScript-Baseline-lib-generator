@@ -69,6 +69,34 @@ function requireMemberUnit(inventory, memberKey) {
     return units[0];
 }
 
+test("a UTF-8 BOM cannot shift the selection to an excluded member", async () => {
+    const inventory = await createFixtureInventory(createTempDirectory(tempDirectories), {
+        "lib.es5.d.ts": "\uFEFFinterface X{a:string;b:number;}",
+    });
+    const output = emitSelectedUnits({
+        inventory,
+        selectedUnitIds: [requireMemberUnit(inventory, "X::b").id],
+        excludedUnitIds: new Set([requireMemberUnit(inventory, "X::a").id]),
+    });
+    assert.match(output, /interface X\{\s*b:number;\s*\}/u);
+});
+
+test("declaration selection cannot enable a reference or disable type checking", async () => {
+    for (const directive of ['/// <reference lib="es2025.collection" />', "// @ts-nocheck", "/// @TS-NOCHECK"]) {
+        const inventory = await createFixtureInventory(createTempDirectory(tempDirectories), {
+            "lib.es5.d.ts": [
+                "interface Dropped {}",
+                directive,
+                "interface Kept { value: string; }",
+            ].join("\n"),
+        });
+        assert.throws(() => emitSelectedUnits({
+            inventory,
+            selectedUnitIds: [requireMemberUnit(inventory, "Kept::value").id],
+        }), /directive/u, directive);
+    }
+});
+
 test("complete-container emission never includes excluded member units", async () => {
     const tempDirectory = createTempDirectory(tempDirectories);
 
@@ -115,7 +143,7 @@ test("complete-container emission never includes excluded member units", async (
     assert.doesNotMatch(restricted, /bad\(\): void;/);
 });
 
-test("whole-file preserved libs fail closed when they contain excluded units", async () => {
+test("module helpers stay local while global augmentations emit only selected members", async () => {
     const tempDirectory = createTempDirectory(tempDirectories);
 
     const inventory = await createFixtureInventory(tempDirectory, {
@@ -123,28 +151,29 @@ test("whole-file preserved libs fail closed when they contain excluded units", a
             "export {};",
             "declare global {",
             "    interface GlobalWidget {",
-            "        safe(): void;",
+            "        safe(): Local;",
+            "        unclassified(): void;",
             "        risky(): void;",
             "    }",
             "}",
-            "",
+            "interface Local { value: number; }",
         ].join("\n"),
     });
-
-    const fileRecord = inventory.fileByLibFileName.get("lib.esnext.widget.d.ts");
-    assert.ok(fileRecord?.preserveWholeFile, "fixture file must be whole-file preserved");
     const safeMember = requireMemberUnit(inventory, "GlobalWidget::safe");
     const riskyMember = requireMemberUnit(inventory, "GlobalWidget::risky");
 
-    assert.throws(
-        () =>
-            emitSelectedUnits({
-                inventory,
-                selectedUnitIds: [safeMember.id],
-                excludedUnitIds: new Set([riskyMember.id]),
-            }),
-        /Cannot emit whole-file lib lib\.esnext\.widget\.d\.ts/,
-    );
+    const emittedUnitIds = new Set();
+    const output = emitSelectedUnits({
+        inventory,
+        selectedUnitIds: [safeMember.id],
+        excludedUnitIds: new Set([riskyMember.id]),
+        emittedUnitIds,
+    });
+    assert.match(output, /safe\(\): Local;/u);
+    assert.match(output, /interface Local\s*\{\s*value: number;/u);
+    assert.doesNotMatch(output, /risky|unclassified/u);
+    assert.ok(emittedUnitIds.has(safeMember.id));
+    assert.ok(!emittedUnitIds.has(requireMemberUnit(inventory, "GlobalWidget::unclassified").id));
 });
 
 test("resolveExcludedUnits bans surface-defining exclusions but keeps shared and qualifier-tracked units", () => {
@@ -336,7 +365,7 @@ test("runtime provenance rejects unclaimed members and accepts explicit compiler
     });
 });
 
-test("runtime provenance audits every unit emitted from a whole-file lib", async () => {
+test("runtime provenance audits every member of a complete global augmentation", async () => {
     const tempDirectory = createTempDirectory(tempDirectories);
 
     const inventory = await createFixtureInventory(tempDirectory, {
@@ -369,7 +398,7 @@ test("runtime provenance audits every unit emitted from a whole-file lib", async
         () => assertRuntimeDeclarationProvenance({
             inventory,
             selectedUnitIds: [widgetDeclaration.id, widgetValue.id, supportedMember.id],
-            completeContainerUnitIds: new Set(),
+            completeContainerUnitIds: new Set([widgetDeclaration.id]),
             excludedUnitIds: new Set(),
             classifiedCompatRows: [
                 {
@@ -407,6 +436,7 @@ test("surface inventory rejects module boundaries in built-in lib inputs", async
         "/// <reference path=\"./allow/poison/index.d.ts\" />",
         "/// <reference types=\"poison\" />",
         "/// <amd-dependency path=\"poison\" />",
+        "/// <amd-module name=\"poison\" />",
     ]) {
         const tempDirectory = createTempDirectory(tempDirectories);
         await assert.rejects(
@@ -423,15 +453,18 @@ test("surface inventory parses and strips TypeScript-valid lib reference syntax"
 
     const inventory = await createFixtureInventory(tempDirectory, {
         "lib.esnext.widget.d.ts": [
+            '/// <amd-module-info name="doc" />',
             "/// <reference LIB = 'es2015.iterable' />",
+            "/// <reference lib=\"es5\" />",
+            "/** Keep this documentation. */",
             "interface Widget {}",
             "",
-        ].join("\n"),
+        ].join("\r"),
     });
 
     const fileRecord = inventory.fileByLibFileName.get("lib.esnext.widget.d.ts");
     const widget = (inventory.declarationUnitsBySymbol.get("Widget") ?? [])[0];
-    assert.deepEqual(fileRecord?.referenceLibs, ["es2015.iterable"]);
+    assert.deepEqual(fileRecord?.referenceLibs, ["es2015.iterable", "es5"]);
     assert.ok(widget);
 
     const output = emitSelectedUnits({
@@ -439,6 +472,6 @@ test("surface inventory parses and strips TypeScript-valid lib reference syntax"
         selectedUnitIds: [widget.id],
     });
 
-    assert.match(output, /interface Widget/u);
+    assert.match(output, /Keep this documentation\. \*\/\s+interface Widget/u);
     assert.doesNotMatch(output, /reference\s+LIB/iu);
 });

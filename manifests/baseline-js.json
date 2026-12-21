@@ -3,20 +3,20 @@
         "name": "baseline-js",
         "baselineDate": "2026-12-14",
         "generatorVersion": "0.0.1",
-        "typescriptVersion": "7.0.2",
+        "typescriptVersion": "7.1.2",
         "webFeaturesPackageVersion": "3.50.0",
         "webFeaturesGitHead": "c9491cf6789188dcf4432a77a8d8503cf88b0a23",
-        "typescriptStradaVersion": "6.0.3"
+        "typescriptNextVersion": "7.2.0-dev.20261217.1"
     },
     "toolchain": {
         "typescriptPackage": "typescript",
-        "typescriptStradaPackage": "typescript-strada",
+        "typescriptNextPackage": "typescript-next",
         "webFeaturesPackage": "web-features"
     },
     "typescriptSource": {
         "repository": "https://github.com/microsoft/TypeScript.git",
         "ref": "main",
-        "commit": "5b5c3cf247c8da59b67ab5c97e5265fa2990fe45"
+        "commit": "fa381208a351c8293d38ea796aed80374e92b87a"
     },
     "baselineTarget": "high",
     "dataset": "../datasets/web-features-js-compat.json",
@@ -41,7 +41,7 @@
             "darwin-arm64",
             "win32-x64"
         ],
-        "libContentHash": "sha256-bc4de3c01fd5e0499aa13f277bc88818adb4cb549935e8b15b5ecb86b9c73f0a",
-        "libFileCount": 108
+        "libContentHash": "sha256-52e820f08215943ceff3ef78381ef7273e9341539cf01157bebe39cb4a2899d0",
+        "libFileCount": 116
     }
 }

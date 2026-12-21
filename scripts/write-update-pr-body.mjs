@@ -259,7 +259,7 @@ export function renderUpdateMarkdown(summary) {
         `- web-features package: ${formatTransition(summary.snapshot.previous?.webFeaturesPackageVersion, summary.snapshot.current.webFeaturesPackageVersion)}`,
         `- web-features gitHead: ${formatTransition(summary.snapshot.previous?.webFeaturesGitHead, summary.snapshot.current.webFeaturesGitHead)}`,
         `- TypeScript package: ${formatTransition(summary.snapshot.previous?.typescriptVersion, summary.snapshot.current.typescriptVersion)}`,
-        `- TypeScript Strada compat package: ${formatTransition(summary.snapshot.previous?.typescriptStradaVersion, summary.snapshot.current.typescriptStradaVersion)}`,
+        `- TypeScript next: ${formatTransition(summary.snapshot.previous?.typescriptNextVersion, summary.snapshot.current.typescriptNextVersion)}`,
         `- Lib source content hash: ${formatTransition(summary.previousManifest?.libSource?.libContentHash, summary.currentManifest.libSource?.libContentHash)}`,
         `- TypeScript source ref: ${formatTransition(summary.previousManifest?.typescriptSource?.ref, summary.currentManifest.typescriptSource?.ref)}`,
         `- TypeScript source commit: ${formatTransition(summary.previousManifest?.typescriptSource?.commit, summary.currentManifest.typescriptSource?.commit)}`,

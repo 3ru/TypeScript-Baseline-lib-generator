@@ -19,7 +19,7 @@ See the Apache Version 2.0 License for specific language governing permissions
 and limitations under the License.
 ***************************************************************************** */
 /////////////////////////////
-// lib.esnext.collection.d.ts
+// lib.es2026.collection.d.ts
 /////////////////////////////
 interface Map<K, V> {
     /**

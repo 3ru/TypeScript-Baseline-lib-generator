@@ -16,10 +16,8 @@ import {
     stageBaselinePackage,
     createTempDirectory,
     runNpm,
-    runTsc,
-    runTscExpectFailure,
-    runTscStrada,
-    runTscStradaExpectFailure,
+    runTscOnAll,
+    typeScriptCompilers,
     writeJsonFile,
     writeTextFile,
 } from "./helpers.mjs";
@@ -95,10 +93,7 @@ test("staged consumer smoke: stock tsc accepts supported baseline APIs and rejec
         "",
     ].join("\n"));
 
-    // Consumers will run a mix of TypeScript 6 and 7 for now,
-    // so pin that the staged package passes under both toolchains.
-    runTsc(["-p", path.join(consumerDirectory, "tsconfig.json")], { cwd: consumerDirectory });
-    runTscStrada(["-p", path.join(consumerDirectory, "tsconfig.json")], { cwd: consumerDirectory });
+    runTscOnAll(["-p", path.join(consumerDirectory, "tsconfig.json")], { cwd: consumerDirectory });
 
     // Verify excluded APIs by deriving the "currently excluded" probes from the
     // checked-in classification rather than hardcoding them. When a Baseline
@@ -116,19 +111,12 @@ test("staged consumer smoke: stock tsc accepts supported baseline APIs and rejec
         files: ["consumer-fail.ts"],
     });
 
-    const failure = runTscExpectFailure(["-p", path.join(consumerDirectory, "tsconfig.fail.json")], { cwd: consumerDirectory });
-    assert.equal(failure.ok, false);
+    for (const compiler of typeScriptCompilers) {
+        const failure = compiler.expectFailure(["-p", path.join(consumerDirectory, "tsconfig.fail.json")], { cwd: consumerDirectory });
+        assert.equal(failure.ok, false);
 
-    for (const probe of negativeProbes) {
-        assert.match(failure.output, probe.errorPattern, `expected excluded probe ${probe.compatKey} to fail compilation`);
-    }
-
-    // Pin that excluded APIs fail the same way under Strada too (a leak is
-    // caught by either checker).
-    const stradaFailure = runTscStradaExpectFailure(["-p", path.join(consumerDirectory, "tsconfig.fail.json")], { cwd: consumerDirectory });
-    assert.equal(stradaFailure.ok, false);
-
-    for (const probe of negativeProbes) {
-        assert.match(stradaFailure.output, probe.errorPattern, `expected excluded probe ${probe.compatKey} to fail compilation under strada`);
+        for (const probe of negativeProbes) {
+            assert.match(failure.output, probe.errorPattern, `${compiler.packageName} did not reject ${probe.compatKey}`);
+        }
     }
 });

@@ -240,7 +240,7 @@ test("malformed dataset inputs make a successful command report incomplete", () 
 test("update workflows keep checks blocking and collect candidate diagnostics before creating a pull request", () => {
     for (const name of ["weekly-update.yml", "typescript-update.yml"]) {
         const workflow = parse(fs.readFileSync(path.join(repoRoot, ".github", "workflows", name), "utf8"));
-        /** @type {Array<{ id?: string; run?: string; if?: string; uses?: string; with?: { path?: string; "include-hidden-files"?: boolean; }; "continue-on-error"?: boolean; }>} */
+        /** @type {Array<{ id?: string; run?: string; if?: string; uses?: string; with?: { token?: string; "persist-credentials"?: boolean; path?: string; "include-hidden-files"?: boolean; }; "continue-on-error"?: boolean; }>} */
         const steps = workflow.jobs.update.steps;
         const reportIndex = steps.findIndex(step => step.run === "node scripts/update-diagnostics.mjs report");
         const pullRequestIndex = steps.findIndex(step => step.id === "pull-request");
@@ -251,6 +251,8 @@ test("update workflows keep checks blocking and collect candidate diagnostics be
         assert.equal(upload?.with?.path, ".tmp/update-diagnostics");
         assert.equal(upload?.with?.["include-hidden-files"], true);
         assert.equal(steps[pullRequestIndex].if, undefined);
+        assert.equal(steps[pullRequestIndex].with?.token, "${{ github.token }}");
+        assert.equal(steps.find(step => step.id === "checkout")?.with?.["persist-credentials"], false);
 
         for (const step of steps.filter(step => step.run?.includes("update-diagnostics.mjs run"))) {
             assert.ok(steps.indexOf(step) < reportIndex, `${name}: ${step.id} runs after diagnostics`);

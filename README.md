@@ -4,7 +4,7 @@ Catch JavaScript API calls that are too new for your Baseline target. `typescrip
 
 TypeScript's `ESNext` lib can accept APIs that your supported browsers cannot run. This package selects declarations from TypeScript using per-API data from `web-features`. By default, it includes Baseline Widely available APIs: those supported across the Baseline core browsers for at least 30 months.
 
-In the October 2026 snapshot, TypeScript accepts `.at()` but reports an error for `Promise.try()`:
+With this configuration, TypeScript accepts `.at()` but reports an error for `Promise.try()`:
 
 ```ts
 ["a", "b"].at(-1);
@@ -15,7 +15,7 @@ Use it to check browser code or shared JavaScript modules before shipping. It ch
 
 ## Get started
 
-The package supports TypeScript 6 and 7. Install it with TypeScript:
+The package supports stable TypeScript 7 releases (`>=7 <8`). Install both packages:
 
 ```sh
 npm install --save-dev typescript@^7 typescript-baseline-lib
@@ -67,6 +67,8 @@ For syntax and Web API checks, use [eslint-plugin-baseline-js](https://github.co
 
 ## Work on the generator
 
-This repository generates the npm package from pinned TypeScript and `web-features` inputs. The same inputs produce the same declarations, and the tests check both supported TypeScript majors and integration with the pinned upstream compiler.
+This repository generates the npm package from pinned stable TypeScript declarations and `web-features` data. The same inputs produce the same declarations.
+
+Consumer tests run both the stable `tsc` and the pinned development `tsc` from `typescript-next`. Testing the development build does not extend public support. Separate integration tests use a pinned checkout of TypeScript `main`.
 
 The long-term goal is native `--lib baseline` support in TypeScript. For the current package, use the configuration above. See [Contributing](CONTRIBUTING.md) to run the generator and tests, or [Operations](docs/OPERATIONS.md) to update its inputs.

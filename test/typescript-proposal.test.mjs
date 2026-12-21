@@ -15,19 +15,20 @@ import {
     repoManifest,
     repoManifestPath,
     repoRoot,
-    runTsc,
+    runTscOnAll,
     writeJsonFile,
     writeTextFile,
 } from "./helpers.mjs";
 
 /** @type {string[]} */
 const tempDirectories = [];
+const pluralRulesSelect = /^([ \t]*select\([^)]*\):\s*)LDMLPluralRule;/mu;
 
 test.afterEach(() => {
     cleanupTempDirectories(tempDirectories);
 });
 
-test("proposal generation follows the pinned TypeScript checkout declaration corpus", async () => {
+test("proposal generation uses the TypeScript checkout declarations instead of npm's", async () => {
     const tempDirectory = createTempDirectory(tempDirectories);
     const typescriptDir = path.join(tempDirectory, "TypeScript");
     const targetLibDirectory = path.join(typescriptDir, typescriptLibSourceDirectory);
@@ -37,9 +38,8 @@ test("proposal generation follows the pinned TypeScript checkout declaration cor
     const packageLibSource = await verifyLibSource({ repoRoot, manifest: repoManifest });
 
     fs.cpSync(packageLibSource.libDirectory, targetLibDirectory, { recursive: true });
-    addUpstreamDeclarations(targetLibDirectory);
-    removePluralRulesCallSignature(path.join(targetLibDirectory, "lib.es2018.intl.d.ts"));
-    removePluralRulesCallSignature(path.join(targetLibDirectory, "lib.es2020.intl.d.ts"));
+    const select = findPluralRulesSelect(targetLibDirectory);
+    fs.writeFileSync(path.join(targetLibDirectory, select.fileName), select.source.replace(pluralRulesSelect, '$1"other";'));
     fs.mkdirSync(path.dirname(sentinelPath), { recursive: true });
     fs.writeFileSync(sentinelPath, "keep\n");
     fs.mkdirSync(path.join(proposalRepoRoot, ".tmp"), { recursive: true });
@@ -51,40 +51,61 @@ test("proposal generation follows the pinned TypeScript checkout declaration cor
     ]);
 
     try {
-        const packageOutput = fs.readFileSync(repoGeneratedLibPath, "utf8");
-        const proposalOutputs = proposals.map(proposal => fs.readFileSync(proposal.outputPath, "utf8"));
-
-        assert.match(packageOutput, /\(locales\?: LocalesArgument, options\?: PluralRulesOptions\): PluralRules;/u);
-        assert.equal(proposalOutputs[0], proposalOutputs[1]);
-        const selectRange = /selectRange\(start: number, end: number\): LDMLPluralRule;/u;
-        assert.doesNotMatch(packageOutput, selectRange);
-        assert.match(proposalOutputs[0], selectRange);
-        const yearRoot = path.join(path.dirname(proposals[0].outputPath), "year");
-        assert.doesNotMatch(fs.readFileSync(path.join(yearRoot, "2022", "index.d.ts"), "utf8"), selectRange);
-        assert.match(fs.readFileSync(path.join(yearRoot, "2023", "index.d.ts"), "utf8"), selectRange);
-        assert.doesNotMatch(proposalOutputs[0], /\n\s*\(locales\?: [^\n]+PluralRulesOptions\): PluralRules;/u);
-        assert.match(proposalOutputs[0], /new \(locales\?: LocalesArgument, options\?: PluralRulesOptions\): PluralRules;/u);
+        const [proposal, concurrentProposal] = proposals;
+        assert.notEqual(proposal.outputPath, concurrentProposal.outputPath);
+        assert.equal(fs.readFileSync(proposal.outputPath, "utf8"), fs.readFileSync(concurrentProposal.outputPath, "utf8"));
         assert.equal(fs.readFileSync(sentinelPath, "utf8"), "keep\n");
-        assert.doesNotMatch(proposalOutputs[0], /rawJSON\(text|isRawJSON\(value|context: \{ source/u);
-        const yearLib = path.join(yearRoot, "2025", "index.d.ts");
-        const yearOutput = fs.readFileSync(yearLib, "utf8");
-        assert.match(yearOutput, /#isRawJson: unknown/u);
-        assert.match(yearOutput, /rawJSON\(text: string\): RawJSON/u);
-        assert.match(yearOutput, /context: \{ source\?: string \}/u);
 
-        writeTextFile(path.join(tempDirectory, "consumer.ts"), [
-            "const range: Intl.LDMLPluralRule = new Intl.PluralRules().selectRange(1, 2);",
+        const assertAbsent = "type Absent<T extends never> = T;";
+        const selectRange = "const range: Intl.LDMLPluralRule = new Intl.PluralRules().selectRange(1, 2);";
+        const rootConsumer = [
+            selectRange,
+            assertAbsent,
+            'type NoCall = Absent<typeof Intl.PluralRules extends (...args: never[]) => unknown ? "callable" : never>;',
+        ];
+        checkConsumer(path.join(tempDirectory, "proposal-root"), proposal.outputPath, [
+            ...rootConsumer,
+            'const checkoutRule: "other" = new Intl.PluralRules().select(1);',
+        ]);
+
+        const yearRoot = path.join(path.dirname(proposal.outputPath), "year");
+        checkConsumer(path.join(tempDirectory, "year-2022"), path.join(yearRoot, "2022", "index.d.ts"), [
+            assertAbsent,
+            'type NoSelectRange = Absent<Extract<keyof Intl.PluralRules, "selectRange">>;',
+        ]);
+        checkConsumer(path.join(tempDirectory, "year-2023"), path.join(yearRoot, "2023", "index.d.ts"), [
+            selectRange,
+            assertAbsent,
+            'type NoRawJSON = Absent<Extract<keyof JSON, "rawJSON" | "isRawJSON">>;',
+            "type ReviverWithSource = (key: string, value: unknown, context: { source?: string }) => unknown;",
+            "type ParseWithSource = (text: string, reviver: ReviverWithSource) => unknown;",
+            'type NoSourceContext = Absent<typeof JSON.parse extends ParseWithSource ? "source" : never>;',
+        ]);
+        checkConsumer(path.join(tempDirectory, "year-2025"), path.join(yearRoot, "2025", "index.d.ts"), [
+            selectRange,
+            assertAbsent,
             "const iterator = Iterator.from([1, 2]);",
-            "type Absent<T extends never> = T;",
+            "const tag: string = iterator[Symbol.toStringTag];",
             'type Instance = Absent<Extract<keyof typeof iterator, "join" | "includes">>;',
             'type Static = Absent<Extract<keyof typeof Iterator, "concat" | "zip" | "zipKeyed">>;',
             'type Precise = Absent<Extract<keyof Math, "sumPrecise">>;',
-        ].join("\n"));
-        writeJsonFile(path.join(tempDirectory, "tsconfig.json"), {
-            compilerOptions: { noLib: true, strict: true, noEmit: true, types: [] },
-            files: [yearLib, "consumer.ts"],
-        });
-        runTsc(["-p", "."], { cwd: tempDirectory });
+            "Atomics.pause();",
+            "type PauseParameters = Absent<Exclude<Parameters<typeof Atomics.pause>, []>>;",
+            'const raw: RawJSON = JSON.rawJSON("42");',
+            "const rawText: string = raw.rawJSON;",
+            'type RawJSONRequiresBrand = Absent<{ readonly rawJSON: string } extends RawJSON ? "rawJSON" : never>;',
+            "declare const value: unknown;",
+            "if (JSON.isRawJSON(value)) { const narrowed: RawJSON = value; }",
+            'JSON.parse("42", (_key, _value, context) => {',
+            "    const source: string | undefined = context.source;",
+            "    const withoutSource: typeof context = {};",
+            "    return source;",
+            "});",
+        ]);
+        checkConsumer(path.join(tempDirectory, "npm-root"), repoGeneratedLibPath, [
+            ...rootConsumer,
+            'const npmRule: ReturnType<Intl.PluralRules["select"]> = "one";',
+        ]);
     }
     finally {
         for (const proposal of proposals) {
@@ -100,7 +121,7 @@ test("pinned proposal generation reads commit blobs instead of hidden working-tr
     const packageLibSource = await verifyLibSource({ repoRoot, manifest: repoManifest });
 
     fs.cpSync(packageLibSource.libDirectory, targetLibDirectory, { recursive: true });
-    addUpstreamDeclarations(targetLibDirectory);
+    const select = findPluralRulesSelect(targetLibDirectory);
     execFileSync("git", ["init", "--quiet", "--initial-branch=main"], { cwd: typescriptDir });
     execFileSync("git", ["config", "user.email", "test@example.com"], { cwd: typescriptDir });
     execFileSync("git", ["config", "user.name", "Test"], { cwd: typescriptDir });
@@ -112,15 +133,9 @@ test("pinned proposal generation reads commit blobs instead of hidden working-tr
         encoding: "utf8",
     }).trim();
 
-    const trackedRelativePath = "tsc/internal/bundled/libs/lib.es2018.intl.d.ts";
+    const trackedRelativePath = path.join(typescriptLibSourceDirectory, select.fileName);
     const trackedPath = path.join(typescriptDir, trackedRelativePath);
-    fs.writeFileSync(
-        trackedPath,
-        fs.readFileSync(trackedPath, "utf8").replace(
-            "select(n: number): LDMLPluralRule;",
-            'select(n: "REPLACEMENT"): LDMLPluralRule;',
-        ),
-    );
+    fs.writeFileSync(trackedPath, select.source.replace(pluralRulesSelect, '$1"REPLACEMENT";'));
     execFileSync("git", ["add", trackedRelativePath], { cwd: typescriptDir });
     execFileSync("git", ["commit", "--quiet", "-m", "replacement"], { cwd: typescriptDir });
 
@@ -129,15 +144,9 @@ test("pinned proposal generation reads commit blobs instead of hidden working-tr
         encoding: "utf8",
     }).trim();
 
-    execFileSync("git", ["reset", "--hard", expectedCommit], { cwd: typescriptDir });
+    execFileSync("git", ["switch", "--quiet", "--detach", expectedCommit], { cwd: typescriptDir });
     execFileSync("git", ["replace", expectedCommit, replacementCommit], { cwd: typescriptDir });
-    fs.writeFileSync(
-        trackedPath,
-        fs.readFileSync(trackedPath, "utf8").replace(
-            "select(n: number): LDMLPluralRule;",
-            'select(n: "LOCAL"): LDMLPluralRule;',
-        ),
-    );
+    fs.writeFileSync(trackedPath, select.source.replace(pluralRulesSelect, '$1"LOCAL";'));
     execFileSync("git", ["update-index", "--assume-unchanged", trackedRelativePath], { cwd: typescriptDir });
     fs.writeFileSync(
         path.join(typescriptDir, ".git", "info", "exclude"),
@@ -159,7 +168,7 @@ test("pinned proposal generation reads commit blobs instead of hidden working-tr
     try {
         const output = fs.readFileSync(proposal.outputPath, "utf8");
         assert.doesNotMatch(output, /"LOCAL"|"REPLACEMENT"|injected\(\): void/u);
-        assert.match(output, /select\(n: number\): LDMLPluralRule;/u);
+        assert.match(output, pluralRulesSelect);
     }
     finally {
         proposal.cleanup();
@@ -167,65 +176,29 @@ test("pinned proposal generation reads commit blobs instead of hidden working-tr
 });
 
 /**
- * @param {string} filePath
+ * @param {string} directory
+ * @param {string} libPath
+ * @param {string[]} lines
  */
-function removePluralRulesCallSignature(filePath) {
-    const source = fs.readFileSync(filePath, "utf8");
-    const updated = source.replace(/^\s*\(locales\?: .*PluralRulesOptions\): PluralRules;\r?\n/gmu, "");
-    assert.notEqual(updated, source, `expected a PluralRules call signature in ${filePath}`);
-    fs.writeFileSync(filePath, updated);
+function checkConsumer(directory, libPath, lines) {
+    writeTextFile(path.join(directory, "consumer.ts"), `${lines.join("\n")}\n`);
+    writeJsonFile(path.join(directory, "tsconfig.json"), {
+        compilerOptions: { noLib: true, strict: true, noEmit: true, types: [] },
+        files: [libPath, "consumer.ts"],
+    });
+    runTscOnAll(["-p", "."], { cwd: directory });
 }
 
 /** @param {string} libDirectory */
-function addUpstreamDeclarations(libDirectory) {
-    fs.appendFileSync(path.join(libDirectory, "lib.es2023.intl.d.ts"), [
-        "declare namespace Intl {",
-        "    interface PluralRules {",
-        "        selectRange(start: number, end: number): LDMLPluralRule;",
-        "    }",
-        "}",
-        "",
-    ].join("\n"));
-    fs.writeFileSync(path.join(libDirectory, "lib.es2026.math.d.ts"), [
-        "interface Math {",
-        "    sumPrecise(items: Iterable<number>): number;",
-        "}",
-        "",
-    ].join("\n"));
-    fs.writeFileSync(path.join(libDirectory, "lib.es2026.iterator.d.ts"), [
-        "interface IteratorConstructor {",
-        "    concat<T>(...iterables: Iterable<T>[]): IteratorObject<T, undefined, unknown>;",
-        "}",
-        "",
-    ].join("\n"));
-    fs.appendFileSync(path.join(libDirectory, "lib.esnext.iterator.d.ts"), [
-        "export {};",
-        "declare global {",
-        "    interface IteratorObject<T, TReturn, TNext> {",
-        "        join(separator?: string): string;",
-        "        includes(searchElement: T, skippedElements?: number): boolean;",
-        "    }",
-        "    interface IteratorConstructor {",
-        "        zip(iterables: readonly []): IteratorObject<never, undefined, unknown>;",
-        "        zipKeyed(iterables: object): IteratorObject<object, undefined, unknown>;",
-        "    }",
-        "}",
-        "",
-    ].join("\n"));
-    fs.writeFileSync(path.join(libDirectory, "lib.es2026.json.d.ts"), [
-        "export {};",
-        "declare class RawJSONInstance {",
-        "    #isRawJson: unknown;",
-        "    readonly rawJSON: string;",
-        "}",
-        "declare global {",
-        "    interface RawJSON extends RawJSONInstance {}",
-        "    interface JSON {",
-        "        parse(text: string, reviver: (this: any, key: string, value: any, context: { source?: string }) => any): any;",
-        "        rawJSON(text: string): RawJSON;",
-        "        isRawJSON(value: unknown): value is RawJSON;",
-        "    }",
-        "}",
-        "",
-    ].join("\n"));
+function findPluralRulesSelect(libDirectory) {
+    for (const entry of fs.readdirSync(libDirectory, { withFileTypes: true })) {
+        if (entry.isFile() && entry.name.endsWith(".d.ts")) {
+            const source = fs.readFileSync(path.join(libDirectory, entry.name), "utf8");
+            if (pluralRulesSelect.test(source)) {
+                return { fileName: entry.name, source };
+            }
+        }
+    }
+
+    assert.fail("Expected an Intl.PluralRules.select declaration in the TypeScript libs");
 }

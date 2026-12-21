@@ -145,6 +145,7 @@
                     "type": "string",
                     "enum": [
                         "cover-checker",
+                        "cover-lib",
                         "defer-upstream",
                         "exclude"
                     ]

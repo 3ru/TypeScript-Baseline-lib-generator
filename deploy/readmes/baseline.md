@@ -4,7 +4,7 @@ Catch JavaScript API calls that are too new for your Baseline target. This packa
 
 TypeScript's `ESNext` lib can accept APIs that your supported browsers cannot run. This package selects declarations from TypeScript using per-API data from `web-features`. By default, it includes Baseline Widely available APIs: those supported across the Baseline core browsers for at least 30 months.
 
-In the October 2026 snapshot, TypeScript accepts `.at()` but reports an error for `Promise.try()`:
+With this configuration, TypeScript accepts `.at()` but reports an error for `Promise.try()`:
 
 ```ts
 ["a", "b"].at(-1);
@@ -15,7 +15,7 @@ Use it to check browser code or shared JavaScript modules before shipping. It ch
 
 ## Get started
 
-The package supports TypeScript 6 and 7. Install it with TypeScript:
+The package supports stable TypeScript 7 releases (`{{TYPESCRIPT_PEER_DEPENDENCY_RANGE}}`). Install both packages:
 
 ```sh
 npm install --save-dev typescript@^7 {{PACKAGE_NAME}}

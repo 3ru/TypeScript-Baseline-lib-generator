@@ -7,8 +7,7 @@ import {
     cleanupTempDirectories,
     createTempDirectory,
     repoGeneratedLibPath,
-    runTsc,
-    runTscStrada,
+    runTscOnAll,
     writeJsonFile,
     writeTextFile,
 } from "./helpers.mjs";
@@ -93,6 +92,5 @@ test("generated lib supports erased utility types with strict library checking",
         files: ["baseline.d.ts", "third-party.d.ts", "consumer.ts"],
     });
 
-    runTsc(["-p", path.join(tempDirectory, "tsconfig.json")], { cwd: tempDirectory });
-    runTscStrada(["-p", path.join(tempDirectory, "tsconfig.json")], { cwd: tempDirectory });
+    runTscOnAll(["-p", path.join(tempDirectory, "tsconfig.json")], { cwd: tempDirectory });
 });

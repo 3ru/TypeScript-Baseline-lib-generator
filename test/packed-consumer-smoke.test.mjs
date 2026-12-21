@@ -16,10 +16,8 @@ import {
     readJsonFile,
     repoManifest,
     runNpm,
-    runTsc,
-    runTscExpectFailure,
-    runTscStrada,
-    runTscStradaExpectFailure,
+    runTscOnAll,
+    typeScriptCompilers,
     writeJsonFile,
     writeTextFile,
 } from "./helpers.mjs";
@@ -57,7 +55,7 @@ test("packed consumer smoke: npm-packed baseline package typechecks through comp
     const installedPackageDirectory = path.join(consumerDirectory, "node_modules", baselinePackageName);
     const installedPackageJson = readJsonFile(path.join(installedPackageDirectory, "package.json"));
     assert.deepEqual(installedPackageJson.peerDependencies, {
-        typescript: ">=6 <8",
+        typescript: ">=7 <8",
     });
     assert.equal(
         readJsonFile(path.join(installedPackageDirectory, "snapshot.json")).baselineDate,
@@ -80,9 +78,7 @@ test("packed consumer smoke: npm-packed baseline package typechecks through comp
         "",
     ].join("\n"));
 
-    // Pin that the npm-packed artifact reads under both TypeScript 7 and 6.
-    runTsc(["-p", path.join(consumerDirectory, "tsconfig.json")], { cwd: consumerDirectory });
-    runTscStrada(["-p", path.join(consumerDirectory, "tsconfig.json")], { cwd: consumerDirectory });
+    runTscOnAll(["-p", path.join(consumerDirectory, "tsconfig.json")], { cwd: consumerDirectory });
 
     writeTextFile(path.join(consumerDirectory, "year-pass.ts"), [
         "Promise.withResolvers<number>();",
@@ -97,8 +93,7 @@ test("packed consumer smoke: npm-packed baseline package typechecks through comp
         },
         files: ["year-pass.ts"],
     });
-    runTsc(["-p", path.join(consumerDirectory, "tsconfig.year.json")], { cwd: consumerDirectory });
-    runTscStrada(["-p", path.join(consumerDirectory, "tsconfig.year.json")], { cwd: consumerDirectory });
+    runTscOnAll(["-p", path.join(consumerDirectory, "tsconfig.year.json")], { cwd: consumerDirectory });
 
     // Derive the currently excluded probes from the checked-in classification
     // rather than a hard-coded excluded-API list (auto-follows Baseline promotion).
@@ -113,16 +108,12 @@ test("packed consumer smoke: npm-packed baseline package typechecks through comp
         files: ["consumer-fail.ts"],
     });
 
-    const failures = [
-        runTscExpectFailure(["-p", path.join(consumerDirectory, "tsconfig.fail.json")], { cwd: consumerDirectory }),
-        runTscStradaExpectFailure(["-p", path.join(consumerDirectory, "tsconfig.fail.json")], { cwd: consumerDirectory }),
-    ];
-
-    for (const failure of failures) {
+    for (const compiler of typeScriptCompilers) {
+        const failure = compiler.expectFailure(["-p", path.join(consumerDirectory, "tsconfig.fail.json")], { cwd: consumerDirectory });
         assert.equal(failure.ok, false);
 
         for (const probe of negativeProbes) {
-            assert.match(failure.output, probe.errorPattern, `expected excluded probe ${probe.compatKey} to fail compilation`);
+            assert.match(failure.output, probe.errorPattern, `${compiler.packageName} did not reject ${probe.compatKey}`);
         }
     }
 });

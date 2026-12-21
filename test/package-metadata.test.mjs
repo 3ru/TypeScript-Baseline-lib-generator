@@ -32,7 +32,7 @@ test("package metadata stages deterministically with the TypeScript peer contrac
 
     const packageJson = readJsonFile(path.join(firstStage.stageDirectory, "package.json"));
     assert.deepEqual(packageJson.peerDependencies, {
-        typescript: ">=6 <8",
+        typescript: ">=7 <8",
     });
     assert.deepEqual(packageJson.peerDependenciesMeta, {
         typescript: {
@@ -63,7 +63,7 @@ test("package metadata stages deterministically with the TypeScript peer contrac
     );
 
     const readme = fs.readFileSync(path.join(firstStage.stageDirectory, "README.md"), "utf8");
-    assert.match(readme, /Supported TypeScript versions: `>=6 <8`/);
+    assert.match(readme, /Supported TypeScript versions: `>=7 <8`/);
     assert.ok(readme.includes(`Baseline date: \`${expectedSnapshot.baselineDate}\``));
     assert.ok(readme.includes(`Included compat rows: \`${expectedSnapshot.includedCompatCount}\``));
     assert.doesNotMatch(readme, /{{[A-Z_]+}}/);
@@ -92,34 +92,34 @@ test("included compat count accepts only declaration-backed resolution kinds", (
     );
 });
 
-test("TypeScript peer range contains every pinned compiler line", () => {
-    assert.doesNotThrow(() => assertTypeScriptPeerRange(">=6 <8", ["6.0.3", "7.0.2"]));
+test("the public peer range supports stable TypeScript 7, not older or preview builds", () => {
+    assert.doesNotThrow(() => assertTypeScriptPeerRange(">=7 <8", "7.0.2"));
     assert.throws(
-        () => assertTypeScriptPeerRange(">=6 <8", ["6.0.3", "8.0.0"]),
-        /TypeScript 8\.0\.0 is outside peer range >=6 <8/,
+        () => assertTypeScriptPeerRange(">=7 <8", "6.0.3"),
+        /TypeScript 6\.0\.3 is outside peer range >=7 <8/,
     );
     assert.throws(
-        () => assertTypeScriptPeerRange("latest", ["7.0.2"]),
+        () => assertTypeScriptPeerRange(">=7 <8", "8.0.0"),
+        /TypeScript 8\.0\.0 is outside peer range >=7 <8/,
+    );
+    assert.throws(
+        () => assertTypeScriptPeerRange("latest", "7.0.2"),
         /Unsupported TypeScript peer range: latest/,
     );
     assert.throws(
-        () => assertTypeScriptPeerRange(">=6 <8", ["7.0.0-beta"]),
+        () => assertTypeScriptPeerRange(">=7 <8", "7.0.0-beta"),
         /Unsupported TypeScript version: 7\.0\.0-beta/,
-    );
-    assert.throws(
-        () => assertTypeScriptPeerRange(">=6 <8", []),
-        /No TypeScript versions were provided/,
     );
 
     for (const range of [">=06 <8", ">=8 <8", undefined]) {
         assert.throws(
-            () => assertTypeScriptPeerRange(/** @type {any} */ (range), ["7.0.2"]),
+            () => assertTypeScriptPeerRange(/** @type {any} */ (range), "7.0.2"),
             /Unsupported TypeScript peer range/,
         );
     }
 
     assert.throws(
-        () => assertTypeScriptPeerRange(">=6 <8", ["07.0.2"]),
+        () => assertTypeScriptPeerRange(">=7 <8", "07.0.2"),
         /Unsupported TypeScript version: 07\.0\.2/,
     );
 });
@@ -143,9 +143,10 @@ test("package versions follow the explicitly selected release bump", () => {
 
 test("manifest compiler versions match the installed toolchains", () => {
     const installedTypeScript = readJsonFile(path.join(resolveInstalledPackageRoot(repoRoot, "typescript"), "package.json"));
-    const installedStrada = readJsonFile(path.join(resolveInstalledPackageRoot(repoRoot, "typescript-strada"), "package.json"));
+    const installedNext = readJsonFile(path.join(resolveInstalledPackageRoot(repoRoot, "typescript-next"), "package.json"));
     assert.equal(repoManifest.snapshot.typescriptVersion, installedTypeScript.version);
-    assert.equal(repoManifest.snapshot.typescriptStradaVersion, installedStrada.version);
+    assert.equal(repoManifest.snapshot.typescriptNextVersion, installedNext.version);
+    assert.match(installedNext.version, /^\d+\.\d+\.\d+-dev\./u);
 });
 
 /**

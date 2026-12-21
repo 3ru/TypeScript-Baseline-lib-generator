@@ -2464,8 +2464,6 @@ interface PluralRules {
 interface PluralRulesConstructor {
         new (locales?: string | readonly string[], options?: PluralRulesOptions): PluralRules;
 
-        (locales?: string | readonly string[], options?: PluralRulesOptions): PluralRules;
-
         supportedLocalesOf(locales: string | readonly string[], options?: { localeMatcher?: "lookup" | "best fit"; }): string[];
 }
 
@@ -3893,8 +3891,6 @@ interface NumberFormatConstructor {
 interface PluralRulesConstructor {
         new (locales?: LocalesArgument, options?: PluralRulesOptions): PluralRules;
 
-        (locales?: LocalesArgument, options?: PluralRulesOptions): PluralRules;
-
         supportedLocalesOf(locales: LocalesArgument, options?: { localeMatcher?: "lookup" | "best fit"; }): string[];
 }
 }
@@ -4360,7 +4356,7 @@ declare var FinalizationRegistry: FinalizationRegistryConstructor;
 interface Array<T> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): T | undefined;
 }
@@ -4368,7 +4364,7 @@ interface Array<T> {
 interface ReadonlyArray<T> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): T | undefined;
 }
@@ -4376,7 +4372,7 @@ interface ReadonlyArray<T> {
 interface Int8Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4384,7 +4380,7 @@ interface Int8Array<TArrayBuffer extends ArrayBufferLike> {
 interface Uint8Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4392,7 +4388,7 @@ interface Uint8Array<TArrayBuffer extends ArrayBufferLike> {
 interface Uint8ClampedArray<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4400,7 +4396,7 @@ interface Uint8ClampedArray<TArrayBuffer extends ArrayBufferLike> {
 interface Int16Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4408,7 +4404,7 @@ interface Int16Array<TArrayBuffer extends ArrayBufferLike> {
 interface Uint16Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4416,7 +4412,7 @@ interface Uint16Array<TArrayBuffer extends ArrayBufferLike> {
 interface Int32Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4424,7 +4420,7 @@ interface Int32Array<TArrayBuffer extends ArrayBufferLike> {
 interface Uint32Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4432,7 +4428,7 @@ interface Uint32Array<TArrayBuffer extends ArrayBufferLike> {
 interface Float32Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4440,7 +4436,7 @@ interface Float32Array<TArrayBuffer extends ArrayBufferLike> {
 interface Float64Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4448,7 +4444,7 @@ interface Float64Array<TArrayBuffer extends ArrayBufferLike> {
 interface BigInt64Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): bigint | undefined;
 }
@@ -4456,7 +4452,7 @@ interface BigInt64Array<TArrayBuffer extends ArrayBufferLike> {
 interface BigUint64Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): bigint | undefined;
 }
@@ -5671,6 +5667,10 @@ interface NumberFormat {
 
         formatRangeToParts(start: number | bigint | StringNumericLiteral, end: number | bigint | StringNumericLiteral): NumberRangeFormatPart[];
 }
+
+interface PluralRules {
+        selectRange(start: number, end: number): LDMLPluralRule;
+}
 }
 
 /////////////////////////////
@@ -5787,6 +5787,27 @@ interface String {
      * Returns a string where all lone or out-of-order surrogates have been replaced by the Unicode replacement character (U+FFFD).
      */
     toWellFormed(): string;
+}
+
+/////////////////////////////
+// lib.es2026.array.d.ts
+/////////////////////////////
+interface ArrayConstructor {
+    /**
+     * Creates an array from an async iterator or iterable object.
+     * @param iterableOrArrayLike An async iterator or array-like object to convert to an array.
+     */
+    fromAsync<T>(iterableOrArrayLike: AsyncIterable<T> | Iterable<T | PromiseLike<T>> | ArrayLike<T | PromiseLike<T>>): Promise<T[]>;
+
+    /**
+     * Creates an array from an async iterator or iterable object.
+     *
+     * @param iterableOrArrayLike An async iterator or array-like object to convert to an array.
+     * @param mapFn A mapping function to call on every element of iterableOrArrayLike.
+     *      Each return value is awaited before being added to result array.
+     * @param thisArg Value of 'this' used when executing mapFn.
+     */
+    fromAsync<T, U>(iterableOrArrayLike: AsyncIterable<T> | Iterable<T> | ArrayLike<T>, mapFn: (value: Awaited<T>, index: number) => U, thisArg?: any): Promise<Awaited<U>[]>;
 }
 
 /////////////////////////////
@@ -6811,7 +6832,7 @@ interface RegExp {
      */
     test(string: string): boolean;
 
-    /** Returns a copy of the text of the regular expression pattern. Read-only. The regExp argument is a Regular expression object. It can be a variable name or a literal. */
+    /** Returns a copy of the text of the regular expression pattern. Read-only. */
     readonly source: string;
 
     /** Returns a Boolean value indicating the state of the global flag (g) used with a regular expression. Default is false. Read-only. */
@@ -10622,25 +10643,4 @@ interface Date {
      * @param options An object that contains one or more properties that specify comparison options.
      */
     toLocaleTimeString(locales?: string | string[], options?: Intl.DateTimeFormatOptions): string;
-}
-
-/////////////////////////////
-// lib.esnext.array.d.ts
-/////////////////////////////
-interface ArrayConstructor {
-    /**
-     * Creates an array from an async iterator or iterable object.
-     * @param iterableOrArrayLike An async iterator or array-like object to convert to an array.
-     */
-    fromAsync<T>(iterableOrArrayLike: AsyncIterable<T> | Iterable<T | PromiseLike<T>> | ArrayLike<T | PromiseLike<T>>): Promise<T[]>;
-
-    /**
-     * Creates an array from an async iterator or iterable object.
-     *
-     * @param iterableOrArrayLike An async iterator or array-like object to convert to an array.
-     * @param mapfn A mapping function to call on every element of itarableOrArrayLike.
-     *      Each return value is awaited before being added to result array.
-     * @param thisArg Value of 'this' used when executing mapfn.
-     */
-    fromAsync<T, U>(iterableOrArrayLike: AsyncIterable<T> | Iterable<T> | ArrayLike<T>, mapFn: (value: Awaited<T>, index: number) => U, thisArg?: any): Promise<Awaited<U>[]>;
 }

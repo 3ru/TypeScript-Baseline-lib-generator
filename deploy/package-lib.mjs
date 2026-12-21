@@ -70,9 +70,9 @@ export function countIncludedCompatRows(classifiedCompatRows) {
 
 /**
  * @param {string} range
- * @param {string[]} versions
+ * @param {string} version
  */
-export function assertTypeScriptPeerRange(range, versions) {
+export function assertTypeScriptPeerRange(range, version) {
     const numericIdentifier = "(0|[1-9]\\d*)";
 
     const rangeMatch = typeof range === "string"
@@ -90,24 +90,18 @@ export function assertTypeScriptPeerRange(range, versions) {
         throw new Error(`Unsupported TypeScript peer range: ${range}`);
     }
 
-    if (!versions.length) {
-        throw new Error("No TypeScript versions were provided for peer range validation");
+    const versionMatch = typeof version === "string"
+        ? version.match(new RegExp(`^${numericIdentifier}\\.${numericIdentifier}\\.${numericIdentifier}$`))
+        : undefined;
+
+    if (!versionMatch) {
+        throw new Error(`Unsupported TypeScript version: ${version}`);
     }
 
-    for (const version of versions) {
-        const versionMatch = typeof version === "string"
-            ? version.match(new RegExp(`^${numericIdentifier}\\.${numericIdentifier}\\.${numericIdentifier}$`))
-            : undefined;
+    const major = Number(versionMatch[1]);
 
-        if (!versionMatch) {
-            throw new Error(`Unsupported TypeScript version: ${version}`);
-        }
-
-        const major = Number(versionMatch[1]);
-
-        if (major < minimumMajor || major >= maximumMajor) {
-            throw new Error(`TypeScript ${version} is outside peer range ${range}`);
-        }
+    if (major < minimumMajor || major >= maximumMajor) {
+        throw new Error(`TypeScript ${version} is outside peer range ${range}`);
     }
 }
 
@@ -140,10 +134,7 @@ export async function collectReleasePlans(options = {}) {
  * @param {string} stageDirectory
  */
 async function createPackageStage(packageConfig, snapshot, versionOverride, versionBump, stageDirectory) {
-    assertTypeScriptPeerRange(packageConfig.typescriptPeerDependencyRange, [
-        snapshot.manifest.snapshot.typescriptStradaVersion,
-        snapshot.manifest.snapshot.typescriptVersion,
-    ]);
+    assertTypeScriptPeerRange(packageConfig.typescriptPeerDependencyRange, snapshot.manifest.snapshot.typescriptVersion);
     await rm(stageDirectory, { recursive: true, force: true });
     await mkdir(stageDirectory, { recursive: true });
 

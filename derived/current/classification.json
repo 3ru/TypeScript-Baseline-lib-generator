@@ -12,26 +12,27 @@
     "lowCompatCount": 70,
     "falseCompatCount": 327,
     "includedCompatCount": 772,
-    "emitCompatCount": 1016,
-    "notModeledUpstreamCount": 62,
-    "alreadyExcludedUpstreamCount": 1,
+    "emitCompatCount": 1017,
+    "notModeledUpstreamCount": 53,
+    "alreadyExcludedUpstreamCount": 0,
     "managedCompatCount": 71,
     "managedCategoryCounts": {
-      "actionable_upstream_gap": 10,
+      "actionable_upstream_gap": 7,
       "handled_outside_lib": 3,
       "legacy_excluded": 14,
-      "tracked_by_canonical_lib": 40,
+      "tracked_by_canonical_lib": 43,
       "ts_settled_limitation": 4
     },
     "managedDeliveryCounts": {
       "cover-checker": 2,
-      "defer-upstream": 54,
+      "cover-lib": 10,
+      "defer-upstream": 44,
       "exclude": 15
     },
     "managedUpstreamStateCounts": {
       "actionable": 5,
-      "settled": 21,
-      "tracked": 45
+      "settled": 31,
+      "tracked": 35
     },
     "selectedUnitCount": 1464,
     "transformedUnitCount": 2
@@ -40,7 +41,7 @@
   "compatManagementRegistrySummary": {
     "kind": "typescript-baseline-lib/compat-management-registry",
     "schemaVersion": 1,
-    "sourceHash": "sha256-4ee6756d02b20ab33192640096cba7d6d5f3a5b1c1839b6076c3520cb0afb7a4",
+    "sourceHash": "sha256-6bc4c229755cb5d86d4ef1cce9f03d770436392967ef58a8b07d0bb2a555bf09",
     "groupCount": 23,
     "managedCompatCount": 71
   },
@@ -624,8 +625,8 @@
       "includeInTarget": true,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.array.d.ts::ArrayConstructor.fromAsync::2",
-        "lib.esnext.array.d.ts::ArrayConstructor.fromAsync::3"
+        "lib.es2026.array.d.ts::ArrayConstructor.fromAsync::2",
+        "lib.es2026.array.d.ts::ArrayConstructor.fromAsync::3"
       ],
       "transforms": [],
       "notes": "member surface Array.fromAsync"
@@ -2611,7 +2612,7 @@
         "category": "tracked_by_canonical_lib",
         "delivery": "defer-upstream",
         "upstreamState": "tracked",
-        "reason": "Neither TypeScript 7.0.2 nor the pinned source declares these proposed BigInt methods.",
+        "reason": "Neither the published library nor the pinned source declares these proposed BigInt methods.",
         "sourceUrls": [
           "https://github.com/tc39/proposal-bigint-math",
           "https://github.com/tc39/proposals/blob/main/stage-1-proposals.md"
@@ -2690,7 +2691,7 @@
         "category": "tracked_by_canonical_lib",
         "delivery": "defer-upstream",
         "upstreamState": "tracked",
-        "reason": "Neither TypeScript 7.0.2 nor the pinned source declares these proposed BigInt methods.",
+        "reason": "Neither the published library nor the pinned source declares these proposed BigInt methods.",
         "sourceUrls": [
           "https://github.com/tc39/proposal-bigint-math",
           "https://github.com/tc39/proposals/blob/main/stage-1-proposals.md"
@@ -2725,7 +2726,7 @@
         "category": "tracked_by_canonical_lib",
         "delivery": "defer-upstream",
         "upstreamState": "tracked",
-        "reason": "Neither TypeScript 7.0.2 nor the pinned source declares these proposed BigInt methods.",
+        "reason": "Neither the published library nor the pinned source declares these proposed BigInt methods.",
         "sourceUrls": [
           "https://github.com/tc39/proposal-bigint-math",
           "https://github.com/tc39/proposals/blob/main/stage-1-proposals.md"
@@ -2760,7 +2761,7 @@
         "category": "tracked_by_canonical_lib",
         "delivery": "defer-upstream",
         "upstreamState": "tracked",
-        "reason": "Neither TypeScript 7.0.2 nor the pinned source declares these proposed BigInt methods.",
+        "reason": "Neither the published library nor the pinned source declares these proposed BigInt methods.",
         "sourceUrls": [
           "https://github.com/tc39/proposal-bigint-math",
           "https://github.com/tc39/proposals/blob/main/stage-1-proposals.md"
@@ -2795,7 +2796,7 @@
         "category": "tracked_by_canonical_lib",
         "delivery": "defer-upstream",
         "upstreamState": "tracked",
-        "reason": "Neither TypeScript 7.0.2 nor the pinned source declares these proposed BigInt methods.",
+        "reason": "Neither the published library nor the pinned source declares these proposed BigInt methods.",
         "sourceUrls": [
           "https://github.com/tc39/proposal-bigint-math",
           "https://github.com/tc39/proposals/blob/main/stage-1-proposals.md"
@@ -2830,7 +2831,7 @@
         "category": "tracked_by_canonical_lib",
         "delivery": "defer-upstream",
         "upstreamState": "tracked",
-        "reason": "Neither TypeScript 7.0.2 nor the pinned source declares these proposed BigInt methods.",
+        "reason": "Neither the published library nor the pinned source declares these proposed BigInt methods.",
         "sourceUrls": [
           "https://github.com/tc39/proposal-bigint-math",
           "https://github.com/tc39/proposals/blob/main/stage-1-proposals.md"
@@ -2865,7 +2866,7 @@
         "category": "tracked_by_canonical_lib",
         "delivery": "defer-upstream",
         "upstreamState": "tracked",
-        "reason": "Neither TypeScript 7.0.2 nor the pinned source declares these proposed BigInt methods.",
+        "reason": "Neither the published library nor the pinned source declares these proposed BigInt methods.",
         "sourceUrls": [
           "https://github.com/tc39/proposal-bigint-math",
           "https://github.com/tc39/proposals/blob/main/stage-1-proposals.md"
@@ -5494,7 +5495,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.error.d.ts::ErrorConstructor.isError::2"
+        "lib.es2026.error.d.ts::ErrorConstructor.isError::2"
       ],
       "transforms": [],
       "notes": "member surface Error.isError"
@@ -9039,7 +9040,7 @@
       "resolutionKind": "root-availability",
       "resolvedUnitIds": [
         "lib.es2018.intl.d.ts::Intl.PluralRules::24",
-        "lib.es2018.intl.d.ts::Intl.PluralRules::32",
+        "lib.es2018.intl.d.ts::Intl.PluralRules::31",
         "lib.es2018.intl.d.ts::Intl.PluralRulesConstructor::28"
       ],
       "transforms": [],
@@ -9060,8 +9061,7 @@
       "includeInTarget": true,
       "resolutionKind": "constructor",
       "resolvedUnitIds": [
-        "lib.es2018.intl.d.ts::Intl.PluralRules::32",
-        "lib.es2020.intl.d.ts::Intl.PluralRulesConstructor.<call>::144",
+        "lib.es2018.intl.d.ts::Intl.PluralRules::31",
         "lib.es2020.intl.d.ts::Intl.PluralRulesConstructor.<construct>::143"
       ],
       "transforms": [],
@@ -9082,7 +9082,6 @@
       "includeInTarget": true,
       "resolutionKind": "signature-compat",
       "resolvedUnitIds": [
-        "lib.es2020.intl.d.ts::Intl.PluralRulesConstructor.<call>::144",
         "lib.es2020.intl.d.ts::Intl.PluralRulesConstructor.<construct>::143"
       ],
       "transforms": [],
@@ -9108,7 +9107,7 @@
         "category": "actionable_upstream_gap",
         "delivery": "defer-upstream",
         "upstreamState": "actionable",
-        "reason": "TypeScript 7.0.2 and the pinned source do not declare these rounding options on Intl.PluralRulesOptions.",
+        "reason": "The published library and the pinned source do not declare these rounding options on Intl.PluralRulesOptions.",
         "sourceUrls": [
           "https://tc39.es/ecma402/2025/"
         ],
@@ -9144,7 +9143,7 @@
         "category": "actionable_upstream_gap",
         "delivery": "defer-upstream",
         "upstreamState": "actionable",
-        "reason": "TypeScript 7.0.2 and the pinned source do not declare these rounding options on Intl.PluralRulesOptions.",
+        "reason": "The published library and the pinned source do not declare these rounding options on Intl.PluralRulesOptions.",
         "sourceUrls": [
           "https://tc39.es/ecma402/2025/"
         ],
@@ -9180,7 +9179,7 @@
         "category": "actionable_upstream_gap",
         "delivery": "defer-upstream",
         "upstreamState": "actionable",
-        "reason": "TypeScript 7.0.2 and the pinned source do not declare these rounding options on Intl.PluralRulesOptions.",
+        "reason": "The published library and the pinned source do not declare these rounding options on Intl.PluralRulesOptions.",
         "sourceUrls": [
           "https://tc39.es/ecma402/2025/"
         ],
@@ -9216,7 +9215,7 @@
         "category": "actionable_upstream_gap",
         "delivery": "defer-upstream",
         "upstreamState": "actionable",
-        "reason": "TypeScript 7.0.2 and the pinned source do not declare these rounding options on Intl.PluralRulesOptions.",
+        "reason": "The published library and the pinned source do not declare these rounding options on Intl.PluralRulesOptions.",
         "sourceUrls": [
           "https://tc39.es/ecma402/2025/"
         ],
@@ -9283,28 +9282,28 @@
       "snapshot": [],
       "compatRoot": "Intl.PluralRules",
       "includeInTarget": true,
-      "resolutionKind": "not-modeled-upstream",
-      "resolvedUnitIds": [],
+      "resolutionKind": "member",
+      "resolvedUnitIds": [
+        "lib.es2023.intl.d.ts::Intl.PluralRules.selectRange::40"
+      ],
       "transforms": [],
-      "notes": "javascript.builtins.Intl.PluralRules.selectRange is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "notes": "member surface Intl.PluralRules.selectRange",
       "management": {
         "groupId": "intl-plural-rules-select-range-tracked",
         "category": "tracked_by_canonical_lib",
-        "delivery": "defer-upstream",
-        "upstreamState": "tracked",
-        "reason": "TypeScript 7.0.2 lacks Intl.PluralRules.prototype.selectRange. The pinned source declares it on Intl.PluralRules.",
+        "delivery": "cover-lib",
+        "upstreamState": "settled",
+        "reason": "Intl.PluralRules declares selectRange.",
         "sourceUrls": [
-          "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.es2023.intl.d.ts",
+          "https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/bundled/libs/lib.es2023.intl.d.ts",
           "https://github.com/microsoft/TypeScript/pull/63424"
         ],
         "externalAction": {
-          "kind": "watch-existing",
-          "repo": "microsoft/TypeScript",
-          "targetUrl": "https://github.com/microsoft/TypeScript/pull/63424",
-          "note": "Remove the source-specific expectation once the npm library declares Intl.PluralRules.prototype.selectRange."
+          "kind": "none",
+          "note": "Both the published library and the source checkout declare this API."
         },
         "expectedResolutionKinds": [
-          "not-modeled-upstream"
+          "member"
         ]
       }
     },
@@ -9323,7 +9322,7 @@
       "includeInTarget": true,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.es2020.intl.d.ts::Intl.PluralRulesConstructor.supportedLocalesOf::145"
+        "lib.es2020.intl.d.ts::Intl.PluralRulesConstructor.supportedLocalesOf::144"
       ],
       "transforms": [],
       "notes": "member surface Intl.PluralRules.supportedLocalesOf"
@@ -9964,28 +9963,28 @@
       "snapshot": [],
       "compatRoot": "Iterator",
       "includeInTarget": false,
-      "resolutionKind": "not-modeled-upstream",
-      "resolvedUnitIds": [],
+      "resolutionKind": "member",
+      "resolvedUnitIds": [
+        "lib.es2026.iterator.d.ts::IteratorConstructor.concat::2"
+      ],
       "transforms": [],
-      "notes": "javascript.builtins.Iterator.concat is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "notes": "member surface Iterator.concat",
       "management": {
         "groupId": "iterator-concat-upstream-gap",
         "category": "tracked_by_canonical_lib",
-        "delivery": "defer-upstream",
-        "upstreamState": "tracked",
-        "reason": "TypeScript 7.0.2 lacks Iterator.concat. The pinned source declares it on IteratorConstructor.",
+        "delivery": "cover-lib",
+        "upstreamState": "settled",
+        "reason": "IteratorConstructor declares concat.",
         "sourceUrls": [
-          "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.es2026.iterator.d.ts",
+          "https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/bundled/libs/lib.es2026.iterator.d.ts",
           "https://github.com/tc39/proposal-iterator-sequencing"
         ],
         "externalAction": {
-          "kind": "watch-existing",
-          "repo": "microsoft/TypeScript",
-          "targetUrl": "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.es2026.iterator.d.ts",
-          "note": "Remove the source-specific expectation once the npm library declares Iterator.concat."
+          "kind": "none",
+          "note": "Both the published library and the source checkout declare this API."
         },
         "expectedResolutionKinds": [
-          "not-modeled-upstream"
+          "member"
         ]
       }
     },
@@ -10135,30 +10134,31 @@
       "snapshot": [],
       "compatRoot": "Iterator",
       "includeInTarget": false,
-      "resolutionKind": "not-modeled-upstream",
-      "resolvedUnitIds": [],
+      "resolutionKind": "member",
+      "resolvedUnitIds": [
+        "lib.esnext.iterator.d.ts::IteratorObject.includes::20"
+      ],
       "transforms": [],
-      "notes": "javascript.builtins.Iterator.includes is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "notes": "member surface Iterator.includes",
       "management": {
         "groupId": "iterator-includes-and-joint-iteration-tracked",
         "category": "tracked_by_canonical_lib",
-        "delivery": "defer-upstream",
-        "upstreamState": "tracked",
-        "reason": "TypeScript 7.0.2 lacks these methods. The pinned source declares them in lib.esnext.iterator.d.ts.",
+        "delivery": "cover-lib",
+        "upstreamState": "settled",
+        "reason": "IteratorObject declares includes. IteratorConstructor declares zip and zipKeyed.",
         "sourceUrls": [
+          "https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/bundled/libs/lib.esnext.iterator.d.ts",
           "https://github.com/microsoft/TypeScript/pull/64095",
           "https://github.com/tc39/proposal-iterator-includes",
           "https://github.com/tc39/proposal-joint-iteration",
           "https://github.com/tc39/proposals/blob/main/finished-proposals.md"
         ],
         "externalAction": {
-          "kind": "watch-existing",
-          "repo": "microsoft/TypeScript",
-          "targetUrl": "https://github.com/microsoft/TypeScript/pull/64095",
-          "note": "When npm supplies all three methods, expect member for both sources and remove the override in the same update."
+          "kind": "none",
+          "note": "Both the published library and the source checkout declare this API."
         },
         "expectedResolutionKinds": [
-          "not-modeled-upstream"
+          "member"
         ]
       }
     },
@@ -10173,29 +10173,29 @@
       "snapshot": [],
       "compatRoot": "Iterator",
       "includeInTarget": false,
-      "resolutionKind": "not-modeled-upstream",
-      "resolvedUnitIds": [],
+      "resolutionKind": "member",
+      "resolvedUnitIds": [
+        "lib.esnext.iterator.d.ts::IteratorObject.join::19"
+      ],
       "transforms": [],
-      "notes": "javascript.builtins.Iterator.join is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "notes": "member surface Iterator.join",
       "management": {
         "groupId": "iterator-join-tracked",
         "category": "tracked_by_canonical_lib",
-        "delivery": "defer-upstream",
-        "upstreamState": "tracked",
-        "reason": "TypeScript 7.0.2 lacks Iterator.prototype.join. The pinned source declares it on IteratorObject.",
+        "delivery": "cover-lib",
+        "upstreamState": "settled",
+        "reason": "IteratorObject declares join.",
         "sourceUrls": [
-          "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.esnext.iterator.d.ts",
+          "https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/bundled/libs/lib.esnext.iterator.d.ts",
           "https://github.com/microsoft/TypeScript/issues/63700",
           "https://tc39.es/proposal-iterator-join/#sec-iterator.prototype.join"
         ],
         "externalAction": {
-          "kind": "watch-existing",
-          "repo": "microsoft/TypeScript",
-          "targetUrl": "https://github.com/microsoft/TypeScript/issues/63700",
-          "note": "Remove the source-specific expectation once the npm library declares Iterator.prototype.join."
+          "kind": "none",
+          "note": "Both the published library and the source checkout declare this API."
         },
         "expectedResolutionKinds": [
-          "not-modeled-upstream"
+          "member"
         ]
       }
     },
@@ -10307,30 +10307,36 @@
       "snapshot": [],
       "compatRoot": "Iterator",
       "includeInTarget": false,
-      "resolutionKind": "not-modeled-upstream",
-      "resolvedUnitIds": [],
+      "resolutionKind": "member",
+      "resolvedUnitIds": [
+        "lib.esnext.iterator.d.ts::IteratorConstructor.zip::23",
+        "lib.esnext.iterator.d.ts::IteratorConstructor.zip::24",
+        "lib.esnext.iterator.d.ts::IteratorConstructor.zip::25",
+        "lib.esnext.iterator.d.ts::IteratorConstructor.zip::26",
+        "lib.esnext.iterator.d.ts::IteratorConstructor.zip::27",
+        "lib.esnext.iterator.d.ts::IteratorConstructor.zip::28"
+      ],
       "transforms": [],
-      "notes": "javascript.builtins.Iterator.zip is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "notes": "member surface Iterator.zip",
       "management": {
         "groupId": "iterator-includes-and-joint-iteration-tracked",
         "category": "tracked_by_canonical_lib",
-        "delivery": "defer-upstream",
-        "upstreamState": "tracked",
-        "reason": "TypeScript 7.0.2 lacks these methods. The pinned source declares them in lib.esnext.iterator.d.ts.",
+        "delivery": "cover-lib",
+        "upstreamState": "settled",
+        "reason": "IteratorObject declares includes. IteratorConstructor declares zip and zipKeyed.",
         "sourceUrls": [
+          "https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/bundled/libs/lib.esnext.iterator.d.ts",
           "https://github.com/microsoft/TypeScript/pull/64095",
           "https://github.com/tc39/proposal-iterator-includes",
           "https://github.com/tc39/proposal-joint-iteration",
           "https://github.com/tc39/proposals/blob/main/finished-proposals.md"
         ],
         "externalAction": {
-          "kind": "watch-existing",
-          "repo": "microsoft/TypeScript",
-          "targetUrl": "https://github.com/microsoft/TypeScript/pull/64095",
-          "note": "When npm supplies all three methods, expect member for both sources and remove the override in the same update."
+          "kind": "none",
+          "note": "Both the published library and the source checkout declare this API."
         },
         "expectedResolutionKinds": [
-          "not-modeled-upstream"
+          "member"
         ]
       }
     },
@@ -10345,30 +10351,34 @@
       "snapshot": [],
       "compatRoot": "Iterator",
       "includeInTarget": false,
-      "resolutionKind": "not-modeled-upstream",
-      "resolvedUnitIds": [],
+      "resolutionKind": "member",
+      "resolvedUnitIds": [
+        "lib.esnext.iterator.d.ts::IteratorConstructor.zipKeyed::29",
+        "lib.esnext.iterator.d.ts::IteratorConstructor.zipKeyed::30",
+        "lib.esnext.iterator.d.ts::IteratorConstructor.zipKeyed::31",
+        "lib.esnext.iterator.d.ts::IteratorConstructor.zipKeyed::32"
+      ],
       "transforms": [],
-      "notes": "javascript.builtins.Iterator.zipKeyed is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "notes": "member surface Iterator.zipKeyed",
       "management": {
         "groupId": "iterator-includes-and-joint-iteration-tracked",
         "category": "tracked_by_canonical_lib",
-        "delivery": "defer-upstream",
-        "upstreamState": "tracked",
-        "reason": "TypeScript 7.0.2 lacks these methods. The pinned source declares them in lib.esnext.iterator.d.ts.",
+        "delivery": "cover-lib",
+        "upstreamState": "settled",
+        "reason": "IteratorObject declares includes. IteratorConstructor declares zip and zipKeyed.",
         "sourceUrls": [
+          "https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/bundled/libs/lib.esnext.iterator.d.ts",
           "https://github.com/microsoft/TypeScript/pull/64095",
           "https://github.com/tc39/proposal-iterator-includes",
           "https://github.com/tc39/proposal-joint-iteration",
           "https://github.com/tc39/proposals/blob/main/finished-proposals.md"
         ],
         "externalAction": {
-          "kind": "watch-existing",
-          "repo": "microsoft/TypeScript",
-          "targetUrl": "https://github.com/microsoft/TypeScript/pull/64095",
-          "note": "When npm supplies all three methods, expect member for both sources and remove the override in the same update."
+          "kind": "none",
+          "note": "Both the published library and the source checkout declare this API."
         },
         "expectedResolutionKinds": [
-          "not-modeled-upstream"
+          "member"
         ]
       }
     },
@@ -10405,30 +10415,30 @@
       "snapshot": [],
       "compatRoot": "JSON",
       "includeInTarget": false,
-      "resolutionKind": "not-modeled-upstream",
-      "resolvedUnitIds": [],
+      "resolutionKind": "member",
+      "resolvedUnitIds": [
+        "lib.es2026.json.d.ts::JSON.isRawJSON::13"
+      ],
       "transforms": [],
-      "notes": "javascript.builtins.JSON.isRawJSON is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "notes": "member surface JSON.isRawJSON",
       "management": {
         "groupId": "json-parse-with-source-gap",
-        "category": "actionable_upstream_gap",
-        "delivery": "defer-upstream",
-        "upstreamState": "tracked",
-        "reason": "TypeScript 7.0 lacks these declarations. The pinned upstream source includes all three in lib.es2026.json.d.ts.",
+        "category": "tracked_by_canonical_lib",
+        "delivery": "cover-lib",
+        "upstreamState": "settled",
+        "reason": "JSON declares rawJSON, isRawJSON, and the parse overload with a reviver context.",
         "sourceUrls": [
+          "https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/bundled/libs/lib.es2026.json.d.ts",
           "https://github.com/microsoft/TypeScript/issues/61330",
           "https://github.com/microsoft/TypeScript/pull/64096",
           "https://github.com/tc39/proposal-json-parse-with-source"
         ],
         "externalAction": {
-          "kind": "watch-existing",
-          "repo": "microsoft/TypeScript",
-          "targetUrl": "https://github.com/microsoft/TypeScript/issues/61330",
-          "note": "Watch the next TypeScript release and remove the source-specific expectation once the published declarations include these APIs."
+          "kind": "none",
+          "note": "Both the published library and the source checkout declare this API."
         },
         "expectedResolutionKinds": [
-          "not-modeled-upstream",
-          "already-excluded-upstream"
+          "member"
         ]
       }
     },
@@ -10482,30 +10492,30 @@
       "snapshot": [],
       "compatRoot": "JSON",
       "includeInTarget": false,
-      "resolutionKind": "already-excluded-upstream",
-      "resolvedUnitIds": [],
+      "resolutionKind": "member",
+      "resolvedUnitIds": [
+        "lib.es2026.json.d.ts::JSON.parse::11"
+      ],
       "transforms": [],
-      "notes": "TypeScript's built-in JSON.parse signature does not currently model the reviver context argument",
+      "notes": "JSON.parse overload with a reviver context argument",
       "management": {
         "groupId": "json-parse-with-source-gap",
-        "category": "actionable_upstream_gap",
-        "delivery": "defer-upstream",
-        "upstreamState": "tracked",
-        "reason": "TypeScript 7.0 lacks these declarations. The pinned upstream source includes all three in lib.es2026.json.d.ts.",
+        "category": "tracked_by_canonical_lib",
+        "delivery": "cover-lib",
+        "upstreamState": "settled",
+        "reason": "JSON declares rawJSON, isRawJSON, and the parse overload with a reviver context.",
         "sourceUrls": [
+          "https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/bundled/libs/lib.es2026.json.d.ts",
           "https://github.com/microsoft/TypeScript/issues/61330",
           "https://github.com/microsoft/TypeScript/pull/64096",
           "https://github.com/tc39/proposal-json-parse-with-source"
         ],
         "externalAction": {
-          "kind": "watch-existing",
-          "repo": "microsoft/TypeScript",
-          "targetUrl": "https://github.com/microsoft/TypeScript/issues/61330",
-          "note": "Watch the next TypeScript release and remove the source-specific expectation once the published declarations include these APIs."
+          "kind": "none",
+          "note": "Both the published library and the source checkout declare this API."
         },
         "expectedResolutionKinds": [
-          "not-modeled-upstream",
-          "already-excluded-upstream"
+          "member"
         ]
       }
     },
@@ -10521,30 +10531,30 @@
       "snapshot": [],
       "compatRoot": "JSON",
       "includeInTarget": false,
-      "resolutionKind": "not-modeled-upstream",
-      "resolvedUnitIds": [],
+      "resolutionKind": "member",
+      "resolvedUnitIds": [
+        "lib.es2026.json.d.ts::JSON.rawJSON::12"
+      ],
       "transforms": [],
-      "notes": "javascript.builtins.JSON.rawJSON is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "notes": "member surface JSON.rawJSON",
       "management": {
         "groupId": "json-parse-with-source-gap",
-        "category": "actionable_upstream_gap",
-        "delivery": "defer-upstream",
-        "upstreamState": "tracked",
-        "reason": "TypeScript 7.0 lacks these declarations. The pinned upstream source includes all three in lib.es2026.json.d.ts.",
+        "category": "tracked_by_canonical_lib",
+        "delivery": "cover-lib",
+        "upstreamState": "settled",
+        "reason": "JSON declares rawJSON, isRawJSON, and the parse overload with a reviver context.",
         "sourceUrls": [
+          "https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/bundled/libs/lib.es2026.json.d.ts",
           "https://github.com/microsoft/TypeScript/issues/61330",
           "https://github.com/microsoft/TypeScript/pull/64096",
           "https://github.com/tc39/proposal-json-parse-with-source"
         ],
         "externalAction": {
-          "kind": "watch-existing",
-          "repo": "microsoft/TypeScript",
-          "targetUrl": "https://github.com/microsoft/TypeScript/issues/61330",
-          "note": "Watch the next TypeScript release and remove the source-specific expectation once the published declarations include these APIs."
+          "kind": "none",
+          "note": "Both the published library and the source checkout declare this API."
         },
         "expectedResolutionKinds": [
-          "not-modeled-upstream",
-          "already-excluded-upstream"
+          "member"
         ]
       }
     },
@@ -10866,7 +10876,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.collection.d.ts::Map.getOrInsert::2"
+        "lib.es2026.collection.d.ts::Map.getOrInsert::2"
       ],
       "transforms": [],
       "notes": "member surface Map.getOrInsert"
@@ -10885,7 +10895,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.collection.d.ts::Map.getOrInsertComputed::3"
+        "lib.es2026.collection.d.ts::Map.getOrInsertComputed::3"
       ],
       "transforms": [],
       "notes": "member surface Map.getOrInsertComputed"
@@ -11896,28 +11906,28 @@
       "snapshot": [],
       "compatRoot": "Math",
       "includeInTarget": false,
-      "resolutionKind": "not-modeled-upstream",
-      "resolvedUnitIds": [],
+      "resolutionKind": "member",
+      "resolvedUnitIds": [
+        "lib.es2026.math.d.ts::Math.sumPrecise::2"
+      ],
       "transforms": [],
-      "notes": "javascript.builtins.Math.sumPrecise is not currently modeled as a dedicated member in TypeScript's lib declarations",
+      "notes": "member surface Math.sumPrecise",
       "management": {
         "groupId": "math-sum-precise-tracked",
         "category": "tracked_by_canonical_lib",
-        "delivery": "defer-upstream",
-        "upstreamState": "tracked",
-        "reason": "TypeScript 7.0.2 lacks Math.sumPrecise. The pinned source declares it on Math.",
+        "delivery": "cover-lib",
+        "upstreamState": "settled",
+        "reason": "Math declares sumPrecise.",
         "sourceUrls": [
-          "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.es2026.math.d.ts",
+          "https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/bundled/libs/lib.es2026.math.d.ts",
           "https://github.com/tc39/proposal-math-sum"
         ],
         "externalAction": {
-          "kind": "watch-existing",
-          "repo": "microsoft/TypeScript",
-          "targetUrl": "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.es2026.math.d.ts",
-          "note": "Remove the source-specific expectation once the npm library declares Math.sumPrecise."
+          "kind": "none",
+          "note": "Both the published library and the source checkout declare this API."
         },
         "expectedResolutionKinds": [
-          "not-modeled-upstream"
+          "member"
         ]
       }
     },
@@ -17957,9 +17967,9 @@
       "includeInTarget": false,
       "resolutionKind": "root-availability",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration::291",
-        "lib.esnext.temporal.d.ts::Temporal.Duration::324",
-        "lib.esnext.temporal.d.ts::Temporal.DurationConstructor::319"
+        "lib.esnext.temporal.d.ts::Temporal.Duration::293",
+        "lib.esnext.temporal.d.ts::Temporal.Duration::326",
+        "lib.esnext.temporal.d.ts::Temporal.DurationConstructor::321"
       ],
       "transforms": [],
       "notes": "compat root Temporal.Duration selects standalone declaration units"
@@ -17977,9 +17987,9 @@
       "includeInTarget": false,
       "resolutionKind": "constructor",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration::324",
-        "lib.esnext.temporal.d.ts::Temporal.DurationConstructor.<construct>::320",
-        "lib.esnext.temporal.d.ts::Temporal.DurationConstructor.prototype::321"
+        "lib.esnext.temporal.d.ts::Temporal.Duration::326",
+        "lib.esnext.temporal.d.ts::Temporal.DurationConstructor.<construct>::322",
+        "lib.esnext.temporal.d.ts::Temporal.DurationConstructor.prototype::323"
       ],
       "transforms": [],
       "notes": "constructor surface for Temporal.Duration"
@@ -17997,7 +18007,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.abs::306"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.abs::308"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.abs"
@@ -18015,7 +18025,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.add::307"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.add::309"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.add"
@@ -18033,7 +18043,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.blank::303"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.blank::305"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.blank"
@@ -18051,7 +18061,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.DurationConstructor.compare::323"
+        "lib.esnext.temporal.d.ts::Temporal.DurationConstructor.compare::325"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.compare"
@@ -18069,7 +18079,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.days::295"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.days::297"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.days"
@@ -18087,7 +18097,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.DurationConstructor.from::322"
+        "lib.esnext.temporal.d.ts::Temporal.DurationConstructor.from::324"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.from"
@@ -18105,7 +18115,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.hours::296"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.hours::298"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.hours"
@@ -18123,7 +18133,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.microseconds::300"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.microseconds::302"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.microseconds"
@@ -18141,7 +18151,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.milliseconds::299"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.milliseconds::301"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.milliseconds"
@@ -18159,7 +18169,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.minutes::297"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.minutes::299"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.minutes"
@@ -18177,7 +18187,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.months::293"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.months::295"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.months"
@@ -18195,7 +18205,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.nanoseconds::301"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.nanoseconds::303"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.nanoseconds"
@@ -18213,7 +18223,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.negated::305"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.negated::307"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.negated"
@@ -18231,8 +18241,8 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.round::309",
-        "lib.esnext.temporal.d.ts::Temporal.Duration.round::310"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.round::311",
+        "lib.esnext.temporal.d.ts::Temporal.Duration.round::312"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.round"
@@ -18250,7 +18260,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.seconds::298"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.seconds::300"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.seconds"
@@ -18268,7 +18278,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.sign::302"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.sign::304"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.sign"
@@ -18286,7 +18296,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.subtract::308"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.subtract::310"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.subtract"
@@ -18304,7 +18314,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.toJSON::315"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.toJSON::317"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.toJSON"
@@ -18322,7 +18332,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.toLocaleString::314"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.toLocaleString::316"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.toLocaleString"
@@ -18340,7 +18350,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.toString::313"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.toString::315"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.toString"
@@ -18358,8 +18368,8 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.total::311",
-        "lib.esnext.temporal.d.ts::Temporal.Duration.total::312"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.total::313",
+        "lib.esnext.temporal.d.ts::Temporal.Duration.total::314"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.total"
@@ -18377,7 +18387,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.valueOf::316"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.valueOf::318"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.valueOf"
@@ -18395,7 +18405,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.weeks::294"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.weeks::296"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.weeks"
@@ -18413,7 +18423,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.with::304"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.with::306"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.with"
@@ -18431,7 +18441,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Duration.years::292"
+        "lib.esnext.temporal.d.ts::Temporal.Duration.years::294"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Duration.years"
@@ -18449,9 +18459,9 @@
       "includeInTarget": false,
       "resolutionKind": "root-availability",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Instant::329",
-        "lib.esnext.temporal.d.ts::Temporal.Instant::353",
-        "lib.esnext.temporal.d.ts::Temporal.InstantConstructor::346"
+        "lib.esnext.temporal.d.ts::Temporal.Instant::331",
+        "lib.esnext.temporal.d.ts::Temporal.Instant::355",
+        "lib.esnext.temporal.d.ts::Temporal.InstantConstructor::348"
       ],
       "transforms": [],
       "notes": "compat root Temporal.Instant selects standalone declaration units"
@@ -18469,9 +18479,9 @@
       "includeInTarget": false,
       "resolutionKind": "constructor",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Instant::353",
-        "lib.esnext.temporal.d.ts::Temporal.InstantConstructor.<construct>::347",
-        "lib.esnext.temporal.d.ts::Temporal.InstantConstructor.prototype::348"
+        "lib.esnext.temporal.d.ts::Temporal.Instant::355",
+        "lib.esnext.temporal.d.ts::Temporal.InstantConstructor.<construct>::349",
+        "lib.esnext.temporal.d.ts::Temporal.InstantConstructor.prototype::350"
       ],
       "transforms": [],
       "notes": "constructor surface for Temporal.Instant"
@@ -18489,7 +18499,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Instant.add::332"
+        "lib.esnext.temporal.d.ts::Temporal.Instant.add::334"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Instant.add"
@@ -18507,7 +18517,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.InstantConstructor.compare::352"
+        "lib.esnext.temporal.d.ts::Temporal.InstantConstructor.compare::354"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Instant.compare"
@@ -18525,7 +18535,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Instant.epochMilliseconds::330"
+        "lib.esnext.temporal.d.ts::Temporal.Instant.epochMilliseconds::332"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Instant.epochMilliseconds"
@@ -18543,7 +18553,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Instant.epochNanoseconds::331"
+        "lib.esnext.temporal.d.ts::Temporal.Instant.epochNanoseconds::333"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Instant.epochNanoseconds"
@@ -18561,7 +18571,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Instant.equals::338"
+        "lib.esnext.temporal.d.ts::Temporal.Instant.equals::340"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Instant.equals"
@@ -18579,7 +18589,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.InstantConstructor.from::349"
+        "lib.esnext.temporal.d.ts::Temporal.InstantConstructor.from::351"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Instant.from"
@@ -18597,7 +18607,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.InstantConstructor.fromEpochMilliseconds::350"
+        "lib.esnext.temporal.d.ts::Temporal.InstantConstructor.fromEpochMilliseconds::352"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Instant.fromEpochMilliseconds"
@@ -18615,7 +18625,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.InstantConstructor.fromEpochNanoseconds::351"
+        "lib.esnext.temporal.d.ts::Temporal.InstantConstructor.fromEpochNanoseconds::353"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Instant.fromEpochNanoseconds"
@@ -18633,8 +18643,8 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Instant.round::336",
-        "lib.esnext.temporal.d.ts::Temporal.Instant.round::337"
+        "lib.esnext.temporal.d.ts::Temporal.Instant.round::338",
+        "lib.esnext.temporal.d.ts::Temporal.Instant.round::339"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Instant.round"
@@ -18652,7 +18662,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Instant.since::335"
+        "lib.esnext.temporal.d.ts::Temporal.Instant.since::337"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Instant.since"
@@ -18670,7 +18680,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Instant.subtract::333"
+        "lib.esnext.temporal.d.ts::Temporal.Instant.subtract::335"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Instant.subtract"
@@ -18688,7 +18698,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Instant.toJSON::341"
+        "lib.esnext.temporal.d.ts::Temporal.Instant.toJSON::343"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Instant.toJSON"
@@ -18706,7 +18716,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Instant.toLocaleString::340"
+        "lib.esnext.temporal.d.ts::Temporal.Instant.toLocaleString::342"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Instant.toLocaleString"
@@ -18724,7 +18734,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Instant.toString::339"
+        "lib.esnext.temporal.d.ts::Temporal.Instant.toString::341"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Instant.toString"
@@ -18742,7 +18752,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Instant.toZonedDateTimeISO::343"
+        "lib.esnext.temporal.d.ts::Temporal.Instant.toZonedDateTimeISO::345"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Instant.toZonedDateTimeISO"
@@ -18760,7 +18770,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Instant.until::334"
+        "lib.esnext.temporal.d.ts::Temporal.Instant.until::336"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Instant.until"
@@ -18778,7 +18788,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.Instant.valueOf::342"
+        "lib.esnext.temporal.d.ts::Temporal.Instant.valueOf::344"
       ],
       "transforms": [],
       "notes": "member surface Temporal.Instant.valueOf"
@@ -20318,9 +20328,9 @@
       "includeInTarget": false,
       "resolutionKind": "root-availability",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay::394",
-        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay::411",
-        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDayConstructor::407"
+        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay::396",
+        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay::413",
+        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDayConstructor::409"
       ],
       "transforms": [],
       "notes": "compat root Temporal.PlainMonthDay selects standalone declaration units"
@@ -20338,9 +20348,9 @@
       "includeInTarget": false,
       "resolutionKind": "constructor",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay::411",
-        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDayConstructor.<construct>::408",
-        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDayConstructor.prototype::409"
+        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay::413",
+        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDayConstructor.<construct>::410",
+        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDayConstructor.prototype::411"
       ],
       "transforms": [],
       "notes": "constructor surface for Temporal.PlainMonthDay"
@@ -20358,7 +20368,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.calendarId::395"
+        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.calendarId::397"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainMonthDay.calendarId"
@@ -20376,7 +20386,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.day::397"
+        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.day::399"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainMonthDay.day"
@@ -20394,7 +20404,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.equals::399"
+        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.equals::401"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainMonthDay.equals"
@@ -20412,7 +20422,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDayConstructor.from::410"
+        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDayConstructor.from::412"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainMonthDay.from"
@@ -20430,7 +20440,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.monthCode::396"
+        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.monthCode::398"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainMonthDay.monthCode"
@@ -20448,7 +20458,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.toJSON::402"
+        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.toJSON::404"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainMonthDay.toJSON"
@@ -20466,7 +20476,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.toLocaleString::401"
+        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.toLocaleString::403"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainMonthDay.toLocaleString"
@@ -20484,7 +20494,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.toPlainDate::404"
+        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.toPlainDate::406"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainMonthDay.toPlainDate"
@@ -20502,7 +20512,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.toString::400"
+        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.toString::402"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainMonthDay.toString"
@@ -20520,7 +20530,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.valueOf::403"
+        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.valueOf::405"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainMonthDay.valueOf"
@@ -20538,7 +20548,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.with::398"
+        "lib.esnext.temporal.d.ts::Temporal.PlainMonthDay.with::400"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainMonthDay.with"
@@ -20939,9 +20949,9 @@
       "includeInTarget": false,
       "resolutionKind": "root-availability",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth::358",
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth::387",
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonthConstructor::382"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth::360",
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth::389",
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonthConstructor::384"
       ],
       "transforms": [],
       "notes": "compat root Temporal.PlainYearMonth selects standalone declaration units"
@@ -20959,9 +20969,9 @@
       "includeInTarget": false,
       "resolutionKind": "constructor",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth::387",
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonthConstructor.<construct>::383",
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonthConstructor.prototype::384"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth::389",
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonthConstructor.<construct>::385",
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonthConstructor.prototype::386"
       ],
       "transforms": [],
       "notes": "constructor surface for Temporal.PlainYearMonth"
@@ -20979,7 +20989,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.add::370"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.add::372"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.add"
@@ -20997,7 +21007,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.calendarId::359"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.calendarId::361"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.calendarId"
@@ -21015,7 +21025,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonthConstructor.compare::386"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonthConstructor.compare::388"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.compare"
@@ -21033,7 +21043,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.daysInMonth::366"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.daysInMonth::368"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.daysInMonth"
@@ -21051,7 +21061,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.daysInYear::365"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.daysInYear::367"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.daysInYear"
@@ -21069,7 +21079,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.equals::374"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.equals::376"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.equals"
@@ -21087,7 +21097,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.era::360"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.era::362"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.era"
@@ -21105,7 +21115,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.eraYear::361"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.eraYear::363"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.eraYear"
@@ -21123,7 +21133,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonthConstructor.from::385"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonthConstructor.from::387"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.from"
@@ -21141,7 +21151,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.inLeapYear::368"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.inLeapYear::370"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.inLeapYear"
@@ -21159,7 +21169,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.month::363"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.month::365"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.month"
@@ -21177,7 +21187,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.monthCode::364"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.monthCode::366"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.monthCode"
@@ -21195,7 +21205,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.monthsInYear::367"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.monthsInYear::369"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.monthsInYear"
@@ -21213,7 +21223,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.since::373"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.since::375"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.since"
@@ -21231,7 +21241,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.subtract::371"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.subtract::373"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.subtract"
@@ -21249,7 +21259,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.toJSON::377"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.toJSON::379"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.toJSON"
@@ -21267,7 +21277,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.toLocaleString::376"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.toLocaleString::378"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.toLocaleString"
@@ -21285,7 +21295,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.toPlainDate::379"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.toPlainDate::381"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.toPlainDate"
@@ -21303,7 +21313,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.toString::375"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.toString::377"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.toString"
@@ -21321,7 +21331,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.until::372"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.until::374"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.until"
@@ -21339,7 +21349,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.valueOf::378"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.valueOf::380"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.valueOf"
@@ -21357,7 +21367,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.with::369"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.with::371"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.with"
@@ -21375,7 +21385,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.year::362"
+        "lib.esnext.temporal.d.ts::Temporal.PlainYearMonth.year::364"
       ],
       "transforms": [],
       "notes": "member surface Temporal.PlainYearMonth.year"
@@ -21393,9 +21403,9 @@
       "includeInTarget": false,
       "resolutionKind": "root-availability",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime::221",
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime::279",
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTimeConstructor::274"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime::223",
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime::281",
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTimeConstructor::276"
       ],
       "transforms": [],
       "notes": "compat root Temporal.ZonedDateTime selects standalone declaration units"
@@ -21413,9 +21423,9 @@
       "includeInTarget": false,
       "resolutionKind": "constructor",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime::279",
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTimeConstructor.<construct>::275",
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTimeConstructor.prototype::276"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime::281",
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTimeConstructor.<construct>::277",
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTimeConstructor.prototype::278"
       ],
       "transforms": [],
       "notes": "constructor surface for Temporal.ZonedDateTime"
@@ -21433,7 +21443,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.add::254"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.add::256"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.add"
@@ -21451,7 +21461,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.calendarId::222"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.calendarId::224"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.calendarId"
@@ -21469,7 +21479,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTimeConstructor.compare::278"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTimeConstructor.compare::280"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.compare"
@@ -21487,7 +21497,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.day::229"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.day::231"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.day"
@@ -21505,7 +21515,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.dayOfWeek::238"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.dayOfWeek::240"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.dayOfWeek"
@@ -21523,7 +21533,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.dayOfYear::239"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.dayOfYear::241"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.dayOfYear"
@@ -21541,7 +21551,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.daysInMonth::244"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.daysInMonth::246"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.daysInMonth"
@@ -21559,7 +21569,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.daysInWeek::243"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.daysInWeek::245"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.daysInWeek"
@@ -21577,7 +21587,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.daysInYear::245"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.daysInYear::247"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.daysInYear"
@@ -21595,7 +21605,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.epochMilliseconds::236"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.epochMilliseconds::238"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.epochMilliseconds"
@@ -21613,7 +21623,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.epochNanoseconds::237"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.epochNanoseconds::239"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.epochNanoseconds"
@@ -21631,7 +21641,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.equals::260"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.equals::262"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.equals"
@@ -21649,7 +21659,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.era::224"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.era::226"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.era"
@@ -21667,7 +21677,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.eraYear::225"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.eraYear::227"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.eraYear"
@@ -21685,7 +21695,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTimeConstructor.from::277"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTimeConstructor.from::279"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.from"
@@ -21703,8 +21713,8 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.getTimeZoneTransition::266",
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.getTimeZoneTransition::267"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.getTimeZoneTransition::268",
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.getTimeZoneTransition::269"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.getTimeZoneTransition"
@@ -21722,7 +21732,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.hour::230"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.hour::232"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.hour"
@@ -21740,7 +21750,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.hoursInDay::242"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.hoursInDay::244"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.hoursInDay"
@@ -21758,7 +21768,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.inLeapYear::247"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.inLeapYear::249"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.inLeapYear"
@@ -21776,7 +21786,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.microsecond::234"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.microsecond::236"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.microsecond"
@@ -21794,7 +21804,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.millisecond::233"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.millisecond::235"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.millisecond"
@@ -21812,7 +21822,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.minute::231"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.minute::233"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.minute"
@@ -21830,7 +21840,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.month::227"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.month::229"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.month"
@@ -21848,7 +21858,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.monthCode::228"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.monthCode::230"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.monthCode"
@@ -21866,7 +21876,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.monthsInYear::246"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.monthsInYear::248"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.monthsInYear"
@@ -21884,7 +21894,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.nanosecond::235"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.nanosecond::237"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.nanosecond"
@@ -21902,7 +21912,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.offset::249"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.offset::251"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.offset"
@@ -21920,7 +21930,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.offsetNanoseconds::248"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.offsetNanoseconds::250"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.offsetNanoseconds"
@@ -21938,8 +21948,8 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.round::258",
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.round::259"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.round::260",
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.round::261"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.round"
@@ -21957,7 +21967,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.second::232"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.second::234"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.second"
@@ -21975,7 +21985,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.since::257"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.since::259"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.since"
@@ -21993,7 +22003,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.startOfDay::265"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.startOfDay::267"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.startOfDay"
@@ -22011,7 +22021,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.subtract::255"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.subtract::257"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.subtract"
@@ -22029,7 +22039,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.timeZoneId::223"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.timeZoneId::225"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.timeZoneId"
@@ -22047,7 +22057,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.toInstant::268"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.toInstant::270"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.toInstant"
@@ -22065,7 +22075,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.toJSON::263"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.toJSON::265"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.toJSON"
@@ -22083,7 +22093,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.toLocaleString::262"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.toLocaleString::264"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.toLocaleString"
@@ -22101,7 +22111,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.toPlainDate::269"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.toPlainDate::271"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.toPlainDate"
@@ -22119,7 +22129,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.toPlainDateTime::271"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.toPlainDateTime::273"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.toPlainDateTime"
@@ -22137,7 +22147,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.toPlainTime::270"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.toPlainTime::272"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.toPlainTime"
@@ -22155,7 +22165,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.toString::261"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.toString::263"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.toString"
@@ -22173,7 +22183,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.until::256"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.until::258"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.until"
@@ -22191,7 +22201,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.valueOf::264"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.valueOf::266"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.valueOf"
@@ -22209,7 +22219,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.weekOfYear::240"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.weekOfYear::242"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.weekOfYear"
@@ -22227,7 +22237,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.with::250"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.with::252"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.with"
@@ -22245,7 +22255,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.withCalendar::253"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.withCalendar::255"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.withCalendar"
@@ -22263,7 +22273,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.withPlainTime::251"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.withPlainTime::253"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.withPlainTime"
@@ -22281,7 +22291,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.withTimeZone::252"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.withTimeZone::254"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.withTimeZone"
@@ -22299,7 +22309,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.year::226"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.year::228"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.year"
@@ -22317,7 +22327,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.yearOfWeek::241"
+        "lib.esnext.temporal.d.ts::Temporal.ZonedDateTime.yearOfWeek::243"
       ],
       "transforms": [],
       "notes": "member surface Temporal.ZonedDateTime.yearOfWeek"
@@ -24282,7 +24292,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.typedarrays.d.ts::Uint8ArrayConstructor.fromBase64::8"
+        "lib.es2026.typedarrays.d.ts::Uint8ArrayConstructor.fromBase64::8"
       ],
       "transforms": [],
       "notes": "member surface Uint8Array.fromBase64"
@@ -24301,7 +24311,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.typedarrays.d.ts::Uint8ArrayConstructor.fromHex::9"
+        "lib.es2026.typedarrays.d.ts::Uint8ArrayConstructor.fromHex::9"
       ],
       "transforms": [],
       "notes": "member surface Uint8Array.fromHex"
@@ -24320,7 +24330,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.typedarrays.d.ts::Uint8Array.setFromBase64::3"
+        "lib.es2026.typedarrays.d.ts::Uint8Array.setFromBase64::3"
       ],
       "transforms": [],
       "notes": "member surface Uint8Array.setFromBase64"
@@ -24339,7 +24349,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.typedarrays.d.ts::Uint8Array.setFromHex::5"
+        "lib.es2026.typedarrays.d.ts::Uint8Array.setFromHex::5"
       ],
       "transforms": [],
       "notes": "member surface Uint8Array.setFromHex"
@@ -24358,7 +24368,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.typedarrays.d.ts::Uint8Array.toBase64::2"
+        "lib.es2026.typedarrays.d.ts::Uint8Array.toBase64::2"
       ],
       "transforms": [],
       "notes": "member surface Uint8Array.toBase64"
@@ -24377,7 +24387,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.typedarrays.d.ts::Uint8Array.toHex::4"
+        "lib.es2026.typedarrays.d.ts::Uint8Array.toHex::4"
       ],
       "transforms": [],
       "notes": "member surface Uint8Array.toHex"
@@ -24618,7 +24628,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.collection.d.ts::WeakMap.getOrInsert::6"
+        "lib.es2026.collection.d.ts::WeakMap.getOrInsert::6"
       ],
       "transforms": [],
       "notes": "member surface WeakMap.getOrInsert"
@@ -24637,7 +24647,7 @@
       "includeInTarget": false,
       "resolutionKind": "member",
       "resolvedUnitIds": [
-        "lib.esnext.collection.d.ts::WeakMap.getOrInsertComputed::7"
+        "lib.es2026.collection.d.ts::WeakMap.getOrInsertComputed::7"
       ],
       "transforms": [],
       "notes": "member surface WeakMap.getOrInsertComputed"

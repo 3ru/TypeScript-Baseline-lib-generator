@@ -10,7 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createPackageStages, createPackageTarball } from "../deploy/package-lib.mjs";
 import { resolveReleaseExecutable } from "../deploy/trusted-executable.mjs";
-import { resolveInstalledPackageRoot } from "../lib/installed-package.mjs";
+import { compilerPackages, resolveTsc } from "../lib/installed-package.mjs";
 import { selectActiveNegativeProbes } from "../lib/negative-probes.mjs";
 
 const testDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -165,63 +165,46 @@ export function runGenerateExpectFailure(manifestPath, label = manifestPath) {
     assert.fail(`Expected generator to fail for ${label}`);
 }
 
-// Compiler runs resolve the in-package bin explicitly instead of node_modules/.bin.
-// TypeScript 7 and the TypeScript 6 compatibility alias both expose a tsc bin.
-// of the same name, and which one the .bin symlink wins is non-deterministic.
-
-/**
- * Run the tsc from TypeScript 7. The primary toolchain.
- *
- * @param {string[]} args
- * @param {{ allowFailure?: boolean; cwd?: string; }} [options]
- */
-export function runTsc(args, options = {}) {
-    return /** @type {string} */ (runPackageBinary("typescript", "tsc", args, options));
-}
-
-/**
- * Run the tsc from the frozen final Strada line (typescript-strada = npm alias:
- * typescript@6.x). Used to verify compat for TS6 consumers.
- *
- * @param {string[]} args
- * @param {{ allowFailure?: boolean; cwd?: string; }} [options]
- */
-export function runTscStrada(args, options = {}) {
-    return /** @type {string} */ (runPackageBinary("typescript-strada", "tsc", args, options));
-}
+export const typeScriptCompilers = compilerPackages.map(createTypeScriptCompiler);
 
 /**
  * @param {string[]} args
  * @param {{ cwd?: string; }} [options]
  */
-export function runTscExpectFailure(args, options = {}) {
-    const result = runPackageBinary("typescript", "tsc", args, {
-        ...options,
-        allowFailure: true,
-    });
-
-    if (typeof result === "string") {
-        assert.fail(`Expected tsc to fail for ${args.join(" ")}`);
+export function runTscOnAll(args, options = {}) {
+    for (const compiler of typeScriptCompilers) {
+        compiler.compile(args, options);
     }
-
-    return result;
 }
 
 /**
- * @param {string[]} args
- * @param {{ cwd?: string; }} [options]
+ * @param {string} packageName
  */
-export function runTscStradaExpectFailure(args, options = {}) {
-    const result = runPackageBinary("typescript-strada", "tsc", args, {
-        ...options,
-        allowFailure: true,
-    });
+function createTypeScriptCompiler(packageName) {
+    const executable = resolveTsc(repoRoot, packageName);
+    return {
+        packageName,
 
-    if (typeof result === "string") {
-        assert.fail(`Expected strada tsc to fail for ${args.join(" ")}`);
-    }
+        /**
+         * @param {string[]} args
+         * @param {{ cwd?: string; }} [options]
+         */
+        compile(args, options = {}) {
+            const result = runCompiler(executable, args, options);
+            assert.ok(typeof result === "string");
+            return result;
+        },
 
-    return result;
+        /**
+         * @param {string[]} args
+         * @param {{ cwd?: string; }} [options]
+         */
+        expectFailure(args, options = {}) {
+            const result = runCompiler(executable, args, { ...options, allowFailure: true });
+            assert.ok(typeof result !== "string", `Expected ${packageName} to fail for ${args.join(" ")}`);
+            return result;
+        },
+    };
 }
 
 /**
@@ -278,25 +261,12 @@ export async function createBaselinePackageTarball(options = {}) {
 }
 
 /**
- * @param {string} packageName
- * @param {string} binName
+ * @param {string} executablePath
  * @param {string[]} args
  * @param {{ allowFailure?: boolean; cwd?: string; }} [options]
  * @returns {string | FailedCommandRun}
  */
-function runPackageBinary(packageName, binName, args, options = {}) {
-    const packageJsonPath = path.join(resolveInstalledPackageRoot(repoRoot, packageName), "package.json");
-    const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, "utf8"));
-
-    const binRelativePath = typeof packageJson.bin === "string"
-        ? packageJson.bin
-        : packageJson.bin?.[binName];
-
-    assert.ok(binRelativePath, `Package ${packageName} does not expose a ${binName} binary`);
-
-    const packageRoot = path.dirname(packageJsonPath);
-    const executablePath = path.join(packageRoot, binRelativePath);
-
+function runCompiler(executablePath, args, options = {}) {
     try {
         return execFileSync(process.execPath, [executablePath, ...args], {
             cwd: options.cwd ?? repoRoot,

@@ -21,13 +21,13 @@ import {
     createManifest,
     createTempDirectory,
     readJsonFile,
+    repoDatasetPath,
+    repoGeneratedLibPath,
     repoManifest,
     runGenerate,
     runNpm,
-    runTsc,
-    runTscExpectFailure,
-    runTscStrada,
-    runTscStradaExpectFailure,
+    runTscOnAll,
+    typeScriptCompilers,
     writeJsonFile,
     writeTextFile,
 } from "./helpers.mjs";
@@ -131,7 +131,28 @@ test("year entrypoints are cumulative, date-bounded, and deterministic", () => {
     );
 });
 
-test("packed year entrypoints enforce API boundaries under TypeScript 6 and 7", async () => {
+test("the next January snapshot emits the current year without changing the rolling target", () => {
+    const directory = createTempDirectory(tempDirectories);
+    const datasetPath = path.join(directory, "dataset.json");
+    const fixture = createManifest(directory, { datasetPath });
+    const dataset = readJsonFile(repoDatasetPath);
+    const manifest = readJsonFile(fixture.manifestPath);
+    const year = Number(dataset.snapshot.baselineDate.slice(0, 4));
+    const nextJanuary = `${year + 1}-01-01`;
+    dataset.snapshot.baselineDate = nextJanuary;
+    dataset.snapshot.extractedDate = nextJanuary;
+    manifest.snapshot.baselineDate = nextJanuary;
+    writeJsonFile(datasetPath, dataset);
+    writeJsonFile(fixture.manifestPath, manifest);
+
+    runGenerate(fixture.manifestPath);
+    assert.equal(readJsonFile(fixture.generationOutputPath).yearEntries.at(-1).year, year);
+    const yearLib = path.join(fixture.outputRoot, "generated", "year", String(year), "index.d.ts");
+    runTscOnAll(["--strict", "--noEmit", "--noLib", yearLib]);
+    assert.equal(fs.readFileSync(fixture.topLevelOutputPath, "utf8"), fs.readFileSync(repoGeneratedLibPath, "utf8"));
+});
+
+test("packed year entrypoints enforce API boundaries under stable and development TypeScript", async () => {
     const tempDirectory = createTempDirectory(tempDirectories);
     const consumerDirectory = path.join(tempDirectory, "consumer");
     const { stageDirectory, tarballPath } = await createBaselinePackageTarball({ tempDirectories });
@@ -159,8 +180,7 @@ test("packed year entrypoints enforce API boundaries under TypeScript 6 and 7", 
         );
         writeConsumerConfig(consumerDirectory, name, [`${baselinePackageName}/year/${year}`]);
         const configPath = path.join(consumerDirectory, `tsconfig.${name}.json`);
-        runTsc(["-p", configPath], { cwd: consumerDirectory });
-        runTscStrada(["-p", configPath], { cwd: consumerDirectory });
+        runTscOnAll(["-p", configPath], { cwd: consumerDirectory });
     }
 
     writeTextFile(path.join(consumerDirectory, "year-2024.ts"), [
@@ -173,8 +193,7 @@ test("packed year entrypoints enforce API boundaries under TypeScript 6 and 7", 
     ].join("\n"));
     writeConsumerConfig(consumerDirectory, "year-2024", [`${baselinePackageName}/year/2024`]);
     const passConfig = path.join(consumerDirectory, "tsconfig.year-2024.json");
-    runTsc(["-p", passConfig], { cwd: consumerDirectory });
-    runTscStrada(["-p", passConfig], { cwd: consumerDirectory });
+    runTscOnAll(["-p", passConfig], { cwd: consumerDirectory });
 
     writeTextFile(path.join(consumerDirectory, "year-2023.ts"), "Promise.withResolvers<number>();\n");
     writeConsumerConfig(consumerDirectory, "year-2023", [`${baselinePackageName}/year/2023`]);
@@ -182,8 +201,7 @@ test("packed year entrypoints enforce API boundaries under TypeScript 6 and 7", 
 
     writeTextFile(path.join(consumerDirectory, "year-2022-array.ts"), "[1, 2, 3].findLast(value => value > 1);\n");
     writeConsumerConfig(consumerDirectory, "year-2022-array", [`${baselinePackageName}/year/2022`]);
-    runTsc(["-p", path.join(consumerDirectory, "tsconfig.year-2022-array.json")], { cwd: consumerDirectory });
-    runTscStrada(["-p", path.join(consumerDirectory, "tsconfig.year-2022-array.json")], { cwd: consumerDirectory });
+    runTscOnAll(["-p", path.join(consumerDirectory, "tsconfig.year-2022-array.json")], { cwd: consumerDirectory });
 
     writeTextFile(path.join(consumerDirectory, "year-2021-array.ts"), "[1, 2, 3].findLast(value => value > 1);\n");
     writeConsumerConfig(consumerDirectory, "year-2021-array", [`${baselinePackageName}/year/2021`]);
@@ -198,8 +216,7 @@ test("packed year entrypoints enforce API boundaries under TypeScript 6 and 7", 
         "",
     ].join("\n"));
     writeConsumerConfig(consumerDirectory, "year-2025", [`${baselinePackageName}/year/2025`]);
-    runTsc(["-p", path.join(consumerDirectory, "tsconfig.year-2025.json")], { cwd: consumerDirectory });
-    runTscStrada(["-p", path.join(consumerDirectory, "tsconfig.year-2025.json")], { cwd: consumerDirectory });
+    runTscOnAll(["-p", path.join(consumerDirectory, "tsconfig.year-2025.json")], { cwd: consumerDirectory });
 
     writeTextFile(path.join(consumerDirectory, "year-2024-iterator.ts"), "Iterator.from([1, 2, 3]);\n");
     writeConsumerConfig(consumerDirectory, "year-2024-iterator", [`${baselinePackageName}/year/2024`]);
@@ -211,8 +228,7 @@ test("packed year entrypoints enforce API boundaries under TypeScript 6 and 7", 
         "",
     ].join("\n"));
     writeConsumerConfig(consumerDirectory, "year-2024-set", [`${baselinePackageName}/year/2024`]);
-    runTsc(["-p", path.join(consumerDirectory, "tsconfig.year-2024-set.json")], { cwd: consumerDirectory });
-    runTscStrada(["-p", path.join(consumerDirectory, "tsconfig.year-2024-set.json")], { cwd: consumerDirectory });
+    runTscOnAll(["-p", path.join(consumerDirectory, "tsconfig.year-2024-set.json")], { cwd: consumerDirectory });
 
     writeTextFile(path.join(consumerDirectory, "year-2023-set.ts"), [
         "declare const values: ReadonlySet<number>;",
@@ -343,11 +359,9 @@ function writeConsumerConfig(consumerDirectory, name, types) {
 function assertCompilerFailuresContain(consumerDirectory, name, expectedError) {
     const configPath = path.join(consumerDirectory, `tsconfig.${name}.json`);
 
-    for (const failure of [
-        runTscExpectFailure(["-p", configPath], { cwd: consumerDirectory }),
-        runTscStradaExpectFailure(["-p", configPath], { cwd: consumerDirectory }),
-    ]) {
-        assert.match(failure.output, expectedError);
+    for (const compiler of typeScriptCompilers) {
+        const failure = compiler.expectFailure(["-p", configPath], { cwd: consumerDirectory });
+        assert.match(failure.output, expectedError, compiler.packageName);
     }
 }
 

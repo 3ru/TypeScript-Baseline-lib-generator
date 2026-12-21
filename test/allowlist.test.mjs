@@ -18,14 +18,13 @@ import {
     readJsonFile,
     repoAllowlistRegistryPath,
     repoDatasetPath,
+    repoRegistryPath,
     repoRoot,
     runGenerate,
     runGenerateExpectFailure,
     runNpm,
-    runTsc,
-    runTscExpectFailure,
-    runTscStrada,
-    runTscStradaExpectFailure,
+    runTscOnAll,
+    typeScriptCompilers,
     writeJsonFile,
     writeTextFile,
 } from "./helpers.mjs";
@@ -127,7 +126,7 @@ test.afterEach(() => {
     cleanupTempDirectories(tempDirectories);
 });
 
-test("every registered allow entry exposes its complete API surface under TypeScript 6 and 7", async () => {
+test("every registered allow entry exposes its complete API surface under stable and development TypeScript", async () => {
     const tempDirectory = createTempDirectory(tempDirectories);
     const consumerDirectory = path.join(tempDirectory, "consumer");
     const { stageDirectory, tarballPath } = await createBaselinePackageTarball({ tempDirectories });
@@ -160,8 +159,7 @@ test("every registered allow entry exposes its complete API surface under TypeSc
             `${baselinePackageName}/allow/${entry.entryName}`,
         ]);
         const configPath = path.join(consumerDirectory, `tsconfig.${entry.entryName}.json`);
-        runTsc(["-p", configPath], { cwd: consumerDirectory });
-        runTscStrada(["-p", configPath], { cwd: consumerDirectory });
+        runTscOnAll(["-p", configPath], { cwd: consumerDirectory });
 
         const baseName = `base-${entry.entryName}`;
         writeTextFile(path.join(consumerDirectory, `${baseName}.ts`), ALLOW_ENTRY_PROBES[entry.entryName]);
@@ -169,17 +167,17 @@ test("every registered allow entry exposes its complete API surface under TypeSc
         const baseConfigPath = path.join(consumerDirectory, `tsconfig.${baseName}.json`);
 
         if (generationEntryByName.get(entry.entryName)?.kind === "active") {
-            assert.equal(runTscExpectFailure(["-p", baseConfigPath], { cwd: consumerDirectory }).ok, false);
-            assert.equal(runTscStradaExpectFailure(["-p", baseConfigPath], { cwd: consumerDirectory }).ok, false);
+            for (const compiler of typeScriptCompilers) {
+                assert.equal(compiler.expectFailure(["-p", baseConfigPath], { cwd: consumerDirectory }).ok, false);
+            }
         }
         else {
-            runTsc(["-p", baseConfigPath], { cwd: consumerDirectory });
-            runTscStrada(["-p", baseConfigPath], { cwd: consumerDirectory });
+            runTscOnAll(["-p", baseConfigPath], { cwd: consumerDirectory });
         }
     }
 });
 
-test("allow entries preserve isolation under TypeScript 6 and 7", () => {
+test("allow entries preserve isolation under stable and development TypeScript", () => {
     const tempDirectory = createTempDirectory(tempDirectories);
     const consumerDirectory = path.join(tempDirectory, "consumer");
     const datasetPath = path.join(tempDirectory, "dataset.json");
@@ -306,7 +304,7 @@ test("generation is registry-bound, non-empty, safe, and deterministic", async (
     assert.deepEqual(secondSnapshot, firstSnapshot);
 });
 
-test("shared support bundles preserve entry isolation and composition under TypeScript 6 and 7", () => {
+test("shared support bundles preserve entry isolation and composition under stable and development TypeScript", () => {
     const tempDirectory = createTempDirectory(tempDirectories);
     const allowlistRegistryPath = path.join(tempDirectory, "allowlist.json");
     writeJsonFile(allowlistRegistryPath, {
@@ -381,8 +379,7 @@ test("shared support bundles preserve entry isolation and composition under Type
             declarationFiles: [fixture.topLevelOutputPath, ...compilerCase.entries],
         });
 
-        runTsc(["-p", configPath], { cwd: tempDirectory });
-        runTscStrada(["-p", configPath], { cwd: tempDirectory });
+        runTscOnAll(["-p", configPath], { cwd: tempDirectory });
     }
 
     const coreIsolationConfig = writeDirectConsumerConfig({
@@ -396,9 +393,6 @@ test("shared support bundles preserve entry isolation and composition under Type
         declarationFiles: [fixture.topLevelOutputPath, coreEntryPath],
     });
 
-    assert.match(runTscExpectFailure(["-p", coreIsolationConfig], { cwd: tempDirectory }).output, /formatToParts/);
-    assert.match(runTscStradaExpectFailure(["-p", coreIsolationConfig], { cwd: tempDirectory }).output, /formatToParts/);
-
     const detailsIsolationConfig = writeDirectConsumerConfig({
         directory: tempDirectory,
         name: "details-isolation",
@@ -406,8 +400,12 @@ test("shared support bundles preserve entry isolation and composition under Type
         declarationFiles: [fixture.topLevelOutputPath, detailsEntryPath],
     });
 
-    assert.match(runTscExpectFailure(["-p", detailsIsolationConfig], { cwd: tempDirectory }).output, /DurationFormat/);
-    assert.match(runTscStradaExpectFailure(["-p", detailsIsolationConfig], { cwd: tempDirectory }).output, /DurationFormat/);
+    for (const compiler of typeScriptCompilers) {
+        const coreFailure = compiler.expectFailure(["-p", coreIsolationConfig], { cwd: tempDirectory });
+        assert.match(coreFailure.output, /formatToParts/, compiler.packageName);
+        const detailsFailure = compiler.expectFailure(["-p", detailsIsolationConfig], { cwd: tempDirectory });
+        assert.match(detailsFailure.output, /DurationFormat/, compiler.packageName);
+    }
 });
 
 test("non-mergeable declaration containers cannot span allow entries", () => {
@@ -549,8 +547,7 @@ test("a registered path becomes a permanent baseline alias after promotion", () 
         compilerOptions: { noLib: true, strict: true },
         files: ["pass.ts", aliasPath],
     });
-    runTsc(["-p", path.join(consumerDirectory, "tsconfig.pass.json")], { cwd: consumerDirectory });
-    runTscStrada(["-p", path.join(consumerDirectory, "tsconfig.pass.json")], { cwd: consumerDirectory });
+    runTscOnAll(["-p", path.join(consumerDirectory, "tsconfig.pass.json")], { cwd: consumerDirectory });
 
     writeTextFile(path.join(consumerDirectory, "fail.ts"), "\"legacy\".substr(1);\n");
     writeJsonFile(path.join(consumerDirectory, "tsconfig.fail.json"), {
@@ -610,18 +607,39 @@ test("every compat key in an active entry must emit declaration surface", () => 
 
 test("an alias requires declaration-backed surface in the baseline artifact", () => {
     const tempDirectory = createTempDirectory(tempDirectories);
+    const datasetPath = path.join(tempDirectory, "dataset.json");
+    const registryPath = path.join(tempDirectory, "compat-management.json");
     const allowlistRegistryPath = path.join(tempDirectory, "allowlist.json");
+    const dataset = readJsonFile(repoDatasetPath);
+    const registry = readJsonFile(repoRegistryPath);
+    const compatKey = "javascript.builtins.Array.missingMethod";
+    dataset.featureRows.push({ featureId: "missing-method" });
+    dataset.compatRows.push({
+        compatKey,
+        featureId: "missing-method",
+        featureName: "Missing method",
+        baselineStatus: "high",
+        baselineLowDate: "2020-01-01",
+    });
+    registry.groups.push({
+        id: "missing-method",
+        category: "actionable_upstream_gap",
+        delivery: "defer-upstream",
+        upstreamState: "actionable",
+        expectedResolutionKinds: ["not-modeled-upstream"],
+        reason: "The fixture references a method missing from TypeScript.",
+        sourceUrls: ["https://example.com/missing-method"],
+        externalAction: { kind: "none", note: "Synthetic fixture." },
+        compatKeys: [compatKey],
+    });
+    writeJsonFile(datasetPath, dataset);
+    writeJsonFile(registryPath, registry);
     writeJsonFile(allowlistRegistryPath, {
         schemaVersion: 1,
-        entries: [{
-            entryName: "intl-pluralrules-selectrange",
-            compatKeys: ["javascript.builtins.Intl.PluralRules.selectRange"],
-        }],
+        entries: [{ entryName: "missing-method", compatKeys: [compatKey] }],
     });
-    const fixture = createManifest(tempDirectory, { allowlistRegistryPath });
-
-    const failure = runGenerateExpectFailure(fixture.manifestPath);
-    assert.match(failure, /baseline artifact does not emit its declaration surface/);
+    const fixture = createManifest(tempDirectory, { datasetPath, registryPath, allowlistRegistryPath });
+    assert.match(runGenerateExpectFailure(fixture.manifestPath), /baseline artifact does not emit its declaration surface/);
 });
 
 test("allowlist registry assigns each compat key to one permanent entry", async () => {
@@ -709,11 +727,9 @@ function writeConsumerConfig(consumerDirectory, name, types) {
 function assertCompilerFailuresContain(consumerDirectory, name, expectedError) {
     const configPath = path.join(consumerDirectory, `tsconfig.${name}.json`);
 
-    for (const failure of [
-        runTscExpectFailure(["-p", configPath], { cwd: consumerDirectory }),
-        runTscStradaExpectFailure(["-p", configPath], { cwd: consumerDirectory }),
-    ]) {
-        assert.match(failure.output, expectedError);
+    for (const compiler of typeScriptCompilers) {
+        const failure = compiler.expectFailure(["-p", configPath], { cwd: consumerDirectory });
+        assert.match(failure.output, expectedError, compiler.packageName);
     }
 }
 

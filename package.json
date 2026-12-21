@@ -30,12 +30,11 @@
     "scripts": {
         "generate": "node scripts/generate.mjs",
         "verify:dataset": "node scripts/verify-web-features-dataset.mjs",
-        "check:typescript-peer-latest": "node scripts/check-typescript-peer-latest.mjs",
         "update:typescript-toolchain": "node scripts/update-typescript-toolchain.mjs",
         "update:web-features": "node scripts/update-web-features.mjs",
         "checkout:typescript-source": "node scripts/checkout-typescript-source.mjs",
         "write:update-pr-body": "node scripts/write-update-pr-body.mjs",
-        "lint": "node node_modules/typescript-strada/bin/tsc -p tsconfig.typecheck.json --pretty false",
+        "lint": "node scripts/typecheck.mjs",
         "validate:registry": "node scripts/validate-compat-management-registry.mjs",
         "prepare:typescript-pr": "node scripts/prepare-typescript-pr.mjs",
         "test:typescript:smoke": "node scripts/test-typescript-integration.mjs --mode smoke",
@@ -50,8 +49,8 @@
     },
     "dependencies": {
         "ajv": "8.20.0",
-        "typescript": "7.0.2",
-        "typescript-strada": "npm:typescript@6.0.3",
+        "typescript": "7.1.2",
+        "typescript-next": "npm:typescript@7.2.0-dev.20261217.1",
         "web-features": "3.50.0"
     },
     "devDependencies": {

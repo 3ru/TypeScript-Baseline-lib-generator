@@ -2467,8 +2467,6 @@ interface PluralRules {
 interface PluralRulesConstructor {
         new (locales?: string | readonly string[], options?: PluralRulesOptions): PluralRules;
 
-        (locales?: string | readonly string[], options?: PluralRulesOptions): PluralRules;
-
         supportedLocalesOf(locales: string | readonly string[], options?: { localeMatcher?: "lookup" | "best fit"; }): string[];
 }
 
@@ -3896,8 +3894,6 @@ interface NumberFormatConstructor {
 interface PluralRulesConstructor {
         new (locales?: LocalesArgument, options?: PluralRulesOptions): PluralRules;
 
-        (locales?: LocalesArgument, options?: PluralRulesOptions): PluralRules;
-
         supportedLocalesOf(locales: LocalesArgument, options?: { localeMatcher?: "lookup" | "best fit"; }): string[];
 }
 }
@@ -4363,7 +4359,7 @@ var FinalizationRegistry: FinalizationRegistryConstructor;
 interface Array<T> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): T | undefined;
 }
@@ -4371,7 +4367,7 @@ interface Array<T> {
 interface ReadonlyArray<T> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): T | undefined;
 }
@@ -4379,7 +4375,7 @@ interface ReadonlyArray<T> {
 interface Int8Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4387,7 +4383,7 @@ interface Int8Array<TArrayBuffer extends ArrayBufferLike> {
 interface Uint8Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4395,7 +4391,7 @@ interface Uint8Array<TArrayBuffer extends ArrayBufferLike> {
 interface Uint8ClampedArray<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4403,7 +4399,7 @@ interface Uint8ClampedArray<TArrayBuffer extends ArrayBufferLike> {
 interface Int16Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4411,7 +4407,7 @@ interface Int16Array<TArrayBuffer extends ArrayBufferLike> {
 interface Uint16Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4419,7 +4415,7 @@ interface Uint16Array<TArrayBuffer extends ArrayBufferLike> {
 interface Int32Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4427,7 +4423,7 @@ interface Int32Array<TArrayBuffer extends ArrayBufferLike> {
 interface Uint32Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4435,7 +4431,7 @@ interface Uint32Array<TArrayBuffer extends ArrayBufferLike> {
 interface Float32Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4443,7 +4439,7 @@ interface Float32Array<TArrayBuffer extends ArrayBufferLike> {
 interface Float64Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): number | undefined;
 }
@@ -4451,7 +4447,7 @@ interface Float64Array<TArrayBuffer extends ArrayBufferLike> {
 interface BigInt64Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): bigint | undefined;
 }
@@ -4459,7 +4455,7 @@ interface BigInt64Array<TArrayBuffer extends ArrayBufferLike> {
 interface BigUint64Array<TArrayBuffer extends ArrayBufferLike> {
     /**
      * Returns the item located at the specified index.
-     * @param index The zero-based index of the desired code unit. A negative index will count back from the last item.
+     * @param index The zero-based index of the desired item. A negative index will count back from the last item.
      */
     at(index: number): bigint | undefined;
 }
@@ -5681,6 +5677,10 @@ interface NumberFormat {
 
         formatRangeToParts(start: number | bigint | StringNumericLiteral, end: number | bigint | StringNumericLiteral): NumberRangeFormatPart[];
 }
+
+interface PluralRules {
+        selectRange(start: number, end: number): LDMLPluralRule;
+}
 }
 
 /////////////////////////////
@@ -6666,6 +6666,111 @@ interface RegExpConstructor {
      * ```
      */
     escape(string: string): string;
+}
+
+/////////////////////////////
+// lib.es2026.array.d.ts
+/////////////////////////////
+interface ArrayConstructor {
+    /**
+     * Creates an array from an async iterator or iterable object.
+     * @param iterableOrArrayLike An async iterator or array-like object to convert to an array.
+     */
+    fromAsync<T>(iterableOrArrayLike: AsyncIterable<T> | Iterable<T | PromiseLike<T>> | ArrayLike<T | PromiseLike<T>>): Promise<T[]>;
+
+    /**
+     * Creates an array from an async iterator or iterable object.
+     *
+     * @param iterableOrArrayLike An async iterator or array-like object to convert to an array.
+     * @param mapFn A mapping function to call on every element of iterableOrArrayLike.
+     *      Each return value is awaited before being added to result array.
+     * @param thisArg Value of 'this' used when executing mapFn.
+     */
+    fromAsync<T, U>(iterableOrArrayLike: AsyncIterable<T> | Iterable<T> | ArrayLike<T>, mapFn: (value: Awaited<T>, index: number) => U, thisArg?: any): Promise<Awaited<U>[]>;
+}
+
+/////////////////////////////
+// lib.es2026.iterator.d.ts
+/////////////////////////////
+interface IteratorConstructor {
+}
+
+/////////////////////////////
+// lib.es2026.typedarrays.d.ts
+/////////////////////////////
+interface Uint8Array<TArrayBuffer extends ArrayBufferLike> {
+    /**
+     * Converts the `Uint8Array` to a base64-encoded string.
+     * @param options If provided, sets the alphabet and padding behavior used.
+     * @returns A base64-encoded string.
+     */
+    toBase64(
+        options?: {
+            alphabet?: "base64" | "base64url" | undefined;
+            omitPadding?: boolean | undefined;
+        },
+    ): string;
+
+    /**
+     * Sets the `Uint8Array` from a base64-encoded string.
+     * @param string The base64-encoded string.
+     * @param options If provided, specifies the alphabet and handling of the last chunk.
+     * @returns An object containing the number of bytes read and written.
+     * @throws {SyntaxError} If the input string contains characters outside the specified alphabet, or if the last
+     * chunk is inconsistent with the `lastChunkHandling` option.
+     */
+    setFromBase64(
+        string: string,
+        options?: {
+            alphabet?: "base64" | "base64url" | undefined;
+            lastChunkHandling?: "loose" | "strict" | "stop-before-partial" | undefined;
+        },
+    ): {
+        read: number;
+        written: number;
+    };
+
+    /**
+     * Converts the `Uint8Array` to a base16-encoded string.
+     * @returns A base16-encoded string.
+     */
+    toHex(): string;
+
+    /**
+     * Sets the `Uint8Array` from a base16-encoded string.
+     * @param string The base16-encoded string.
+     * @returns An object containing the number of bytes read and written.
+     */
+    setFromHex(string: string): {
+        read: number;
+        written: number;
+    };
+}
+
+interface Uint8ArrayConstructor {
+    /**
+     * Creates a new `Uint8Array` from a base64-encoded string.
+     * @param string The base64-encoded string.
+     * @param options If provided, specifies the alphabet and handling of the last chunk.
+     * @returns A new `Uint8Array` instance.
+     * @throws {SyntaxError} If the input string contains characters outside the specified alphabet, or if the last
+     * chunk is inconsistent with the `lastChunkHandling` option.
+     */
+    fromBase64(
+        string: string,
+        options?: {
+            alphabet?: "base64" | "base64url" | undefined;
+            lastChunkHandling?: "loose" | "strict" | "stop-before-partial" | undefined;
+        },
+    ): Uint8Array<ArrayBuffer>;
+
+    /**
+     * Creates a new `Uint8Array` from a base16-encoded string.
+     * @returns A new `Uint8Array` instance.
+     */
+    fromHex(
+        string: string,
+    ): Uint8Array<ArrayBuffer>;
 }
 
 /////////////////////////////
@@ -7690,7 +7795,7 @@ interface RegExp {
      */
     test(string: string): boolean;
 
-    /** Returns a copy of the text of the regular expression pattern. Read-only. The regExp argument is a Regular expression object. It can be a variable name or a literal. */
+    /** Returns a copy of the text of the regular expression pattern. Read-only. */
     readonly source: string;
 
     /** Returns a Boolean value indicating the state of the global flag (g) used with a regular expression. Default is false. Read-only. */
@@ -11503,27 +11608,6 @@ interface Date {
 }
 
 /////////////////////////////
-// lib.esnext.array.d.ts
-/////////////////////////////
-interface ArrayConstructor {
-    /**
-     * Creates an array from an async iterator or iterable object.
-     * @param iterableOrArrayLike An async iterator or array-like object to convert to an array.
-     */
-    fromAsync<T>(iterableOrArrayLike: AsyncIterable<T> | Iterable<T | PromiseLike<T>> | ArrayLike<T | PromiseLike<T>>): Promise<T[]>;
-
-    /**
-     * Creates an array from an async iterator or iterable object.
-     *
-     * @param iterableOrArrayLike An async iterator or array-like object to convert to an array.
-     * @param mapfn A mapping function to call on every element of itarableOrArrayLike.
-     *      Each return value is awaited before being added to result array.
-     * @param thisArg Value of 'this' used when executing mapfn.
-     */
-    fromAsync<T, U>(iterableOrArrayLike: AsyncIterable<T> | Iterable<T> | ArrayLike<T>, mapFn: (value: Awaited<T>, index: number) => U, thisArg?: any): Promise<Awaited<U>[]>;
-}
-
-/////////////////////////////
 // lib.esnext.sharedmemory.d.ts
 /////////////////////////////
 interface Atomics {
@@ -11531,85 +11615,7 @@ interface Atomics {
      * Performs a finite-time microwait by signaling to the operating system or
      * CPU that the current executing code is in a spin-wait loop.
      */
-    pause(n?: number): void;
-}
-
-/////////////////////////////
-// lib.esnext.typedarrays.d.ts
-/////////////////////////////
-interface Uint8Array<TArrayBuffer extends ArrayBufferLike> {
-    /**
-     * Converts the `Uint8Array` to a base64-encoded string.
-     * @param options If provided, sets the alphabet and padding behavior used.
-     * @returns A base64-encoded string.
-     */
-    toBase64(
-        options?: {
-            alphabet?: "base64" | "base64url" | undefined;
-            omitPadding?: boolean | undefined;
-        },
-    ): string;
-
-    /**
-     * Sets the `Uint8Array` from a base64-encoded string.
-     * @param string The base64-encoded string.
-     * @param options If provided, specifies the alphabet and handling of the last chunk.
-     * @returns An object containing the number of bytes read and written.
-     * @throws {SyntaxError} If the input string contains characters outside the specified alphabet, or if the last
-     * chunk is inconsistent with the `lastChunkHandling` option.
-     */
-    setFromBase64(
-        string: string,
-        options?: {
-            alphabet?: "base64" | "base64url" | undefined;
-            lastChunkHandling?: "loose" | "strict" | "stop-before-partial" | undefined;
-        },
-    ): {
-        read: number;
-        written: number;
-    };
-
-    /**
-     * Converts the `Uint8Array` to a base16-encoded string.
-     * @returns A base16-encoded string.
-     */
-    toHex(): string;
-
-    /**
-     * Sets the `Uint8Array` from a base16-encoded string.
-     * @param string The base16-encoded string.
-     * @returns An object containing the number of bytes read and written.
-     */
-    setFromHex(string: string): {
-        read: number;
-        written: number;
-    };
-}
-
-interface Uint8ArrayConstructor {
-    /**
-     * Creates a new `Uint8Array` from a base64-encoded string.
-     * @param string The base64-encoded string.
-     * @param options If provided, specifies the alphabet and handling of the last chunk.
-     * @returns A new `Uint8Array` instance.
-     * @throws {SyntaxError} If the input string contains characters outside the specified alphabet, or if the last
-     * chunk is inconsistent with the `lastChunkHandling` option.
-     */
-    fromBase64(
-        string: string,
-        options?: {
-            alphabet?: "base64" | "base64url" | undefined;
-            lastChunkHandling?: "loose" | "strict" | "stop-before-partial" | undefined;
-        },
-    ): Uint8Array<ArrayBuffer>;
-
-    /**
-     * Creates a new `Uint8Array` from a base16-encoded string.
-     * @returns A new `Uint8Array` instance.
-     */
-    fromHex(
-        string: string,
-    ): Uint8Array<ArrayBuffer>;
+    pause(): void;
 }
 }
 
@@ -11623,24 +11629,21 @@ interface Uint8ArrayConstructor {
 export {};
 
 // Abstract type that allows us to mark `next` as `abstract`
-declare abstract class Iterator<T, TResult = undefined, TNext = unknown> { // eslint-disable-line @typescript-eslint/no-unsafe-declaration-merging
+declare abstract class Iterator<T, TResult = undefined, TNext = unknown> {
+ // eslint-disable-line @typescript-eslint/no-unsafe-declaration-merging
     abstract next(value?: TNext): IteratorResult<T, TResult>;
 }
 
 // Merge all members of `IteratorObject<T>` into `Iterator<T>`
-interface Iterator<T, TResult, TNext> extends globalThis.IteratorObject<T, TResult, TNext> {}
+interface Iterator<T, TResult, TNext> extends globalThis.IteratorObject<T, TResult, TNext> {
+}
 
 // Capture the `Iterator` constructor in a type we can use in the `extends` clause of `IteratorConstructor`.
 type IteratorObjectConstructor = typeof Iterator;
 
 declare global {
-    // Global `IteratorObject<T, TReturn, TNext>` interface that can be augmented by polyfills
+// Global `IteratorObject<T, TReturn, TNext>` interface that can be augmented by polyfills
     interface IteratorObject<T, TReturn, TNext> {
-        /**
-         * Returns this iterator.
-         */
-        [Symbol.iterator](): IteratorObject<T, TReturn, TNext>;
-
         /**
          * Creates an iterator whose values are the result of applying the callback to the values from this iterator.
          * @param callbackfn A function that accepts up to two arguments to be used to transform values from the underlying iterator.
@@ -11683,6 +11686,7 @@ declare global {
          * @param initialValue If initialValue is specified, it is used as the initial value to start the accumulation. The first call to the callbackfn function provides this value as an argument instead of a value from the iterator.
          */
         reduce(callbackfn: (previousValue: T, currentValue: T, currentIndex: number) => T): T;
+
         reduce(callbackfn: (previousValue: T, currentValue: T, currentIndex: number) => T, initialValue: T): T;
 
         /**
@@ -11727,12 +11731,13 @@ declare global {
          * immediately returns that element value. Otherwise, find returns undefined.
          */
         find<S extends T>(predicate: (value: T, index: number) => value is S): S | undefined;
+
         find(predicate: (value: T, index: number) => unknown): T | undefined;
 
         readonly [Symbol.toStringTag]: string;
-    }
+}
 
-    // Global `IteratorConstructor` interface that can be augmented by polyfills
+// Global `IteratorConstructor` interface that can be augmented by polyfills
     interface IteratorConstructor extends IteratorObjectConstructor {
         /**
          * Creates a native iterator from an iterator or iterable object.
@@ -11740,7 +11745,51 @@ declare global {
          * @param value An iterator or iterable object to convert a native iterator.
          */
         from<T>(value: Iterator<T, unknown, undefined> | Iterable<T, unknown, undefined>): IteratorObject<T, undefined, unknown>;
-    }
+}
 
-    var Iterator: IteratorConstructor;
+var Iterator: IteratorConstructor;
+}
+
+/////////////////////////////
+// lib.es2026.json.d.ts
+/////////////////////////////
+export {};
+
+declare class RawJSONInstance {
+    #isRawJson: unknown;
+
+    readonly rawJSON: string;
+}
+
+declare global {
+/**
+     * A frozen object containing JSON text for a primitive value, created by `JSON.rawJSON()`.
+     */
+    interface RawJSON extends RawJSONInstance {
+}
+
+interface JSON {
+        /**
+         * Converts a JavaScript Object Notation (JSON) string into an object.
+         * @param text A valid JSON string.
+         * @param reviver A function that transforms the results. This function is called for each member of the object.
+         * If a member contains nested objects, the nested objects are transformed before the parent object is.
+         * The context object has a `source` property when the property is unmodified and its value is primitive.
+         * @throws {SyntaxError} If `text` is not valid JSON.
+         */
+        parse(text: string, reviver?: (this: any, key: string, value: any, context: { source?: string; }) => any): any;
+
+        /**
+         * Creates a frozen object containing JSON text for a primitive value.
+         * @param text Valid JSON text representing a string, number, boolean, or null value.
+         * @throws {SyntaxError} If `text` is not valid JSON text for a primitive value.
+         */
+        rawJSON(text: string): RawJSON;
+
+        /**
+         * Indicates whether the provided value is an object returned by `JSON.rawJSON()`.
+         * @param value The value to test.
+         */
+        isRawJSON(value: unknown): value is RawJSON;
+}
 }

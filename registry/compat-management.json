@@ -139,7 +139,9 @@
                 "https://github.com/microsoft/TypeScript/blob/050880ce59e30b356b686bd3144efe24f875ebc8/src/lib/es2015.symbol.wellknown.d.ts",
                 "https://github.com/microsoft/TypeScript/blob/050880ce59e30b356b686bd3144efe24f875ebc8/src/lib/es2017.sharedmemory.d.ts",
                 "https://github.com/microsoft/TypeScript/blob/050880ce59e30b356b686bd3144efe24f875ebc8/src/lib/es2020.bigint.d.ts",
-                "https://github.com/microsoft/TypeScript/blob/050880ce59e30b356b686bd3144efe24f875ebc8/src/lib/es2021.weakref.d.ts"
+                "https://github.com/microsoft/TypeScript/blob/050880ce59e30b356b686bd3144efe24f875ebc8/src/lib/es2021.weakref.d.ts",
+                "https://tc39.es/proposal-temporal/",
+                "https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/bundled/libs/lib.esnext.temporal.d.ts"
             ],
             "surfaces": [
                 "Atomics.@@toStringTag",
@@ -152,6 +154,14 @@
                 "Map.@@toStringTag",
                 "Set.@@toStringTag",
                 "SharedArrayBuffer.@@toStringTag",
+                "Temporal.Duration.@@toStringTag",
+                "Temporal.Instant.@@toStringTag",
+                "Temporal.PlainDate.@@toStringTag",
+                "Temporal.PlainDateTime.@@toStringTag",
+                "Temporal.PlainMonthDay.@@toStringTag",
+                "Temporal.PlainTime.@@toStringTag",
+                "Temporal.PlainYearMonth.@@toStringTag",
+                "Temporal.ZonedDateTime.@@toStringTag",
                 "WeakMap.@@toStringTag",
                 "WeakRef.@@toStringTag",
                 "WeakSet.@@toStringTag"
@@ -422,25 +432,20 @@
         {
             "id": "iterator-concat-upstream-gap",
             "category": "tracked_by_canonical_lib",
-            "delivery": "defer-upstream",
-            "upstreamState": "tracked",
+            "delivery": "cover-lib",
+            "upstreamState": "settled",
             "compatRoot": "Iterator",
             "expectedResolutionKinds": [
-                "not-modeled-upstream"
+                "member"
             ],
-            "expectedResolutionKindsBySource": {
-                "microsoft/TypeScript": ["member"]
-            },
-            "reason": "TypeScript 7.0.2 lacks Iterator.concat. The pinned source declares it on IteratorConstructor.",
+            "reason": "IteratorConstructor declares concat.",
             "sourceUrls": [
                 "https://github.com/tc39/proposal-iterator-sequencing",
-                "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.es2026.iterator.d.ts"
+                "https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/bundled/libs/lib.es2026.iterator.d.ts"
             ],
             "externalAction": {
-                "kind": "watch-existing",
-                "repo": "microsoft/TypeScript",
-                "targetUrl": "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.es2026.iterator.d.ts",
-                "note": "Remove the source-specific expectation once the npm library declares Iterator.concat."
+                "kind": "none",
+                "note": "Both the published library and the source checkout declare this API."
             },
             "compatKeys": [
                 "javascript.builtins.Iterator.concat"
@@ -449,26 +454,21 @@
         {
             "id": "iterator-join-tracked",
             "category": "tracked_by_canonical_lib",
-            "delivery": "defer-upstream",
-            "upstreamState": "tracked",
+            "delivery": "cover-lib",
+            "upstreamState": "settled",
             "compatRoot": "Iterator",
             "expectedResolutionKinds": [
-                "not-modeled-upstream"
+                "member"
             ],
-            "expectedResolutionKindsBySource": {
-                "microsoft/TypeScript": ["member"]
-            },
-            "reason": "TypeScript 7.0.2 lacks Iterator.prototype.join. The pinned source declares it on IteratorObject.",
+            "reason": "IteratorObject declares join.",
             "sourceUrls": [
                 "https://github.com/microsoft/TypeScript/issues/63700",
                 "https://tc39.es/proposal-iterator-join/#sec-iterator.prototype.join",
-                "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.esnext.iterator.d.ts"
+                "https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/bundled/libs/lib.esnext.iterator.d.ts"
             ],
             "externalAction": {
-                "kind": "watch-existing",
-                "repo": "microsoft/TypeScript",
-                "targetUrl": "https://github.com/microsoft/TypeScript/issues/63700",
-                "note": "Remove the source-specific expectation once the npm library declares Iterator.prototype.join."
+                "kind": "none",
+                "note": "Both the published library and the source checkout declare this API."
             },
             "compatKeys": [
                 "javascript.builtins.Iterator.join"
@@ -477,24 +477,19 @@
         {
             "id": "math-sum-precise-tracked",
             "category": "tracked_by_canonical_lib",
-            "delivery": "defer-upstream",
-            "upstreamState": "tracked",
+            "delivery": "cover-lib",
+            "upstreamState": "settled",
             "expectedResolutionKinds": [
-                "not-modeled-upstream"
+                "member"
             ],
-            "expectedResolutionKindsBySource": {
-                "microsoft/TypeScript": ["member"]
-            },
-            "reason": "TypeScript 7.0.2 lacks Math.sumPrecise. The pinned source declares it on Math.",
+            "reason": "Math declares sumPrecise.",
             "sourceUrls": [
                 "https://github.com/tc39/proposal-math-sum",
-                "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.es2026.math.d.ts"
+                "https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/bundled/libs/lib.es2026.math.d.ts"
             ],
             "externalAction": {
-                "kind": "watch-existing",
-                "repo": "microsoft/TypeScript",
-                "targetUrl": "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.es2026.math.d.ts",
-                "note": "Remove the source-specific expectation once the npm library declares Math.sumPrecise."
+                "kind": "none",
+                "note": "Both the published library and the source checkout declare this API."
             },
             "compatKeys": [
                 "javascript.builtins.Math.sumPrecise"
@@ -533,7 +528,7 @@
             "expectedResolutionKinds": [
                 "not-modeled-upstream"
             ],
-            "reason": "TypeScript 7.0.2 and the pinned source do not declare these rounding options on Intl.PluralRulesOptions.",
+            "reason": "The published library and the pinned source do not declare these rounding options on Intl.PluralRulesOptions.",
             "sourceUrls": [
                 "https://tc39.es/ecma402/2025/"
             ],
@@ -552,25 +547,20 @@
         {
             "id": "intl-plural-rules-select-range-tracked",
             "category": "tracked_by_canonical_lib",
-            "delivery": "defer-upstream",
-            "upstreamState": "tracked",
+            "delivery": "cover-lib",
+            "upstreamState": "settled",
             "compatRoot": "Intl.PluralRules",
             "expectedResolutionKinds": [
-                "not-modeled-upstream"
+                "member"
             ],
-            "expectedResolutionKindsBySource": {
-                "microsoft/TypeScript": ["member"]
-            },
-            "reason": "TypeScript 7.0.2 lacks Intl.PluralRules.prototype.selectRange. The pinned source declares it on Intl.PluralRules.",
+            "reason": "Intl.PluralRules declares selectRange.",
             "sourceUrls": [
                 "https://github.com/microsoft/TypeScript/pull/63424",
-                "https://github.com/microsoft/TypeScript/blob/5b5c3cf247c8da59b67ab5c97e5265fa2990fe45/tsc/internal/bundled/libs/lib.es2023.intl.d.ts"
+                "https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/bundled/libs/lib.es2023.intl.d.ts"
             ],
             "externalAction": {
-                "kind": "watch-existing",
-                "repo": "microsoft/TypeScript",
-                "targetUrl": "https://github.com/microsoft/TypeScript/pull/63424",
-                "note": "Remove the source-specific expectation once the npm library declares Intl.PluralRules.prototype.selectRange."
+                "kind": "none",
+                "note": "Both the published library and the source checkout declare this API."
             },
             "compatKeys": [
                 "javascript.builtins.Intl.PluralRules.selectRange"
@@ -601,27 +591,22 @@
         },
         {
             "id": "json-parse-with-source-gap",
-            "category": "actionable_upstream_gap",
-            "delivery": "defer-upstream",
-            "upstreamState": "tracked",
+            "category": "tracked_by_canonical_lib",
+            "delivery": "cover-lib",
+            "upstreamState": "settled",
             "expectedResolutionKinds": [
-                "not-modeled-upstream",
-                "already-excluded-upstream"
+                "member"
             ],
-            "expectedResolutionKindsBySource": {
-                "microsoft/TypeScript": ["member"]
-            },
-            "reason": "TypeScript 7.0 lacks these declarations. The pinned upstream source includes all three in lib.es2026.json.d.ts.",
+            "reason": "JSON declares rawJSON, isRawJSON, and the parse overload with a reviver context.",
             "sourceUrls": [
                 "https://github.com/microsoft/TypeScript/issues/61330",
                 "https://github.com/microsoft/TypeScript/pull/64096",
-                "https://github.com/tc39/proposal-json-parse-with-source"
+                "https://github.com/tc39/proposal-json-parse-with-source",
+                "https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/bundled/libs/lib.es2026.json.d.ts"
             ],
             "externalAction": {
-                "kind": "watch-existing",
-                "repo": "microsoft/TypeScript",
-                "targetUrl": "https://github.com/microsoft/TypeScript/issues/61330",
-                "note": "Watch the next TypeScript release and remove the source-specific expectation once the published declarations include these APIs."
+                "kind": "none",
+                "note": "Both the published library and the source checkout declare this API."
             },
             "compatKeys": [
                 "javascript.builtins.JSON.isRawJSON",
@@ -638,7 +623,7 @@
             "expectedResolutionKinds": [
                 "not-modeled-upstream"
             ],
-            "reason": "Neither TypeScript 7.0.2 nor the pinned source declares these proposed BigInt methods.",
+            "reason": "Neither the published library nor the pinned source declares these proposed BigInt methods.",
             "sourceUrls": [
                 "https://github.com/tc39/proposals/blob/main/stage-1-proposals.md",
                 "https://github.com/tc39/proposal-bigint-math"
@@ -661,27 +646,23 @@
         {
             "id": "iterator-includes-and-joint-iteration-tracked",
             "category": "tracked_by_canonical_lib",
-            "delivery": "defer-upstream",
-            "upstreamState": "tracked",
+            "delivery": "cover-lib",
+            "upstreamState": "settled",
             "compatRoot": "Iterator",
             "expectedResolutionKinds": [
-                "not-modeled-upstream"
+                "member"
             ],
-            "expectedResolutionKindsBySource": {
-                "microsoft/TypeScript": ["member"]
-            },
-            "reason": "TypeScript 7.0.2 lacks these methods. The pinned source declares them in lib.esnext.iterator.d.ts.",
+            "reason": "IteratorObject declares includes. IteratorConstructor declares zip and zipKeyed.",
             "sourceUrls": [
                 "https://github.com/tc39/proposals/blob/main/finished-proposals.md",
                 "https://github.com/tc39/proposal-iterator-includes",
                 "https://github.com/tc39/proposal-joint-iteration",
-                "https://github.com/microsoft/TypeScript/pull/64095"
+                "https://github.com/microsoft/TypeScript/pull/64095",
+                "https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/bundled/libs/lib.esnext.iterator.d.ts"
             ],
             "externalAction": {
-                "kind": "watch-existing",
-                "repo": "microsoft/TypeScript",
-                "targetUrl": "https://github.com/microsoft/TypeScript/pull/64095",
-                "note": "When npm supplies all three methods, expect member for both sources and remove the override in the same update."
+                "kind": "none",
+                "note": "Both the published library and the source checkout declare this API."
             },
             "compatKeys": [
                 "javascript.builtins.Iterator.includes",

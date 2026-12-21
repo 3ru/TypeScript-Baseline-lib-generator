@@ -1,6 +1,6 @@
 # Usage Guide
 
-Use `typescript-baseline-lib` to check JavaScript built-in APIs against your Baseline policy in the editor or CI. The examples below work with TypeScript 6 and 7; the install commands use TypeScript 7 unless noted.
+Use `typescript-baseline-lib` to check JavaScript built-in APIs against your Baseline policy in the editor or CI. The package supports stable TypeScript 7 releases (`>=7 <8`).
 
 ## Before you choose a configuration
 
@@ -234,16 +234,6 @@ Use it with `"types": ["typescript-baseline-lib/year/2024"]`.
 
 Browserslist selects browsers for compatible build and CSS tools, while this package selects JavaScript built-in declarations. Their data is updated separately, so a matching policy name does not guarantee an identical snapshot.
 
-## I must use TypeScript 6
-
-Install the supported TypeScript 6 compiler:
-
-```sh
-npm install --save-dev typescript@^6 typescript-baseline-lib
-```
-
-Use the same `noLib` and `types` values from the other configurations. This configuration supports tools that still require the TypeScript 6 programmatic API.
-
 ## I want ESLint to enforce the same Baseline
 
 Use [`eslint-plugin-baseline-js`](https://github.com/3ru/eslint-plugin-baseline-js) for additional checks on syntax and Web APIs. It complements the built-in API checks provided by this package:
@@ -269,6 +259,12 @@ export default [
 
 For a matching year policy, set `available: 2024` and use `typescript-baseline-lib/year/2024`. The plugin and this package have separate data releases and coverage, so they may not report exactly the same features.
 
+## I am upgrading from TypeScript 6
+
+Upgrade to TypeScript 7 before updating this package. If you still need TypeScript 6, keep your current package version pinned.
+
+Two signatures changed to match TypeScript 7.1. Call `new Intl.PluralRules("en")` instead of `Intl.PluralRules("en")`. On targets that include `Atomics.pause`, call `Atomics.pause()` without an argument.
+
 ## I want to inspect the loaded TypeScript files
 
 Run:
@@ -284,7 +280,6 @@ The output should include `typescript-baseline-lib` and exclude standard TypeScr
 - [TypeScript `noLib`](https://www.typescriptlang.org/tsconfig/noLib.html)
 - [TypeScript `types`](https://www.typescriptlang.org/tsconfig/types)
 - [TypeScript DOM declarations (`@types/web`)](https://github.com/microsoft/TypeScript-DOM-lib-generator)
-- [TypeScript 7.0 and the TypeScript 6 transition](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)
 - [Vite build targets](https://vite.dev/config/build-options.html#build-target)
 - [Browserslist Baseline queries](https://github.com/browserslist/browserslist#queries)
 - [Choosing a Baseline target](https://web.dev/articles/how-to-choose-your-baseline-target)

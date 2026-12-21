@@ -26,6 +26,8 @@ jobs:
     steps:
       - id: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - id: setup-node
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
@@ -34,13 +36,13 @@ jobs:
       - id: install
         run: node scripts/update-diagnostics.mjs run install -- npm ci
 
-      - name: Run static JS checks
-        id: lint
-        run: node scripts/update-diagnostics.mjs run lint -- npm run lint
-
       - name: Pin latest TypeScript toolchain
         id: update-toolchain
         run: node scripts/update-diagnostics.mjs run update-toolchain -- npm run update:typescript-toolchain
+
+      - name: Check JS with the updated compiler
+        id: lint
+        run: node scripts/update-diagnostics.mjs run lint -- npm run lint
 
       - name: Verify pinned web-features dataset
         id: verify-dataset
@@ -72,10 +74,6 @@ jobs:
         id: integration
         run: node scripts/update-diagnostics.mjs run integration -- npm run test:typescript:gate -- --typescript-dir ./.tmp/TypeScript
 
-      - name: Check latest TypeScript major against the peer range
-        id: peer-range
-        run: node scripts/update-diagnostics.mjs run peer-range -- npm run check:typescript-peer-latest
-
       - name: Prepare pull request body
         id: pr-body
         run: node scripts/update-diagnostics.mjs run pr-body -- npm run write:update-pr-body -- --out .tmp/typescript-toolchain-update-pr.md --summary-out .tmp/typescript-toolchain-update-summary.json
@@ -86,23 +84,11 @@ jobs:
           UPDATE_WORKFLOW_STEPS: ${{ toJSON(steps) }}
         run: node scripts/update-diagnostics.mjs report
 
-      # A separate token lets PR checks run without manual approval.
-      - name: Warn when AUTOMATION_TOKEN is not configured
-        env:
-          AUTOMATION_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
-        run: |
-          if [ -z "$AUTOMATION_TOKEN" ]; then
-            message="AUTOMATION_TOKEN is not set. PR checks created with GITHUB_TOKEN require manual approval. Set AUTOMATION_TOKEN with contents: write and pull-requests: write for unattended checks."
-            echo "::warning title=PR checks need approval::${message}"
-            echo "> [!WARNING]" >> "$GITHUB_STEP_SUMMARY"
-            echo "> ${message}" >> "$GITHUB_STEP_SUMMARY"
-          fi
-
       - name: Create pull request
         id: pull-request
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
         with:
-          token: ${{ secrets.AUTOMATION_TOKEN || github.token }}
+          token: ${{ github.token }}
           branch: automation/weekly-typescript-toolchain-update
           delete-branch: true
           commit-message: "chore: update TypeScript toolchain snapshot"

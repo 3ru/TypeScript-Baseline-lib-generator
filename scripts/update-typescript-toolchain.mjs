@@ -25,17 +25,6 @@ const manifestPath = path.join(repoRoot, "manifests", "baseline-js.json");
 
 const workRoot = path.join(repoRoot, ".tmp", "toolchain-update");
 
-// TypeScript 7 is the primary toolchain. The lib.*.d.ts files ship in
-// per-platform packages (@typescript/typescript-<os>-<arch>), so at pin time we
-// cross-check tarballs from multiple platforms, record a content hash, and use it
-// as the basis for the fail-closed comparison at generate time (lib/toolchain-libs.mjs).
-//
-// Strada (TypeScript 6) is feature-frozen on the 6.0 line. We keep
-// `typescript-strada` (npm alias: typescript@6.x) for two roles:
-// 1. The generator's .d.ts parser / self-check compiler API (TS7's JS API is different)
-// 2. Compat smoke for TS6-line consumers
-// The source integration separately pins the current microsoft/TypeScript main
-// commit, where the compiler implementation and test harness now live together.
 const libSourcePlatformPackagePrefix = "@typescript/typescript-";
 
 const libSourceReferencePlatforms = ["linux-x64", "darwin-arm64", "win32-x64"];
@@ -45,22 +34,26 @@ const args = parseArgs(process.argv.slice(2));
 await main();
 
 async function main() {
-    const typescriptVersion = args.typescriptVersion
-        ?? resolveLatestStableVersion(
-            `typescript@${baselinePackage.typescriptPeerDependencyRange}`,
-            "supported TypeScript",
-        );
+    const tags = npmViewField(repoRoot, "typescript", "dist-tags");
+    const typescriptVersion = args.typescriptVersion ?? tags.latest;
+    const nextVersion = tags.next;
 
-    const stradaVersion = args.stradaVersion ?? resolveLatestStradaVersion();
-
-    assertTypeScriptPeerRange(baselinePackage.typescriptPeerDependencyRange, [typescriptVersion]);
-    assertTypeScriptPeerRange(">=6 <7", [stradaVersion]);
+    assertTypeScriptPeerRange(baselinePackage.typescriptPeerDependencyRange, typescriptVersion);
+    const api = npmViewField(repoRoot, `typescript@${typescriptVersion}`, "exports");
+    for (const entry of ["./ast", "./fs", "./sync"]) {
+        if (!api?.[entry]) {
+            throw new Error(`typescript@${typescriptVersion} does not export ${entry}, which the generator requires`);
+        }
+    }
+    if (typeof nextVersion !== "string" || !/^\d+\.\d+\.\d+-dev\.\d+(?:\.\d+)*$/u.test(nextVersion)) {
+        throw new Error(`Expected a TypeScript development build for next, got ${nextVersion}`);
+    }
 
     execFileSync("npm", [
         "install",
         "--save-exact",
         `typescript@${typescriptVersion}`,
-        `typescript-strada@npm:typescript@${stradaVersion}`,
+        `typescript-next@npm:typescript@${nextVersion}`,
     ], {
         cwd: repoRoot,
         stdio: "inherit",
@@ -77,11 +70,6 @@ async function main() {
         manifestPath,
     });
 
-    manifest.toolchain = {
-        typescriptPackage: "typescript",
-        typescriptStradaPackage: "typescript-strada",
-        webFeaturesPackage: manifest.toolchain?.webFeaturesPackage ?? "web-features",
-    };
     manifest.libSource = libSource;
 
     const typescriptSource = applyTypeScriptSourcePin({ manifest });
@@ -94,58 +82,10 @@ async function main() {
     console.log([
         `Pinned TypeScript toolchain:`,
         `- typescript@${typescriptVersion}`,
-        `- typescript-strada@npm:typescript@${stradaVersion}`,
+        `- typescript-next@npm:typescript@${nextVersion}`,
         `- lib source: ${libSource.libFileCount} files, ${libSource.libContentHash} (verified across ${libSource.referencePlatforms.join(", ")})`,
         `- TypeScript source: ${typescriptSource.ref} (${typescriptSource.commit})`,
     ].join("\n"));
-}
-
-/**
- * Resolve the final Strada line (latest stable <7) from the registry.
- * Automatically follows any security patch released on 6.0.x.
- */
-function resolveLatestStradaVersion() {
-    return resolveLatestStableVersion("typescript@<7.0.0-0", "Strada (typescript <7)");
-}
-
-/**
- * @param {string} packageSpecifier
- * @param {string} label
- */
-function resolveLatestStableVersion(packageSpecifier, label) {
-    const versions = npmViewField(repoRoot, packageSpecifier, "version");
-    const versionList = Array.isArray(versions) ? versions : [versions];
-
-    const stableVersions = versionList
-        .filter(version => typeof version === "string" && /^\d+\.\d+\.\d+$/u.test(version))
-        .sort(compareStableSemver);
-
-    const latest = stableVersions.at(-1);
-
-    if (!latest) {
-        throw new Error(`Could not resolve the latest stable ${label} version from the registry`);
-    }
-
-    return latest;
-}
-
-/**
- * @param {string} left
- * @param {string} right
- */
-function compareStableSemver(left, right) {
-    const leftParts = left.split(".").map(Number);
-    const rightParts = right.split(".").map(Number);
-
-    for (let index = 0; index < 3; index++) {
-        const difference = leftParts[index] - rightParts[index];
-
-        if (difference) {
-            return difference;
-        }
-    }
-
-    return 0;
 }
 
 /**
@@ -229,7 +169,7 @@ function computeCrossPlatformLibSourcePin(typescriptVersion) {
  * @param {string[]} argv
  */
 function parseArgs(argv) {
-    /** @type {{ typescriptVersion?: string; stradaVersion?: string; }} */
+    /** @type {{ typescriptVersion?: string; }} */
     const args = {};
 
     for (let index = 0; index < argv.length; index++) {
@@ -238,9 +178,6 @@ function parseArgs(argv) {
         switch (current) {
             case "--typescript-version":
                 args.typescriptVersion = requireArgValue(argv[++index], current);
-                break;
-            case "--strada-version":
-                args.stradaVersion = requireArgValue(argv[++index], current);
                 break;
             case "--help":
             case "-h":
@@ -268,12 +205,11 @@ function requireArgValue(value, flagName) {
 
 function printUsageAndExit() {
     console.log(`Usage:
-  node scripts/update-typescript-toolchain.mjs [--typescript-version <version>] [--strada-version <version>]
+  node scripts/update-typescript-toolchain.mjs [--typescript-version <version>]
 
 Examples:
   node scripts/update-typescript-toolchain.mjs
-  node scripts/update-typescript-toolchain.mjs --typescript-version 7.0.2
-  node scripts/update-typescript-toolchain.mjs --typescript-version 7.0.2 --strada-version 6.0.3
+  node scripts/update-typescript-toolchain.mjs --typescript-version 7.1.2
 `);
     process.exit(0);
 }

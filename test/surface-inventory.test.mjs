@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import ts from "typescript-strada";
+import { ScriptTarget } from "typescript/ast";
+import { API } from "typescript/sync";
 import {
     cleanupTempDirectories,
     createTempDirectory,
@@ -14,6 +15,7 @@ import {
     discoverBuiltinSourceLibEntries,
     emitSelectedUnits,
 } from "../lib/surface-inventory.mjs";
+import { checkStandaloneLib, collectCompilerDiagnostics } from "../lib/compiler-diagnostics.mjs";
 import { resolveTypeOnlyDependencyClosure } from "../lib/generator.mjs";
 
 /** @type {string[]} */
@@ -21,6 +23,19 @@ const tempDirectories = [];
 
 test.afterEach(() => {
     cleanupTempDirectories(tempDirectories);
+});
+
+test("standalone lib checks separate missing globals from located errors", () => {
+    const { missingGlobalTypes, otherDiagnostics } = checkStandaloneLib([
+        "type Broken = MissingType;",
+        "type Invalid = ;",
+    ].join("\n"));
+
+    assert.ok(missingGlobalTypes.includes("Array"));
+    assert.deepEqual(otherDiagnostics.map(message => message.split(": ", 1)[0]), [
+        "TS2304 at /lib.baseline.d.ts:1:15",
+        "TS1110 at /lib.baseline.d.ts:2:16",
+    ]);
 });
 
 test("dependency lookup respects namespace shadowing and explicit globalThis", async () => {
@@ -53,11 +68,11 @@ test("comments mentioning declare global do not turn a script into a module", as
         "lib.es5.d.ts": "// Avoid declare global here.\ninterface Plain { value: string; }\n",
     });
 
-    assert.equal(inventory.files[0].preserveWholeFile, false);
+    assert.equal(inventory.files[0].isModule, false);
     assert.doesNotMatch(emitSelectedUnits({ inventory, selectedUnitIds: inventory.units.map(unit => unit.id) }), /export \{\};/);
 });
 
-test("whole-file emission rejects cross-module local merges and preserves valid globals", async () => {
+test("module emission rejects cross-module local merges and preserves valid globals", async () => {
     const sources = {
         "lib.es2025.a.d.ts": [
             "export {};",
@@ -105,6 +120,14 @@ test("a module-local namespace named global cannot merge across source files", a
         () => emitSelectedUnits({ inventory, selectedUnitIds: inventory.units.map(unit => unit.id) }),
         /Cannot combine module-local symbol global from lib\.es2025\.a\.d\.ts and lib\.es2025\.b\.d\.ts/,
     );
+});
+
+test("the legacy module keyword cannot turn a local named global into an augmentation", async () => {
+    const inventory = await inventoryFromSources({
+        "lib.es2025.a.d.ts": "declare module global { interface Helper {} }",
+    });
+
+    assert.equal(inventory.files[0].isModule, false);
 });
 
 test("emission preserves multiline literal types inside global wrappers and containers", async () => {
@@ -156,9 +179,16 @@ async function inventoryFromSources(sources) {
 
 /** @param {string[]} files */
 function typecheck(files) {
-    const program = ts.createProgram(files, { strict: true, noEmit: true, target: ts.ScriptTarget.ESNext, types: [] });
+    const api = new API();
 
-    return ts.getPreEmitDiagnostics(program).map(diagnostic => diagnostic.code);
+    try {
+        const program = api.createProgram(files, { strict: true, noEmit: true, target: ScriptTarget.ESNext, types: [] });
+
+        return collectCompilerDiagnostics(program).map(diagnostic => diagnostic.code);
+    }
+    finally {
+        api.close();
+    }
 }
 
 test("surface inventory discovers future ES lib files without hard-coded year updates", async () => {

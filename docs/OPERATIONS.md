@@ -10,14 +10,14 @@ Bot pull requests import upstream data. Release jobs stage distribution separate
 
 The generator reads only these four inputs:
 
-1. The installed `typescript` package supplies the `lib/*.d.ts` files. TypeScript 7 stores these files in `@typescript/typescript-<os>-<arch>`.
+1. The stable `typescript` package supplies the `lib/*.d.ts` files used to generate the npm package. TypeScript 7 stores these files in `@typescript/typescript-<os>-<arch>`.
 2. The installed `web-features` package supplies `data.json`.
 3. `registry/compat-management.json` supplies the ledger for special compat rows.
 4. `manifests/baseline-js.json` supplies the pinned toolchain and dataset snapshot.
 
 Before the generator reads the lib files, it compares their file count and content hash with `libSource` in the manifest.
 
-`typescript-strada` parses declarations and performs compiler self-tests. It is an npm alias for the frozen TypeScript 6 release because the native TypeScript package does not expose the same JavaScript compiler API.
+The generator needs the stable `typescript/ast`, `typescript/fs`, and `typescript/sync` APIs. The updater checks for these exports before installation. Static checks and consumer tests run with both the stable compiler and the development build pinned as `typescript-next`.
 
 ## Determinism and fail-closed layers
 
@@ -27,18 +27,23 @@ Identical inputs produce byte-identical artifacts on each supported operating sy
 - The lib-source layer requires the pinned content hash and file count.
 - The classification layer rejects unmanaged keys, stale registry entries, and resolution-kind changes. A strict JSON Schema validates the registry.
 - The generation layer rejects excluded declarations in the output. It also compiles the complete output as a self-test.
-- The packaging layer installs staged and packed packages. It compiles consumer fixtures with TypeScript 7 and TypeScript 6.
+- The packaging layer installs staged and packed packages. It compiles consumer fixtures with the `tsc` binaries from both `typescript` and `typescript-next`.
+
+The npm package supports only stable TypeScript 7 releases (`>=7 <8`). Tests with the development build do not extend public support. The development build does not supply declarations or add Baseline year targets to the npm package.
 
 ## Toolchain pins
 
-`npm run update:typescript-toolchain` refreshes these two pins in `manifests/baseline-js.json`:
+`npm run update:typescript-toolchain` resolves the `latest` and `next` tags of `typescript` and pins both versions in [`package.json`](../package.json). It also updates the pins in `manifests/baseline-js.json`:
 
-- `libSource` records the platform package and one content hash. The update requires identical files on Linux, macOS, and Windows.
-- `typescriptSource` records the exact `microsoft/TypeScript` `main` commit used by proposal preparation and integration tests. Proposal artifacts are generated from that checkout's declaration corpus.
+- `snapshot` records both compiler versions.
+- `libSource` records the stable platform package and one content hash. The update requires identical files on Linux, macOS, and Windows.
+- `typescriptSource` records the exact `microsoft/TypeScript` `main` commit used by proposal preparation and integration tests. Proposal artifacts use declarations from that checkout, not from the installed npm packages.
 
 ## Update workflows
 
-Weekly Update refreshes `web-features` and the generated declarations. TypeScript Toolchain Update refreshes the supported compiler packages and source pin, then tests the upstream integration. Both open a reviewable PR when inputs change; neither publishes a package. An unchanged snapshot can finish successfully without creating a PR.
+Weekly Update refreshes `web-features` and the generated declarations. TypeScript Toolchain Update refreshes both compiler pins and the upstream source pin, then tests the upstream integration. Both open a PR when inputs change. Neither publishes a package. An unchanged snapshot can finish successfully without creating a PR.
+
+These workflows manage the npm pins. Dependabot updates only GitHub Actions.
 
 To check current `main`, run these commands from the repository checkout:
 
@@ -47,7 +52,7 @@ gh workflow run weekly-update.yml --ref main
 gh workflow run typescript-update.yml --ref main
 ```
 
-The workflows use `AUTOMATION_TOKEN` so PR checks can start automatically. A fine-grained PAT needs `contents: write` and `pull-requests: write` access to this repository. Without that secret, the default `GITHUB_TOKEN` needs repository permission to create PRs, and its PR checks require manual approval. Approve pending workflows before merging. See [GitHub's token behavior](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
+Both update workflows use the job's short-lived `GITHUB_TOKEN`. Enable **Allow GitHub Actions to create and approve pull requests** under **Settings > Actions > General**. The workflows open PRs but never approve or merge them. Review the diff and approve any pending workflow runs before merging. See [GitHub's token behavior](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
 
 ## Failed updates
 

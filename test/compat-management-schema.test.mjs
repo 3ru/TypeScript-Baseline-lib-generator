@@ -47,9 +47,30 @@ test("compat-management registry keeps compiler support and runtime aliases disj
 });
 
 test("compat-management expectations distinguish published and upstream declarations", async () => {
-    const published = await loadCompatManagementRegistry(repoRegistryPath, "typescript");
-    const upstream = await loadCompatManagementRegistry(repoRegistryPath, "microsoft/TypeScript");
-    const key = "javascript.builtins.JSON.rawJSON";
+    const tempDirectory = createTempDirectory(tempDirectories);
+    const registryPath = path.join(tempDirectory, "compat-management.sources.json");
+    const key = "javascript.builtins.Widget.method";
+    writeJsonFile(registryPath, {
+        kind: "typescript-baseline-lib/compat-management-registry",
+        schemaVersion: 1,
+        compilerSupport: [],
+        runtimeAliases: [],
+        groups: [{
+            id: "widget-method",
+            category: "tracked_by_canonical_lib",
+            delivery: "defer-upstream",
+            upstreamState: "tracked",
+            expectedResolutionKinds: ["not-modeled-upstream", "already-excluded-upstream"],
+            expectedResolutionKindsBySource: { "microsoft/TypeScript": ["member"] },
+            reason: "Only the upstream source declares Widget.method in this fixture.",
+            sourceUrls: ["https://example.com/widget"],
+            externalAction: { kind: "none", note: "Synthetic fixture." },
+            compatKeys: [key],
+        }],
+    });
+
+    const published = await loadCompatManagementRegistry(registryPath, "typescript");
+    const upstream = await loadCompatManagementRegistry(registryPath, "microsoft/TypeScript");
     assert.deepEqual(published.entryByCompatKey.get(key)?.expectedResolutionKinds, [
         "not-modeled-upstream", "already-excluded-upstream",
     ]);

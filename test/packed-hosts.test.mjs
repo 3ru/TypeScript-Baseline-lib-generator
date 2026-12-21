@@ -11,10 +11,7 @@ import {
     createTempDirectory,
     repoRoot,
     runNpm,
-    runTsc,
-    runTscExpectFailure,
-    runTscStrada,
-    runTscStradaExpectFailure,
+    typeScriptCompilers,
     writeJsonFile,
     writeTextFile,
 } from "./helpers.mjs";
@@ -42,11 +39,6 @@ const hosts = [
             { source: "document.title = suffix;", code: 2584, symbol: "document" },
         ],
     },
-];
-
-const compilers = [
-    { name: "TS 6", compile: runTscStrada, expectFailure: runTscStradaExpectFailure },
-    { name: "TS 7", compile: runTsc, expectFailure: runTscExpectFailure },
 ];
 
 test("packed Baseline gates keep browser and worker types without stock libraries", async t => {
@@ -86,8 +78,8 @@ test("packed Baseline gates keep browser and worker types without stock librarie
         });
 
         writeTextFile(source, accepted.join("\n") + "\n");
-        for (const compiler of compilers) {
-            const label = `${name}, ${compiler.name}`;
+        for (const compiler of typeScriptCompilers) {
+            const label = `${name}, ${compiler.packageName}`;
             const listed = compiler.compile([...args, "--listFiles"], { cwd });
             const files = listed.trim().split(/\r?\n/u).map(file => path.resolve(cwd, file));
             for (const expected of [
@@ -102,10 +94,10 @@ test("packed Baseline gates keep browser and worker types without stock librarie
         }
 
         writeTextFile(source, [...accepted, ...rejected.map(example => example.source)].join("\n") + "\n");
-        for (const compiler of compilers) {
+        for (const compiler of typeScriptCompilers) {
             const { output } = compiler.expectFailure(args, { cwd });
             const diagnostics = output.trim().split(/\r?\n/u);
-            const label = `${name}, ${compiler.name}\n${output}`;
+            const label = `${name}, ${compiler.packageName}\n${output}`;
             assert.equal(diagnostics.length, rejected.length, label);
             for (const [index, example] of rejected.entries()) {
                 const line = accepted.length + index + 1;
