@@ -16,7 +16,7 @@
     "typescriptSource": {
         "repository": "https://github.com/microsoft/TypeScript.git",
         "ref": "main",
-        "commit": "fa381208a351c8293d38ea796aed80374e92b87a"
+        "commit": "89f33179f4362995cc4a9d523e49493f52127b31"
     },
     "baselineTarget": "high",
     "dataset": "../datasets/web-features-js-compat.json",
